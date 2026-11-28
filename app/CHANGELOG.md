@@ -3,6 +3,12 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-11-28
+- **Revelation after the trade deadline** (Benton): Roster now comes from the Exodus roster engine, not trade values, once the deadline week is scored. It flips every season. Expected best-lineup points a week over every week left, averaged over 300 injury seasons; Future weights unchanged. Note on the page; member page label "Roster strength." Biggest moves against the Week 11 trade-value version: Benton 3rd to 2nd, Connor 2nd to 3rd, Tristan 11th to 9th, Shane 7th to 8th.
+- **Export page (`main`):** now keeps `settings.trade_deadline`. Until the next export, the app uses `TRADE_DEADLINE` (2026: Week 11, the last week with trades).
+- New check: `checks/revelation.js`.
+- Did You Know rotated (`DYK_SEED` 64).
+
 ## 2026-11-25
 - **Gleanings** (replaces Testimonies). One pool of outside player notes, never credited, filtered to rosters. Page in the More sheet and top tabs (`#glean`) with chips Your team, This week's opponent, Whole league (saved as `gb-glscope`); starters first, then bench; an "Around your teams" block for NFL team notes. Home tile "Your Gleanings" (3 notes from your roster, rotating with Did You Know; 2 league-wide notes when no one is picked). Player card section "Gleanings" with his NFL team's note. Green or red left border for tone; Late-Round tags kept; numbers bold; "Wk N" on each line.
 - `notes.json` is now `{season, items, teams}` with `src` per line (`lr` Late-Round, `nl` newsletter; never shown). The old `{week, notes}` shape still loads.

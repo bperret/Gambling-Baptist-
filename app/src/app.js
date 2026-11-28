@@ -1,5 +1,5 @@
 
-const DYK_SEED = 63;
+const DYK_SEED = 64;
 // 2026 NFL regular season, weeks 1 to 17, away@home (nflverse schedule; Rams as LAR to match Sleeper). Exodus reads opponents from here.
 const NFL26 = {"1":"NE@SEA SF@LAR CHI@CAR TB@CIN NO@DET BUF@HOU BAL@IND CLE@JAX ATL@PIT NYJ@TEN ARI@LAC MIA@LV GB@MIN WAS@PHI DAL@NYG DEN@KC","2":"DET@BUF CAR@ATL NO@BAL MIN@CHI CIN@HOU PIT@NE GB@NYJ CLE@TB PHI@TEN JAX@DEN LV@LAC SEA@ARI WAS@DAL MIA@SF IND@KC NYG@LAR","3":"ATL@GB LAC@BUF CAR@CLE NYJ@DET HOU@IND NE@JAX KC@MIA TEN@NYG CIN@PIT SEA@WAS ARI@SF MIN@TB BAL@DAL LV@NO LAR@DEN PHI@CHI","4":"PIT@CLE IND@WAS TEN@BAL NE@BUF NYJ@CHI JAX@CIN DAL@HOU ARI@NYG LAR@PHI GB@TB MIA@MIN KC@LV LAC@SEA DEN@SF DET@CAR ATL@NO","5":"TB@DAL PHI@JAX CHI@GB CIN@MIA LV@NE MIN@NO CLE@NYJ IND@PIT HOU@TEN NYG@WAS DEN@LAC DET@ARI SF@SEA BAL@ATL BUF@LAR","6":"SEA@DEN HOU@JAX CHI@ATL BAL@CLE TEN@IND NYJ@NE NO@NYG CAR@PHI PIT@TB ARI@LAR LAC@KC BUF@LV DAL@GB WAS@SF","7":"NE@CHI PIT@NO SF@ATL CIN@BAL TB@CAR NYG@HOU IND@MIN MIA@NYJ CLE@TEN DEN@ARI GB@DET LAR@LV KC@SEA DAL@PHI","8":"CAR@GB BAL@BUF TEN@CIN ARI@DAL MIN@DET IND@JAX LV@NYJ CLE@PIT ATL@TB LAC@LAR KC@DEN NE@MIA PHI@WAS CHI@SEA","9":"JAX@BAL CIN@ATL DEN@CAR DAL@IND NYJ@KC DET@MIA CLE@NO NYG@PHI LAR@WAS HOU@LAC GB@NE ARI@SEA LV@SF TB@CHI BUF@MIN","10":"WAS@NYG NE@DET KC@ATL HOU@CLE MIN@GB MIA@IND CAR@NO BUF@NYJ JAX@TEN LAR@ARI SEA@LV SF@DAL PIT@CIN LAC@BAL","11":"IND@HOU MIA@BUF BAL@CAR NO@CHI TEN@DAL TB@DET ARI@KC JAX@NYG NYJ@LAC LV@DEN PIT@PHI MIN@SF CIN@WAS","12":"GB@LAR CHI@DET PHI@DAL KC@BUF DEN@PIT NO@CIN BAL@HOU NYG@IND TEN@JAX NYJ@MIA ATL@MIN NE@LAC WAS@ARI SEA@SF LV@CLE CAR@TB","13":"KC@LAR DET@ATL JAX@CHI CIN@CLE GB@NO SF@NYG LAC@TB WAS@TEN PHI@ARI MIA@DEN CAR@MIN BUF@NE HOU@PIT DAL@SEA","14":"MIN@NE TB@BAL NO@CAR ATL@CLE TEN@DET CHI@MIA DEN@NYJ IND@PHI HOU@WAS LAC@LV KC@CIN NYG@SEA LAR@SF BUF@GB PIT@JAX","15":"SF@LAC SEA@PHI CHI@BUF CIN@CAR MIA@GB JAX@HOU CLE@NYG BAL@PIT NO@TB IND@TEN ATL@WAS NYJ@ARI DAL@LAR DEN@LV DET@MIN NE@KC","16":"HOU@PHI GB@CHI BUF@DEN LAR@SEA TB@ATL CLE@BAL CIN@IND LAC@MIA WAS@MIN ARI@NO NE@NYJ CAR@PIT TEN@LV SF@KC JAX@DAL NYG@DET","17":"BAL@CIN NO@ATL SEA@CAR IND@CLE NYG@DAL WAS@JAX KC@LAC BUF@MIA DEN@NE MIN@NYJ LAR@TB PIT@TEN LV@ARI DET@CHI PHI@SF HOU@GB"};
 // League model built from the export file. Pure functions, no DOM.
@@ -271,7 +271,7 @@ function buildLeague(raw) {
     { const acc = {}; teamWeeks.filter(t => t.game).forEach(t => Object.entries(t.pp || {}).forEach(([pid, v]) => { if (v > 0) { const a = acc[pid] || (acc[pid] = [0, 0]); a[0] += v; a[1]++; } })); Object.entries(acc).forEach(([pid, [sum, n]]) => { ppgLeague[pid] = sum / n; }); }
 
     seasons.push({
-      year, name: s.league.name, status: s.league.status, pws, playoffTeams: (s.league.settings && s.league.settings.playoff_teams) || 6, weeks, regWeeks,
+      year, name: s.league.name, status: s.league.status, pws, tradeDeadline: (s.league.settings && +s.league.settings.trade_deadline) || null, playoffTeams: (s.league.settings && s.league.settings.playoff_teams) || 6, weeks, regWeeks,
       playoffWeeks: weeks.filter(w => w >= pws), complete: s.league.status === "complete",
       teamName, uids: Object.values(rosterOwner), teamWeeks, games, standings,
       champion, runnerUp, lid, finalTable, wire, schedule: s.schedule || {}, rosterOwner, byes, currentRosters, recentAdds: recent, ppgLeague, slotElig, slotOrder, posOf, playoffUids, drafted, moves, pinfo, txs: Object.values(s.transactions || {}).flat().filter(tx => !reversed.has(tx)).sort((p, q) => (p.created || 0) - (q.created || 0)),
@@ -998,8 +998,8 @@ function tvRoster(cons, season) {
 // Revelation (future-focused power): 60% roster strength, 25% season points per game, 15% last three weeks.
 // Each measure is scaled so the league's best team is 1 and the worst is 0.
 const TV_FUTURE_W = { roster: 0.6, ppg: 0.25, recent: 0.15 };
-function tvFuture(cons, season, prRows) {
-  const ros = tvRoster(cons, season);
+function tvFuture(cons, season, prRows, rosMap) {
+  const ros = rosMap || tvRoster(cons, season);
   const rows = prRows.filter(r => ros[r.uid]).map(r => Object.assign({}, r, { roster: ros[r.uid].idx, rosterRaw: ros[r.uid] }));
   const mm = f => { const v = rows.map(f), lo = Math.min(...v), hi = Math.max(...v); return x => hi > lo ? (x - lo) / (hi - lo) : 1; };
   const nR = mm(r => r.roster), nP = mm(r => r.ppg), nL = mm(r => r.recent);
@@ -2589,17 +2589,49 @@ function wTeam(W, tm) {
     return h;
   }
 
+  /* ---------- Revelation's roster measure (Benton, Nov 28) ----------
+     Before the trade deadline: trade values (tvRoster). After it, every season: the Exodus roster engine.
+     Roster strength = expected best-lineup points a week from today's roster, over every week left
+     (regular season and playoffs, equal weight), averaged over REV_N simulated injury seasons, with calls,
+     handcuffs, bench-first fill, and the engine's league scale. Best team = 100. Once the playoffs start the
+     engine stops, so Revelation goes away until next season. */
+  const TRADE_DEADLINE = { "2024": 8, "2025": 11, "2026": 11 };  // used when the export has no trade_deadline (last trade week each season)
+  const REV_N = 300;
+  const deadlineOf = s => { const v = s.tradeDeadline || TRADE_DEADLINE[s.year]; return v > 0 && v < 99 ? v : null; };
+  function revMode(s) {
+    if (!st.model || s !== st.model.latest || s.complete) return null;
+    const dl = deadlineOf(s), lastW = s.regWeeks[s.regWeeks.length - 1] || 0;
+    if (dl && lastW >= dl) return exodusData(true) ? "ex" : null;
+    return st.tv && String(st.tv.week.season) === String(s.year) ? "tv" : null;
+  }
+  function exRoster(s) {
+    if (st.revRos && st.revRos.tag === st.model.exported) return st.revRos.ros;
+    const E = exodusData(true); if (!E) return null;
+    let seed = 20261128; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const sum = {}; s.uids.forEach(u => { sum[u] = 0; });
+    for (let i = 0; i < REV_N; i++) { const o = E.draw(rnd, E.weeks); s.uids.forEach(u => E.weeks.forEach(w => { sum[u] += E.mean(u, w, o); })); }
+    const ros = {}; s.uids.forEach(u => { const ppw = sum[u] / (REV_N * E.weeks.length); ros[u] = { ppw, total: ppw }; });
+    const max = Math.max(...Object.values(ros).map(x => x.total), 0.0001);
+    Object.values(ros).forEach(x => { x.idx = 100 * x.total / max; });
+    st.revRos = { tag: st.model.exported, ros, weeks: E.weeks.slice() };
+    return ros;
+  }
+  function revRows(s) {
+    const m = revMode(s); if (!m) return null;
+    return m === "ex" ? tvFuture(null, s, powerRankings(s), exRoster(s)) : tvFuture(st.tv.cons, s, powerRankings(s));
+  }
+
   function powerBlock(s) {
-    const canRev = !!(st.tv && s === st.model.latest && String(st.tv.week.season) === String(s.year) && !s.complete);
+    const mode = revMode(s), canRev = !!mode;
     const view = canRev && st.prView === "rev" ? "rev" : "acts";
     if (view === "rev") {
-      const rows = tvFuture(st.tv.cons, s, powerRankings(s));
-      let h = sec("Pulpit Power Rankings", "Revelation: who is built to win from here. Mostly roster strength from the trade values, plus scoring so far.");
-      h += prToggle(view, canRev) + asOfBanner();
+      const rows = revRows(s), ex = mode === "ex", dl = deadlineOf(s);
+      let h = sec("Pulpit Power Rankings", ex ? "Revelation: who is built to win from here. Mostly roster strength from projected lineups, plus scoring so far." : "Revelation: who is built to win from here. Mostly roster strength from the trade values, plus scoring so far.");
+      h += prToggle(view, canRev) + (ex ? `<p class="stakes sm"><b>The trade deadline has passed (Week ${dl}).</b> Revelation now rates rosters the Exodus way, from projected lineups for every week left, not from trade values.</p>` : asOfBanner());
       h += `<div class="scroll"><table class="data" data-hide="3,4"><thead><tr><th>Team</th><th>Record</th><th>Roster</th><th>Pts/G</th><th>Last 3</th><th>Future</th></tr></thead><tbody>`;
       rows.forEach((r, i) => { h += `<tr${r.uid === st.me ? ' class="me"' : ""}><td class="team"><span class="rank">${i + 1}</span>${whoInline(r.uid, s)}</td><td>${rec(r)}</td><td>${f1(r.roster)}</td><td>${f1(r.ppg)}</td><td>${f1(r.recent)}</td><td><b>${f1(r.fscore)}</b></td></tr>`; });
       h += `</tbody></table></div>`;
-      h += `<details class="explain"><summary>How Revelation works</summary><p>Roster is the value of each team's current roster, scored so the strongest roster in the league is 100. It takes the best legal starting lineup by trade value, then adds a little bench depth: half the value of the best bench player, then 35%, 25%, and 15% for the next three. Kickers and defenses are left out. Rosters include this week's moves.</p><p>Future blends three measures, each scaled so the league's best team scores 1 and the worst scores 0: 60% roster, 25% points per game this season, and 15% the last three weeks.</p><p>Why so little for the last three weeks: in our league's 2024 and 2025 seasons, the season average predicted the rest of the season's scoring better than the last three weeks did, by a wide margin. Three games is mostly noise. Roster value already reflects injuries, trades, and players on the rise.</p><p>Trade values only go back to week 7 of 2026, so these weights are a judgment call, not yet tested against results. Revelation shows only for the current season.</p></details>`;
+      h += ex ? `<details class="explain"><summary>How Revelation works</summary><p>Roster is each team's expected points a week from today's roster, for every week left: the rest of the regular season and Weeks ${s.pws} to ${s.pws + 2}, all weighted the same. Each week takes the best legal lineup from the same player numbers Exodus uses: 2026 scoring, workload, Sleeper's projection, the opponent, teammates, handcuffs, and the commissioner's return calls. Injuries come from ${REV_N} simulated seasons, so a deep bench is worth something when a starter goes down. The best roster is 100.</p><p>Future is 60% roster, 25% points per game, and 15% the last three weeks. Each part is scaled so the best team is 1 and the worst is 0. Before the trade deadline, roster comes from the trade values instead. It switches every season once the deadline week is scored.</p></details>` : `<details class="explain"><summary>How Revelation works</summary><p>Roster is the value of each team's current roster, scored so the strongest roster in the league is 100. It takes the best legal starting lineup by trade value, then adds a little bench depth: half the value of the best bench player, then 35%, 25%, and 15% for the next three. Kickers and defenses are left out. Rosters include this week's moves.</p><p>Future blends three measures, each scaled so the league's best team scores 1 and the worst scores 0: 60% roster, 25% points per game this season, and 15% the last three weeks.</p><p>Why so little for the last three weeks: in our league's 2024 and 2025 seasons, the season average predicted the rest of the season's scoring better than the last three weeks did, by a wide margin. Three games is mostly noise. Roster value already reflects injuries, trades, and players on the rise.</p><p>Trade values only go back to week 7 of 2026, so these weights are a judgment call, not yet tested against results. Revelation shows only for the current season.</p></details>`;
       return h;
     }
     const rows = powerRankings(s);
@@ -2782,9 +2814,9 @@ function wTeam(W, tm) {
     const s = st.model.latest; giftsData(s);
     const ros = st.gCache[s.year + ":ros"], cur = st.gCache[s.year + ":cur"];
     if (!ros || !ros.rank[uid]) return "";
-    const fut = tvFuture(st.tv.cons, s, powerRankings(s)), fi = fut.findIndex(r => r.uid === uid), fr = fut[fi];
+    const fut = revRows(s) || [], exM = revMode(s) === "ex", fi = fut.findIndex(r => r.uid === uid), fr = fut[fi];
     let h = `<h3>The roster, by gift</h3><div class="me-grid mini">`;
-    if (fr) h += `<div><span class="mk">Revelation</span><span class="mv num">${ordinal(fi + 1)}</span><span class="md">of ${fut.length}, looking ahead</span></div><div><span class="mk">Roster value</span><span class="mv num">${f1(fr.roster)}</span><span class="md">best roster = 100</span></div>`;
+    if (fr) h += `<div><span class="mk">Revelation</span><span class="mv num">${ordinal(fi + 1)}</span><span class="md">of ${fut.length}, looking ahead</span></div><div><span class="mk">${exM ? "Roster strength" : "Roster value"}</span><span class="mv num">${f1(fr.roster)}</span><span class="md">best roster = 100</span></div>`;
     if (cur && cur.rank[uid]) h += `<div><span class="mk">Week ${cur.week}</span><span class="mv num">${ordinal(cur.rank[uid].total)}</span><span class="md">${cur.scoring === "proj" ? "projected lineup" : "lineup by value"}</span></div>`;
     h += `</div><div class="gbars">`;
     const r = ros.rank[uid], t = ros.teams[uid];
@@ -4874,7 +4906,7 @@ function wTeam(W, tm) {
 
   function start(raw) {
     st.raw = raw;
-    Object.assign(st, { land: null, vigilCache: null, exCache: undefined, exEngine: undefined, gCache: {}, ppCache: {}, stakeCache: {}, dCache: {}, scaleCache: {}, ideaCache: {}, mtRes: null, multi: null });
+    Object.assign(st, { land: null, revRos: null, vigilCache: null, exCache: undefined, exEngine: undefined, gCache: {}, ppCache: {}, stakeCache: {}, dCache: {}, scaleCache: {}, ideaCache: {}, mtRes: null, multi: null });
     st.model = buildLeague(raw); st.pIdx = undefined; st.prCache = null; st.wk = undefined;
     Object.values(st.model.owners).forEach(o => { if (NICK[o.name]) { o.handle = o.name; o.name = NICK[o.name]; } });
     st.model.seasons.forEach(x => Object.keys(x.teamName).forEach(uid => { const o = st.model.owners[uid]; if (o && o.handle && x.teamName[uid] === o.handle) x.teamName[uid] = "Team " + o.name; }));
