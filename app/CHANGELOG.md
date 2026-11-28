@@ -8,6 +8,7 @@ History before Nov 18, 2026 was not logged here; see `git log` on `app-source` a
 - **Export page (`main`):** now keeps `settings.trade_deadline`. Until the next export, the app uses `TRADE_DEADLINE` (2026: Week 11, the last week with trades).
 - New check: `checks/revelation.js`.
 - Did You Know rotated (`DYK_SEED` 64).
+- **Commissioner's calls (later, Nov 28):** Kenneth Walker III back Week 13 (was 12); Brock Purdy 14, Parker Washington 15, Christian Watson 14 (concussion), Dallas Goedert 13, Bhayshul Tuten 13, Colston Loveland out for the season. Bowers stays Week 12; Kincaid and Croskey-Merritt are healthy, so their expired calls stay as they are. Did You Know rotated (`DYK_SEED` 65).
 
 ## 2026-11-25
 - **Gleanings** (replaces Testimonies). One pool of outside player notes, never credited, filtered to rosters. Page in the More sheet and top tabs (`#glean`) with chips Your team, This week's opponent, Whole league (saved as `gb-glscope`); starters first, then bench; an "Around your teams" block for NFL team notes. Home tile "Your Gleanings" (3 notes from your roster, rotating with Did You Know; 2 league-wide notes when no one is picked). Player card section "Gleanings" with his NFL team's note. Green or red left border for tone; Late-Round tags kept; numbers bold; "Wk N" on each line.
