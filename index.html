@@ -115,6 +115,7 @@ async function exportSeason(leagueId, state) {
         playoff_week_start: league.settings && league.settings.playoff_week_start,
         playoff_teams: league.settings && league.settings.playoff_teams,
         last_scored_leg: league.settings && league.settings.last_scored_leg,
+        trade_deadline: league.settings && league.settings.trade_deadline,
       },
       scoring_rec: league.scoring_settings && league.scoring_settings.rec,
       scoring_settings: league.scoring_settings || null,
