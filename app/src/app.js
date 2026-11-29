@@ -1,5 +1,5 @@
 
-const DYK_SEED = 66;
+const DYK_SEED = 67;
 // 2026 NFL regular season, weeks 1 to 17, away@home (nflverse schedule; Rams as LAR to match Sleeper). Exodus reads opponents from here.
 const NFL26 = {"1":"NE@SEA SF@LAR CHI@CAR TB@CIN NO@DET BUF@HOU BAL@IND CLE@JAX ATL@PIT NYJ@TEN ARI@LAC MIA@LV GB@MIN WAS@PHI DAL@NYG DEN@KC","2":"DET@BUF CAR@ATL NO@BAL MIN@CHI CIN@HOU PIT@NE GB@NYJ CLE@TB PHI@TEN JAX@DEN LV@LAC SEA@ARI WAS@DAL MIA@SF IND@KC NYG@LAR","3":"ATL@GB LAC@BUF CAR@CLE NYJ@DET HOU@IND NE@JAX KC@MIA TEN@NYG CIN@PIT SEA@WAS ARI@SF MIN@TB BAL@DAL LV@NO LAR@DEN PHI@CHI","4":"PIT@CLE IND@WAS TEN@BAL NE@BUF NYJ@CHI JAX@CIN DAL@HOU ARI@NYG LAR@PHI GB@TB MIA@MIN KC@LV LAC@SEA DEN@SF DET@CAR ATL@NO","5":"TB@DAL PHI@JAX CHI@GB CIN@MIA LV@NE MIN@NO CLE@NYJ IND@PIT HOU@TEN NYG@WAS DEN@LAC DET@ARI SF@SEA BAL@ATL BUF@LAR","6":"SEA@DEN HOU@JAX CHI@ATL BAL@CLE TEN@IND NYJ@NE NO@NYG CAR@PHI PIT@TB ARI@LAR LAC@KC BUF@LV DAL@GB WAS@SF","7":"NE@CHI PIT@NO SF@ATL CIN@BAL TB@CAR NYG@HOU IND@MIN MIA@NYJ CLE@TEN DEN@ARI GB@DET LAR@LV KC@SEA DAL@PHI","8":"CAR@GB BAL@BUF TEN@CIN ARI@DAL MIN@DET IND@JAX LV@NYJ CLE@PIT ATL@TB LAC@LAR KC@DEN NE@MIA PHI@WAS CHI@SEA","9":"JAX@BAL CIN@ATL DEN@CAR DAL@IND NYJ@KC DET@MIA CLE@NO NYG@PHI LAR@WAS HOU@LAC GB@NE ARI@SEA LV@SF TB@CHI BUF@MIN","10":"WAS@NYG NE@DET KC@ATL HOU@CLE MIN@GB MIA@IND CAR@NO BUF@NYJ JAX@TEN LAR@ARI SEA@LV SF@DAL PIT@CIN LAC@BAL","11":"IND@HOU MIA@BUF BAL@CAR NO@CHI TEN@DAL TB@DET ARI@KC JAX@NYG NYJ@LAC LV@DEN PIT@PHI MIN@SF CIN@WAS","12":"GB@LAR CHI@DET PHI@DAL KC@BUF DEN@PIT NO@CIN BAL@HOU NYG@IND TEN@JAX NYJ@MIA ATL@MIN NE@LAC WAS@ARI SEA@SF LV@CLE CAR@TB","13":"KC@LAR DET@ATL JAX@CHI CIN@CLE GB@NO SF@NYG LAC@TB WAS@TEN PHI@ARI MIA@DEN CAR@MIN BUF@NE HOU@PIT DAL@SEA","14":"MIN@NE TB@BAL NO@CAR ATL@CLE TEN@DET CHI@MIA DEN@NYJ IND@PHI HOU@WAS LAC@LV KC@CIN NYG@SEA LAR@SF BUF@GB PIT@JAX","15":"SF@LAC SEA@PHI CHI@BUF CIN@CAR MIA@GB JAX@HOU CLE@NYG BAL@PIT NO@TB IND@TEN ATL@WAS NYJ@ARI DAL@LAR DEN@LV DET@MIN NE@KC","16":"HOU@PHI GB@CHI BUF@DEN LAR@SEA TB@ATL CLE@BAL CIN@IND LAC@MIA WAS@MIN ARI@NO NE@NYJ CAR@PIT TEN@LV SF@KC JAX@DAL NYG@DET","17":"BAL@CIN NO@ATL SEA@CAR IND@CLE NYG@DAL WAS@JAX KC@LAC BUF@MIA DEN@NE MIN@NYJ LAR@TB PIT@TEN LV@ARI DET@CHI PHI@SF HOU@GB"};
 // League model built from the export file. Pure functions, no DOM.
@@ -1744,8 +1744,6 @@ function wTeam(W, tm) {
   const rec = r => r.w + "-" + r.l + (r.t ? "-" + r.t : "");
   const ordinal = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
   const views = ["home", "vigil", "land", "standings", "pews", "week", "rivals", "members", "history", "draft", "moves", "trades", "chart", "advisor", "gifts", "prophets", "work", "glean"];
-  const moreViews = ["pews", "land", "members", "history", "draft", "moves", "rivals", "gifts", "prophets", "work", "glean"];
-  const deskViews = ["advisor", "chart", "trades"];
   const st = { model: null, year: null, week: null, rival: null, rivalB: null, rivalScope: "all", apScope: null, tradeScope: "all", withPO: false, standView: "final", member: null, goto: null, me: null, wireKind: "pickups", wireScope: "all", wireMode: "share", wireBar: "avg", values: null, tv: null, chartPos: "all", prView: "acts", gWeek: null, gView: "position", gTeam: null, gCache: {}, ppCache: {}, stakeCache: {}, dCache: {}, scaleCache: {}, prayAll: false, multi: null, mtPick: "", mtTo: "", mtSel: null, mtPair: true, mtLock: new Set(), mtRes: null, chartOpen: null, trade: { a: null, b: null, aGets: [], bGets: [] }, ideasFor: null, ideaCache: {} };
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} } };
 
@@ -1753,8 +1751,10 @@ function wTeam(W, tm) {
   const seasonOf = year => st.model.seasons.find(s => s.year === year);
   const ownerName = uid => (st.model.owners[uid] || {}).name || "Unknown";
   const teamIn = (uid, s) => (s && s.teamName[uid]) || (st.model.owners[uid] && st.model.owners[uid].teams[(s || {}).year]) || ownerName(uid);
-  const who = (uid, s) => `<span class="who"><b>${esc(teamIn(uid, s))}</b><span>${esc(ownerName(uid))}</span></span>`;
-  const whoInline = (uid, s) => `<b>${esc(teamIn(uid, s))}</b> <span class="muted">${esc(ownerName(uid))}</span>`;
+  // Every manager name opens his member page (Nov 29). Inside a button it stays plain text (see render).
+  const mAttr = uid => st.model && st.model.owners[uid] ? ` role="link" tabindex="0" data-mem="${esc(uid)}"` : "";
+  const who = (uid, s) => `<span class="who mlink"${mAttr(uid)}><b>${esc(teamIn(uid, s))}</b><span>${esc(ownerName(uid))}</span></span>`;
+  const whoInline = (uid, s) => `<span class="mlink"${mAttr(uid)}><b>${esc(teamIn(uid, s))}</b> <span class="muted">${esc(ownerName(uid))}</span></span>`;
   // Tappable player name: opens the player card anywhere in the app
   const pn = (pid, name) => pid && pid !== "0" ? `<button type="button" class="plink" data-pid="${esc(pid)}">${esc(name)}</button>` : esc(name);
   const pIdx = () => (st.pIdx !== undefined ? st.pIdx : (st.pIdx = prophIndex(st.model)));
@@ -1769,7 +1769,7 @@ function wTeam(W, tm) {
   const trGone = g => { const n = (st.model.players[g.pid] || [g.pid])[0]; return `${esc(n)}: ${g.moved ? `now with ${esc(g.moved)}` : g.back ? `back in Week ${g.back}` : g.status ? esc(g.status) : "out of the lineup"}`; };
   const trMoved = x => x.moved ? `now with ${esc(x.moved)}` : x.status ? esc(x.status) : "out of the lineup";
   const prOf = s => { st.prCache = st.prCache || {}; return s.year in st.prCache ? st.prCache[s.year] : (st.prCache[s.year] = prophecy(s, st.model.projections)); };
-  const T = (uid, s) => `<b>${esc(teamIn(uid, s))}</b> <span class="muted">(${esc(ownerName(uid))})</span>`;
+  const T = (uid, s) => `<span class="mlink"${mAttr(uid)}><b>${esc(teamIn(uid, s))}</b> <span class="muted">(${esc(ownerName(uid))})</span></span>`;
   const sec = (title, kick) => `<h2>${esc(title)}</h2>${kick ? `<p class="kick">${kick}</p>` : ""}`;
   const poChips = () => `<div class="chips" role="group" aria-label="Games counted"><button data-po="0" aria-pressed="${!st.withPO}">Regular season</button><button data-po="1" aria-pressed="${st.withPO}">With postseason</button></div>`;
   const gameTag = g => !g ? "" : g.title ? '<span class="tag gold">Final</span>' : g.kind === "playoff" ? '<span class="tag gold">Playoff</span>' : g.lidGame ? '<span class="tag lid">Lid game</span>' : g.kind === "consolation" ? '<span class="tag">Toilet bowl</span>' : "";
@@ -2296,7 +2296,7 @@ function wTeam(W, tm) {
     if (!w) return `<p class="empty">No scored weeks yet.</p>`;
     const preach = sermon(s, w, true), lines = preach.lines.slice(0, SERMON_HOME);
     let h = vigilTile() + meBlock(s);
-    h += `<section class="hero share"><div class="share-top"><span class="share-brand">Gambling Baptist</span><span class="share-wk">${esc(s.year)} · Week ${w}</span></div><p class="hero-k">${preach.kicker}</p><h2 class="hero-h st">${preach.title}</h2><ol class="sermon">${lines.map(l => `<li>${l}</li>`).join("")}</ol>${preach.benediction ? `<p class="sermon-ben"><span class="sl">Benediction</span>${preach.benediction}</p>` : ""}<p class="share-hint">Screenshot this card and post it in GroupMe.</p>${goBtn("week", "Tuesday Recap")}Read the full recap</button></section>`;
+    h += `<section class="hero share"><div class="share-top"><span class="share-brand">Gambling Baptist</span><span class="share-wk">${esc(s.year)} · Week ${w}</span></div><p class="hero-k">${preach.kicker}</p><h2 class="hero-h st">${preach.title}</h2><ol class="sermon">${lines.map(l => `<li>${l}</li>`).join("")}</ol>${preach.benediction ? `<p class="sermon-ben"><span class="sl">Benediction</span>${preach.benediction}</p>` : ""}<p class="share-hint">Screenshot this card and post it in GroupMe.</p>${goBtn("week", "Weekly Recap")}Read the full recap</button></section>`;
     const rec0 = recordOfWeek();
     if (rec0) h += `<div class="didyou"><span class="dk">Did you know</span><span class="dt">${rec0}</span></div>`;
     h += gleaningsTile(s);
@@ -2311,38 +2311,36 @@ function wTeam(W, tm) {
       h += `<div class="cols two">`;
       h += `<div><h3>Trophy race</h3><div class="list">${pr.slice(0, 3).map((r, i) => row(r, i + 1)).join("")}</div></div>`;
       h += `<div><h3>Lid watch</h3><div class="list">${pr.slice(-3).map((r, i) => row(r, pr.length - 2 + i)).join("")}</div></div></div>`;
-      h += `<p class="fine">${pp.odds ? "Ranked by playoff odds from the Playoff Picture on the Bulletin." : "Ranked by the Pulpit Power Rankings on the Pew Chart."}</p>`;
+      h += `<p class="fine">${pp.odds ? "Ranked by playoff odds from the Playoff Picture." : "Ranked by the Power Rankings."}</p>`;
     }
 
     // Only here
     h += sec("The stuff Sleeper won't tell you", "Three seasons of league data, run through the numbers. Tap any card to dig in.");
-    // Cards sort into "This season" and "All time" by title
-    const SEASON_TILES = new Set(["Schedule help", "Walk a Mile in His Schedule", "Coaching %", "Spiritual gifts", "Trade chart", "Prophecy check", "The laborers", "Exodus"]);
-    const bucket = { season: [], all: [] };
-    const tile = (view, section, title, fact, extra) => { bucket[SEASON_TILES.has(title) ? "season" : "all"].push(`${goBtn(view, section, extra)}<span class="tt">${title}</span><span class="tf">${fact}</span><span class="tc" aria-hidden="true">›</span></button>`); return ""; };
+    // Cards sort by the tab they open (Nov 29)
+    const bucket = {};
+    const tile = (view, section, title, fact, extra) => { const hk = hubOf(view).k; (bucket[hk] = bucket[hk] || []).push(`${goBtn(view, section, extra)}<span class="tt">${title}</span><span class="tf">${fact}</span><span class="tc" aria-hidden="true">›</span></button>`); return ""; };
     const byLuck = s.standings.slice().sort((a, b) => b.luck - a.luck);
     if (byLuck.length > 1) h += tile("pews", "Everyone Plays Everyone", "Schedule help", `${esc(ownerName(byLuck[0].uid))}'s schedule has handed him ${sign(byLuck[0].luck)} wins his points did not earn. ${esc(ownerName(byLuck[byLuck.length - 1].uid))}'s has cost him ${f1(Math.abs(byLuck[byLuck.length - 1].luck))}.`);
-    { const X = s === st.model.latest ? exodusData() : null; if (X && X.sim) { const t = X.rows.slice().sort((a, b) => b.sim.title - a.sim.title)[0], g = X.rows.slice().sort((a, b) => b.str - a.str)[0]; h += tile("pews", "Exodus", "Exodus", `${esc(ownerName(t.uid))} has the best title odds, ${Math.round(t.sim.title * 100)}%.${g.uid !== t.uid ? ` ${esc(ownerName(g.uid))} has the strongest lineup for Weeks ${X.pw[0]} to ${X.pw[2]}.` : ` He also has the strongest lineup for Weeks ${X.pw[0]} to ${X.pw[2]}.`}`); } }
+    { const X = s === st.model.latest ? exodusData() : null; if (X && X.sim) { const t = X.rows.slice().sort((a, b) => b.sim.title - a.sim.title)[0], g = X.rows.slice().sort((a, b) => b.str - a.str)[0]; h += tile("standings", "Playoff Strength", "Playoff strength", `${esc(ownerName(t.uid))} has the best title odds, ${Math.round(t.sim.title * 100)}%.${g.uid !== t.uid ? ` ${esc(ownerName(g.uid))} has the strongest lineup for Weeks ${X.pw[0]} to ${X.pw[2]}.` : ` He also has the strongest lineup for Weeks ${X.pw[0]} to ${X.pw[2]}.`}`); } }
     let swing = null;
     if (s.regWeeks.length) s.uids.forEach(u => { const sw = scheduleSwap(s, u); const own = sw.find(x => x.own); const best = sw.filter(x => !x.own)[0]; if (own && best && (!swing || best.w - own.w > swing.d)) swing = { u, own, best, d: best.w - own.w }; });
-    if (swing && swing.d > 0) h += tile("rivals", "Walk a Mile in His Schedule", "Walk a Mile in His Schedule", `${esc(ownerName(swing.u))} is ${rec(swing.own)}. With ${esc(ownerName(swing.best.uid))}'s schedule he would be ${rec(swing.best)}.`, ` data-who="${esc(swing.u)}"`);
+    if (swing && swing.d > 0) h += tile("pews", "Schedule Swap", "Schedule swap", `${esc(ownerName(swing.u))} is ${rec(swing.own)}. With ${esc(ownerName(swing.best.uid))}'s schedule he would be ${rec(swing.best)}.`, ` data-who="${esc(swing.u)}"`);
     const led = tradeLedger(st.model);
-    if (led.length > 1) { const ringer = led.slice().sort((a, b) => b.rings - a.rings)[0]; const tail = ringer && ringer.rings ? ` ${esc(ownerName(ringer.uid))} is ${signInt(ringer.net)} on raw points, but ${ringer.rings} of his trades brought in players who started in his ${esc(ringer.ringYears.join(", "))} title run.` : ` ${esc(ownerName(led[led.length - 1].uid))} is ${signInt(led[led.length - 1].net)}.`; h += tile("trades", "The Business Meeting", "The trade ledger", `${esc(ownerName(led[0].uid))} leads at ${signInt(led[0].net)} points, all time.${tail}`); }
-    if (s.regWeeks.length >= 2) { const rc = reportCard(st.model, s).rows.slice().sort((a, b) => b.eff - a.eff); h += tile("standings", "Report Card", "Coaching %", `${esc(ownerName(rc[0].uid))} started ${(rc[0].eff * 100).toFixed(1)}% of his best possible lineup this year. ${esc(ownerName(rc[rc.length - 1].uid))} is at ${(rc[rc.length - 1].eff * 100).toFixed(1)}%.`); }
+    if (led.length > 1) { const ringer = led.slice().sort((a, b) => b.rings - a.rings)[0]; const tail = ringer && ringer.rings ? ` ${esc(ownerName(ringer.uid))} is ${signInt(ringer.net)} on raw points, but ${ringer.rings} of his trades brought in players who started in his ${esc(ringer.ringYears.join(", "))} title run.` : ` ${esc(ownerName(led[led.length - 1].uid))} is ${signInt(led[led.length - 1].net)}.`; h += tile("trades", "Trade Ledger", "The trade ledger", `${esc(ownerName(led[0].uid))} leads at ${signInt(led[0].net)} points, all time.${tail}`); }
+    if (s.regWeeks.length >= 2) { const rc = reportCard(st.model, s).rows.slice().sort((a, b) => b.eff - a.eff); h += tile("pews", "Report Card", "Coaching %", `${esc(ownerName(rc[0].uid))} started ${(rc[0].eff * 100).toFixed(1)}% of his best possible lineup this year. ${esc(ownerName(rc[rc.length - 1].uid))} is at ${(rc[rc.length - 1].eff * 100).toFixed(1)}%.`); }
     const commishUid = (Object.values(st.model.owners).find(o => o.handle === COMMISH) || {}).uid;
     const pairs = rivalryPairs(st.model, false).filter(p => p.n >= 3 && p.a !== commishUid && p.b !== commishUid).sort((a, b) => (b.diff / b.n) - (a.diff / a.n) || b.n - a.n);
-    if (pairs.length) { const p = pairs[0]; const lead = p.aw >= p.bw ? p.a : p.b, trail = lead === p.a ? p.b : p.a; const r = pairRecord(pairs, lead, trail); h += tile("rivals", "The Feud Board", "The Feud Board", `${esc(ownerName(lead))} owns ${esc(ownerName(trail))}, ${rec(r)} all time. Every current member's rivalries on one board.`); }
-    { const Wp = wireStats(st.model, "pickups", null).rows.filter(r => r.n >= 15); if (Wp.length >= 2) { const early = Wp.slice().sort((a, b) => a.med - b.med)[0]; const owl = Wp.filter(r => (r.blocks.night || 0) >= 5).sort((a, b) => b.share("night") - a.share("night"))[0]; const em = (Math.round(early.med) + 240) % 1440; h += tile("moves", "When the Flock Moves", "When the flock moves", `${esc(ownerName(early.uid))}'s median pickup lands at ${Math.floor(em / 60) % 12 || 12}:${String(em % 60).padStart(2, "0")} ${em < 720 ? "a.m." : "p.m."} ${owl ? `${esc(ownerName(owl.uid))} makes ${Math.round(owl.share("night") * 100)}% of his after 11 p.m.` : ""}`); } }
+    if (pairs.length) { const p = pairs[0]; const lead = p.aw >= p.bw ? p.a : p.b, trail = lead === p.a ? p.b : p.a; const r = pairRecord(pairs, lead, trail); h += tile("rivals", "Rivalry Grid", "Rivalry grid", `${esc(ownerName(lead))} owns ${esc(ownerName(trail))}, ${rec(r)} all time. Every current member's rivalries on one board.`); }
+    { const Wp = wireStats(st.model, "pickups", null).rows.filter(r => r.n >= 15); if (Wp.length >= 2) { const early = Wp.slice().sort((a, b) => a.med - b.med)[0]; const owl = Wp.filter(r => (r.blocks.night || 0) >= 5).sort((a, b) => b.share("night") - a.share("night"))[0]; const em = (Math.round(early.med) + 240) % 1440; h += tile("moves", "Waiver Timing", "Waiver timing", `${esc(ownerName(early.uid))}'s median pickup lands at ${Math.floor(em / 60) % 12 || 12}:${String(em % 60).padStart(2, "0")} ${em < 720 ? "a.m." : "p.m."} ${owl ? `${esc(ownerName(owl.uid))} makes ${Math.round(owl.share("night") * 100)}% of his after 11 p.m.` : ""}`); } }
     { const el = eloRatings(st.model).filter(r => !(st.model.owners[r.uid] || {}).orphan && st.model.owners[r.uid].active); if (el.length > 1) { const pk = el.slice().sort((a, b) => b.peak.elo - a.peak.elo)[0]; h += tile("history", "Elo Ratings", "Elo ratings", `${esc(ownerName(el[0].uid))} is the best team in the league by Elo, at ${Math.round(el[0].elo)}. ${pk.uid !== el[0].uid ? `${esc(ownerName(pk.uid))} holds the all-time peak, ${Math.round(pk.peak.elo)}.` : "He also holds the all-time peak."}`); } }
-    { const bbs = badBeats(st.model); if (bbs.length) { const b0 = bbs[0]; h += tile("history", "The Book of Numbers", "Bad beats", `${esc(ownerName(b0.uid))} scored ${f1(b0.pts)} in ${esc(b0.year)} week ${b0.week}, beat ${b0.beat} of ${b0.of} teams, and lost to ${esc(ownerName(b0.opp))}.`); } }
-    if (st.me) { const gd = giftsData(st.model.latest); const d = gd.data; if (d && d.rank[st.me]) { const r = d.rank[st.me], ks = G_CORE.slice().sort((x, y) => r[x] - r[y]); h += tile("gifts", "Spiritual Gifts", "Spiritual gifts", `Your strongest group ${d.mode === "current" ? "this week" : "lately"}: ${ks[0]}, ${ordinal(r[ks[0]])} in the league. Thinnest: ${ks[ks.length - 1]}, ${ordinal(r[ks[ks.length - 1]])}.`); } }
-    if (st.tv) { const top = st.tv.cons.list[0]; const fa = st.tv.cons.list.find(e => !(e.pid && st.tv.owner[e.pid])); h += tile("chart", "Trade Chart", "Trade chart", `${Object.keys(st.tv.week.sources).length} expert sources blended into one value. ${esc(top.name)} sits atop The Pulpit at ${f1(top.value)}.${fa ? ` Best free agent: ${esc(fa.name)} (${f1(fa.value)}).` : ""}`); }
-    { const W = s === st.model.latest ? wkOf() : null; if (W) { const top = Object.values(W.players).filter(p => p.g >= 3 && p.pos !== "QB").sort((a, b) => b.wpg - a.wpg)[0]; if (top) h += tile("work", "The Laborers", "The laborers", `${esc(s.pinfo(top.pid)[0] || top.pid)} gets the most work of any back or receiver: ${f1(top.wpg)} Workload points a game. Target trees, backfield splits, and who turns work into points.`); } }
-    { const pr = prophecy(s, st.model.projections); const tl = pr ? Object.values(pr.teams).filter(t => t.n) : []; if (tl.length > 1) { tl.sort((a, b) => b.perWeek - a.perWeek); const lo = tl[tl.length - 1]; h += tile("prophets", "Prophecy Check", "Prophecy check", `${esc(ownerName(tl[0].uid))}'s starters ${tl[0].perWeek >= 0 ? `beat Sleeper's projections by ${f1(tl[0].perWeek)} a week, the most in the league` : `came closest to Sleeper's projections, ${f1(Math.abs(tl[0].perWeek))} a week under`}. ${esc(ownerName(lo.uid))}'s are ${lo.perWeek >= 0 ? "up" : "down"} ${f1(Math.abs(lo.perWeek))}.`); } }
+    { const bbs = badBeats(st.model); if (bbs.length) { const b0 = bbs[0]; h += tile("history", "Record Book", "Bad beats", `${esc(ownerName(b0.uid))} scored ${f1(b0.pts)} in ${esc(b0.year)} week ${b0.week}, beat ${b0.beat} of ${b0.of} teams, and lost to ${esc(ownerName(b0.opp))}.`); } }
+    if (st.me) { const gd = giftsData(st.model.latest); const d = gd.data; if (d && d.rank[st.me]) { const r = d.rank[st.me], ks = G_CORE.slice().sort((x, y) => r[x] - r[y]); h += tile("gifts", "Roster Strength", "Roster strength", `Your strongest group ${d.mode === "current" ? "this week" : "lately"}: ${ks[0]}, ${ordinal(r[ks[0]])} in the league. Thinnest: ${ks[ks.length - 1]}, ${ordinal(r[ks[ks.length - 1]])}.`); } }
+    if (st.tv) { const top = st.tv.cons.list[0]; const fa = st.tv.cons.list.find(e => !(e.pid && st.tv.owner[e.pid])); h += tile("chart", "Trade Chart", "Trade chart", `${Object.keys(st.tv.week.sources).length} expert sources blended into one value. ${esc(top.name)} sits atop the chart at ${f1(top.value)}.${fa ? ` Best free agent: ${esc(fa.name)} (${f1(fa.value)}).` : ""}`); }
+    { const W = s === st.model.latest ? wkOf() : null; if (W) { const top = Object.values(W.players).filter(p => p.g >= 3 && p.pos !== "QB").sort((a, b) => b.wpg - a.wpg)[0]; if (top) h += tile("work", "Usage", "Usage", `${esc(s.pinfo(top.pid)[0] || top.pid)} gets the most work of any back or receiver: ${f1(top.wpg)} Workload points a game. Target trees, backfield splits, and who turns work into points.`); } }
+    { const pr = prophecy(s, st.model.projections); const tl = pr ? Object.values(pr.teams).filter(t => t.n) : []; if (tl.length > 1) { tl.sort((a, b) => b.perWeek - a.perWeek); const lo = tl[tl.length - 1]; h += tile("prophets", "Projections Check", "Projections check", `${esc(ownerName(tl[0].uid))}'s starters ${tl[0].perWeek >= 0 ? `beat Sleeper's projections by ${f1(tl[0].perWeek)} a week, the most in the league` : `came closest to Sleeper's projections, ${f1(Math.abs(tl[0].perWeek))} a week under`}. ${esc(ownerName(lo.uid))}'s are ${lo.perWeek >= 0 ? "up" : "down"} ${f1(Math.abs(lo.perWeek))}.`); } }
     const lids = st.model.seasons.filter(x => x.lid);
-    if (lids.length) h += tile("history", "Church History", "The lid ledger", lids.map(x => `${esc(ownerName(x.lid))} ${esc(x.year)}`).join(", ") + ". The toilet bowl lid remembers.");
-    if (bucket.season.length) h += `<h3 class="tiles-h">This season</h3><div class="tiles">${bucket.season.join("")}</div>`;
-    if (bucket.all.length) h += `<h3 class="tiles-h">All time</h3><div class="tiles">${bucket.all.join("")}</div>`;
+    if (lids.length) h += tile("history", "League History", "The lid ledger", lids.map(x => `${esc(ownerName(x.lid))} ${esc(x.year)}`).join(", ") + ". The toilet bowl lid remembers.");
+    HUBS.forEach(hb => { if (bucket[hb.k] && bucket[hb.k].length) h += `<h3 class="tiles-h">${esc(hb.q || hb.label)}</h3><div class="tiles">${bucket[hb.k].join("")}</div>`; });
     return h + refreshPanel();
   }
 
@@ -2359,14 +2357,15 @@ function wTeam(W, tm) {
     const h2h = headToHead(st.model, uid, null, true).filter(r => r.games >= 3);
     const nem = h2h.slice().sort((a, b) => ((a.w + a.t / 2) / a.games) - ((b.w + b.t / 2) / b.games) || b.games - a.games)[0];
     let out = `<section class="me-card"><div class="me-top"><span class="me-hi">${esc(ownerName(uid))}, here is your week</span><button class="linkish" data-me="">Not you?</button></div><div class="me-grid">`;
-    out += `<div><span class="mk">Record</span><span class="mv num">${row ? rec(row) : ""}</span><span class="md">${row ? ordinal(row.rank) + " in the standings" : ""}</span></div>`;
-    if (pRank) out += `<div><span class="mk">Power rank</span><span class="mv num">${ordinal(pRank)}</span><span class="md">of ${pr.length}</span></div>`;
-    if (row) out += `<div><span class="mk">Schedule help</span><span class="mv num">${sign(row.luck)}</span><span class="md">${row.luck > 0.5 ? "wins handed to you" : row.luck < -0.5 ? "wins taken from you" : "an honest record"}</span></div>`;
-    if (last) out += `<div><span class="mk">Week ${last.week}</span><span class="mv num ${last.result === "W" ? "w" : last.result === "L" ? "l" : ""}">${last.result} ${f1(last.pts)}</span><span class="md">vs ${esc(ownerName(last.opp))}, ${f1(last.oppPts)}</span></div>`;
+    const mg = (view, sec, extra) => `<button type="button" class="go me-go" data-go="${view}" data-sec="${esc(sec)}"${extra || ""}>`;
+    out += `${mg("standings", "Standings")}<span class="mk">Record</span><span class="mv num">${row ? rec(row) : ""}</span><span class="md">${row ? ordinal(row.rank) + " in the standings" : ""}</span></button>`;
+    if (pRank) out += `${mg("pews", "Power Rankings")}<span class="mk">Power rank</span><span class="mv num">${ordinal(pRank)}</span><span class="md">of ${pr.length}</span></button>`;
+    if (row) out += `${mg("pews", "Everyone Plays Everyone")}<span class="mk">Schedule help</span><span class="mv num">${sign(row.luck)}</span><span class="md">${row.luck > 0.5 ? "wins handed to you" : row.luck < -0.5 ? "wins taken from you" : "an honest record"}</span></button>`;
+    if (last) out += `${mg("week", "Weekly Recap", ` data-gweek="${last.week}"`)}<span class="mk">Week ${last.week}</span><span class="mv num ${last.result === "W" ? "w" : last.result === "L" ? "l" : ""}">${last.result} ${f1(last.pts)}</span><span class="md">vs ${esc(ownerName(last.opp))}, ${f1(last.oppPts)}</span></button>`;
     out += `</div>`;
     { const sd = !s.complete ? stakesData(s) : null; const g = sd && sd.games.find(x => x.a === uid || x.b === uid);
-      if (g) { const line = stakeSentence(uid, uid === g.a ? g.ca : g.cb, sd.pp); out += `<p class="me-line me-stake"><b>Week ${sd.week} vs ${esc(ownerName(uid === g.a ? g.b : g.a))}.</b> ${esc(line)} ${seriesLine(g, uid)}</p>`; } }
-    if (nem && nem.w < nem.l) out += `<p class="me-line">Your nemesis: <b>${esc(ownerName(nem.uid))}</b> owns you ${nem.w}-${nem.l}${nem.t ? "-" + nem.t : ""}.</p>`;
+      if (g) { const line = stakeSentence(uid, uid === g.a ? g.ca : g.cb, sd.pp); out += `<p class="me-line me-stake"><b>Week ${sd.week} vs ${esc(ownerName(uid === g.a ? g.b : g.a))}.</b> ${esc(line)} ${seriesLine(g, uid)} <button type="button" class="linkish" data-go="standings" data-sec="What's at Stake">What's at stake</button></p>`; } }
+    if (nem && nem.w < nem.l) out += `<p class="me-line">Your nemesis: <b>${esc(ownerName(nem.uid))}</b> owns you ${nem.w}-${nem.l}${nem.t ? "-" + nem.t : ""}. <button type="button" class="linkish" data-go="rivals" data-sec="Head to Head" data-who="${esc(uid)}" data-whob="${esc(nem.uid)}">Every meeting</button></p>`;
     if (st.tv) { const n = tvIdeas(uid).length; out += `<div class="me-ideas">${goBtn("advisor", "Trade Ideas")}${n ? `${n} trade ${n === 1 ? "idea" : "ideas"} for you this week` : "Open the Trade Advisor"}</button></div>`; }
     out += `</section>`;
     return out;
@@ -2459,7 +2458,7 @@ function wTeam(W, tm) {
     if (s.champion || s.lid) h += `</div>`;
     const done = s.regWeeks.length;
     const showFinal = s.finalTable && st.standView === "final";
-    h += sec("The Bulletin", !s.complete ? `Standings after week ${done}` : showFinal ? "Final standings after the playoffs" : "Final regular season standings");
+    h += sec("Standings", !s.complete ? `Standings after week ${done}` : showFinal ? "Final standings after the playoffs" : "Final regular season standings");
     if (s.finalTable) h += `<div class="chips" role="group" aria-label="Standings view"><button data-view="final" aria-pressed="${showFinal}">After playoffs</button><button data-view="regular" aria-pressed="${!showFinal}">Regular season</button></div>`;
     const altar = (cols, text, cls) => `<tr class="altar${cls ? " " + cls : ""}"><td colspan="${cols}"><span>${text}</span></td></tr>`;
     if (showFinal) {
@@ -2485,16 +2484,23 @@ function wTeam(W, tm) {
     }
     if (!s.complete && s.regWeeks.length) h += pictureBlock(s);
     if (!s.complete && s.regWeeks.length) h += stakesBlock(s);
-    h += `<div class="linkwrap"><button type="button" class="go-btn" data-go="pews" data-sec="">Power rankings and Everyone Plays Everyone are on the Pew Chart</button></div>`;
-    h += reportBlock(s);
+    if (s === st.model.latest) h += exodusBlock();
+    return h;
+  }
+
+
+  // Best and worst weeks (moved from Standings to the Weekly Recap, Nov 29)
+  function bestWorstBlock(s) {
+    if (!s.regWeeks.length) return "";
+    let h = "";
     const recs = seasonRecords(s, st.withPO);
-    h += sec("Mountaintops and Valleys", `${esc(s.year)} ${st.withPO ? "regular season and postseason" : "regular season"}`) + (s.playoffUids.size ? poChips() : "");
-    h += `<div class="cols"><div><h3>Mountaintop weeks</h3><div class="list">`;
+    h += sec("Best and Worst Weeks", `${esc(s.year)} ${st.withPO ? "regular season and postseason" : "regular season"}`) + (s.playoffUids.size ? poChips() : "");
+    h += `<div class="cols"><div><h3>Best weeks</h3><div class="list">`;
     recs.top.forEach(t => { h += `<div class="row"><div>${whoInline(t.uid, s)}${gameTag(t.game)}</div><div class="r">${f2(t.pts)}<small>Week ${t.week}</small></div></div>`; });
-    h += `</div></div><div><h3>Valley weeks</h3><div class="list">`;
+    h += `</div></div><div><h3>Worst weeks</h3><div class="list">`;
     recs.bottom.forEach(t => { h += `<div class="row"><div>${whoInline(t.uid, s)}${gameTag(t.game)}</div><div class="r">${f2(t.pts)}<small>Week ${t.week}</small></div></div>`; });
     h += `</div></div></div>`;
-    if (recs.streak) h += `<h3>Longest revival</h3><div class="row"><div>${whoInline(recs.streak.uid, s)}</div><div class="r">${recs.streak.n} straight wins</div></div>`;
+    if (recs.streak) h += `<h3>Longest win streak</h3><div class="row"><div>${whoInline(recs.streak.uid, s)}</div><div class="r">${recs.streak.n} straight wins</div></div>`;
     return h;
   }
 
@@ -2562,7 +2568,7 @@ function wTeam(W, tm) {
     const sd = stakesData(s); if (!sd) return "";
     let h = sec("What's at Stake", `Week ${sd.week}, game by game. "Let us run with endurance the race that is set before us." Hebrews 12:1. The biggest swing in playoff odds comes first.`);
     sd.games.forEach((g, i) => { h += stakeCard(g, sd.pp, i === 0); });
-    h += `<details class="explain"><summary>How the stakes work</summary><p>These come from the same 10,000 simulations as the playoff odds. Each simulation plays out the rest of the regular season. We then split them by who won this week's game, so "Win" is the playoff odds across the simulations where that team won, and "Lose" across the ones where it lost.</p><p>Last place means last in the regular-season standings, which puts a team on the road to the lid. The lid itself is settled in the toilet bowl.</p><p>The Elo lean comes from the league Elo ratings on Church History. Position ranks come from Spiritual Gifts for this week. The series counts every meeting, playoffs and toilet bowl included.</p></details>`;
+    h += `<details class="explain"><summary>How the stakes work</summary><p>These come from the same 10,000 simulations as the playoff odds. Each simulation plays out the rest of the regular season. We then split them by who won this week's game, so "Win" is the playoff odds across the simulations where that team won, and "Lose" across the ones where it lost.</p><p>Last place means last in the regular-season standings, which puts a team on the road to the lid. The lid itself is settled in the toilet bowl.</p><p>The Elo lean comes from the league Elo ratings in League History. Position ranks come from Roster Strength for this week. The series counts every meeting, playoffs and toilet bowl included.</p></details>`;
     return h;
   }
 
@@ -2584,7 +2590,7 @@ function wTeam(W, tm) {
       s.standings.forEach(r => { h += `<tr${r.uid === st.me ? ' class="me"' : ""}><td class="team"><span class="rank">${r.rank}</span>${whoInline(r.uid, s)}</td><td>${rec(r)}</td><td class="l-al">${stTag(r.uid)}</td></tr>`; });
       h += `</tbody></table></div><p class="stakes sm"><b>Playoff odds and schedule strength are waiting on data.</b> They need the remaining schedule, which the updated export now collects. Run the export again and they turn on.</p>`;
     }
-    if (pp.odds && s === st.model.latest) h += `<div class="linkwrap"><button type="button" class="go-btn" data-go="land" data-sec="">Pick the games yourself in The Promised Land</button></div>`;
+    if (pp.odds && s === st.model.latest) h += `<div class="linkwrap"><button type="button" class="go-btn" data-go="land" data-sec="">Pick the games yourself in the Playoff Simulator</button></div>`;
     h += `<details class="explain"><summary>How the playoff picture works</summary>${pp.odds ? `<p>Playoff odds come from 10,000 simulations of the rest of the regular season. ${pp.roster ? `Each team's weekly score starts from its roster today: the best lineup it can set that week, with NFL byes and the commissioner's return calls. In every simulation, players can get hurt at the rate their position does in the NFL (about 4% a game, 2023 to 2025) and miss a realistic number of games. A player who is out today finishes his absence first. When nobody on the roster can fill a spot, the team uses a fill-in from waivers worth that position's waiver-wire average, never a zero. When a lead running back goes down, his handcuff steps into a bigger role for those weeks, from a table the commissioner reviews once a year, whoever owns either man. No one is promised tomorrow, and no starter is promised Sunday. The spread comes from each team's own scores so far.` : `Each team's weekly score is drawn from its own scoring so far, pulled slightly toward the league average because a few weeks is a small sample.`} Ties in the standings go to points for, the league's tiebreaker.</p><p>Schedule ranks each team's remaining opponents by how much they score: 1st is the toughest road left, ${ordinal(s.uids.length)} the easiest. Proj W is the average final win total across the simulations.</p>` : ""}<p>Clinched and Eliminated are exact, not simulated. Clinched means no combination of results can push the team out of the top ${s.playoffTeams}. Eliminated means at least ${s.playoffTeams} teams are already guaranteed to finish ahead.</p><p>Magic is the magic number: how many more wins guarantee a spot no matter what anyone else does. A team that ties on wins counts as a threat, because points for are not settled yet. Needs help means even winning out does not guarantee it.</p></details>`;
     return h;
   }
@@ -2626,16 +2632,16 @@ function wTeam(W, tm) {
     const view = canRev && st.prView === "rev" ? "rev" : "acts";
     if (view === "rev") {
       const rows = revRows(s), ex = mode === "ex", dl = deadlineOf(s);
-      let h = sec("Pulpit Power Rankings", ex ? "Revelation: who is built to win from here. Mostly roster strength from projected lineups, plus scoring so far." : "Revelation: who is built to win from here. Mostly roster strength from the trade values, plus scoring so far.");
-      h += prToggle(view, canRev) + (ex ? `<p class="stakes sm"><b>The trade deadline has passed (Week ${dl}).</b> Revelation now rates rosters the Exodus way, from projected lineups for every week left, not from trade values.</p>` : asOfBanner());
+      let h = sec("Power Rankings", ex ? "Looking ahead: who is built to win from here. Mostly roster strength from projected lineups, plus scoring so far." : "Looking ahead: who is built to win from here. Mostly roster strength from the trade values, plus scoring so far.");
+      h += prToggle(view, canRev) + (ex ? `<p class="stakes sm"><b>The trade deadline has passed (Week ${dl}).</b> Looking ahead now rates rosters the way Playoff Strength does, from projected lineups for every week left, not from trade values.</p>` : asOfBanner());
       h += `<div class="scroll"><table class="data" data-hide="3,4"><thead><tr><th>Team</th><th>Record</th><th>Roster</th><th>Pts/G</th><th>Last 3</th><th>Future</th></tr></thead><tbody>`;
       rows.forEach((r, i) => { h += `<tr${r.uid === st.me ? ' class="me"' : ""}><td class="team"><span class="rank">${i + 1}</span>${whoInline(r.uid, s)}</td><td>${rec(r)}</td><td>${f1(r.roster)}</td><td>${f1(r.ppg)}</td><td>${f1(r.recent)}</td><td><b>${f1(r.fscore)}</b></td></tr>`; });
       h += `</tbody></table></div>`;
-      h += ex ? `<details class="explain"><summary>How Revelation works</summary><p>Roster is each team's expected points a week from today's roster, for every week left: the rest of the regular season and Weeks ${s.pws} to ${s.pws + 2}, all weighted the same. Each week takes the best legal lineup from the same player numbers Exodus uses: 2026 scoring, workload, Sleeper's projection, the opponent, teammates, handcuffs, and the commissioner's return calls. Injuries come from ${REV_N} simulated seasons, so a deep bench is worth something when a starter goes down. The best roster is 100.</p><p>Future is 60% roster, 25% points per game, and 15% the last three weeks. Each part is scaled so the best team is 1 and the worst is 0. Before the trade deadline, roster comes from the trade values instead. It switches every season once the deadline week is scored.</p></details>` : `<details class="explain"><summary>How Revelation works</summary><p>Roster is the value of each team's current roster, scored so the strongest roster in the league is 100. It takes the best legal starting lineup by trade value, then adds a little bench depth: half the value of the best bench player, then 35%, 25%, and 15% for the next three. Kickers and defenses are left out. Rosters include this week's moves.</p><p>Future blends three measures, each scaled so the league's best team scores 1 and the worst scores 0: 60% roster, 25% points per game this season, and 15% the last three weeks.</p><p>Why so little for the last three weeks: in our league's 2024 and 2025 seasons, the season average predicted the rest of the season's scoring better than the last three weeks did, by a wide margin. Three games is mostly noise. Roster value already reflects injuries, trades, and players on the rise.</p><p>Trade values only go back to week 7 of 2026, so these weights are a judgment call, not yet tested against results. Revelation shows only for the current season.</p></details>`;
+      h += ex ? `<details class="explain"><summary>How Looking ahead works</summary><p>Roster is each team's expected points a week from today's roster, for every week left: the rest of the regular season and Weeks ${s.pws} to ${s.pws + 2}, all weighted the same. Each week takes the best legal lineup from the same player numbers Playoff Strength uses: 2026 scoring, workload, Sleeper's projection, the opponent, teammates, handcuffs, and the commissioner's return calls. Injuries come from ${REV_N} simulated seasons, so a deep bench is worth something when a starter goes down. The best roster is 100.</p><p>Future is 60% roster, 25% points per game, and 15% the last three weeks. Each part is scaled so the best team is 1 and the worst is 0. Before the trade deadline, roster comes from the trade values instead. It switches every season once the deadline week is scored.</p></details>` : `<details class="explain"><summary>How Looking ahead works</summary><p>Roster is the value of each team's current roster, scored so the strongest roster in the league is 100. It takes the best legal starting lineup by trade value, then adds a little bench depth: half the value of the best bench player, then 35%, 25%, and 15% for the next three. Kickers and defenses are left out. Rosters include this week's moves.</p><p>Future blends three measures, each scaled so the league's best team scores 1 and the worst scores 0: 60% roster, 25% points per game this season, and 15% the last three weeks.</p><p>Why so little for the last three weeks: in our league's 2024 and 2025 seasons, the season average predicted the rest of the season's scoring better than the last three weeks did, by a wide margin. Three games is mostly noise. Roster value already reflects injuries, trades, and players on the rise.</p><p>Trade values only go back to week 7 of 2026, so these weights are a judgment call, not yet tested against results. Revelation shows only for the current season.</p></details>`;
       return h;
     }
     const rows = powerRankings(s);
-    let h = sec("Pulpit Power Rankings", "Acts: who is preaching right now. Half all-play win rate, a quarter points per game, a quarter the last three weeks.");
+    let h = sec("Power Rankings", "Right now: who is playing best. Half all-play win rate, a quarter points per game, a quarter the last three weeks.");
     h += prToggle(view, canRev);
     h += `<div class="scroll"><table class="data" data-hide="2,3"><thead><tr><th>Team</th><th>Record</th><th>All-play %</th><th>Pts/G</th><th>Last 3</th><th>Power</th></tr></thead><tbody>`;
     rows.forEach((r, i) => { h += `<tr${r.uid === st.me ? ' class="me"' : ""}><td class="team"><span class="rank">${i + 1}</span>${whoInline(r.uid, s)}</td><td>${rec(r)}</td><td>${(r.ap * 100).toFixed(1)}</td><td>${f1(r.ppg)}</td><td>${f1(r.recent)}</td><td><b>${f1(r.score)}</b></td></tr>`; });
@@ -2644,7 +2650,7 @@ function wTeam(W, tm) {
 
   function prToggle(view, canRev) {
     if (!canRev) return "";
-    return `<div class="chips" role="group" aria-label="Power ranking view"><button data-prview="acts" aria-pressed="${view === "acts"}">Acts · right now</button><button data-prview="rev" aria-pressed="${view === "rev"}">Revelation · from here</button></div>`;
+    return `<div class="chips" role="group" aria-label="Power ranking view"><button data-prview="acts" aria-pressed="${view === "acts"}">Right now</button><button data-prview="rev" aria-pressed="${view === "rev"}">Looking ahead</button></div>`;
   }
 
   /* ---------- Book of Numbers (Benton, Nov 29): where each 2026 record came from ----------
@@ -2765,6 +2771,17 @@ function wTeam(W, tm) {
     return `<h3>Book of Numbers</h3><p class="muted sm">Where the ${r.w}-${r.l}${r.t ? "-" + r.t : ""} came from, in wins against an average team.</p>${bkWaterfall(r)}${bkKey()}<div class="linkwrap"><button type="button" class="go-btn" data-go="pews" data-sec="Book of Numbers">Compare the league</button></div>`;
   }
 
+  // Schedule Swap (moved from Rivalries to Power and Luck, Nov 29): one member's scores against every other schedule
+  function swapBlock(s) {
+    if (!s.regWeeks.length) return "";
+    const A = s.uids.includes(st.swapTeam) ? st.swapTeam : s.uids.includes(st.me) ? st.me : s.standings[0].uid;
+    const sw = scheduleSwap(s, A), own = sw.find(r => r.own);
+    let h = sec("Schedule Swap", `${esc(ownerName(A))}'s ${esc(s.year)} scores, replayed against every other team's schedule. His real record is ${rec(own)}.`);
+    h += `<div class="pick"><select id="swapTeam" aria-label="Whose scores">${s.standings.map(r => `<option value="${esc(r.uid)}"${r.uid === A ? " selected" : ""}>${esc(ownerName(r.uid))}</option>`).join("")}</select></div>`;
+    h += `<div class="list">${sw.map(r => `<div class="row"><div>${r.own ? "<b>His own schedule</b>" : `${esc(ownerName(r.uid))}'s schedule`}</div><div class="r ${r.w > own.w ? "w" : r.w < own.w ? "l" : ""}">${rec(r)}</div></div>`).join("")}</div>`;
+    return h;
+  }
+
   function allPlayBlock(s) {
     const years = st.model.seasons.map(x => x.year);
     if (st.apScope !== "all" && !years.includes(st.apScope)) st.apScope = s.year;
@@ -2792,9 +2809,9 @@ function wTeam(W, tm) {
     h += `<div class="awards">${rc.awards.map(a => `<div class="award"><span class="t">${esc(a.title)}</span><span class="v sm">${esc(a.value)}</span><span class="n">${esc(teamIn(a.uid, s))}</span><span class="d">${esc(ownerName(a.uid))}. ${esc(a.note)}.</span></div>`).join("")}</div>`;
     const rows = rc.rows.slice().sort((a, b) => b.eff - a.eff);
     const prR = prOf(s), fc = uid => { const c = prR && prR.teams[uid] && prR.teams[uid].calls; return c ? `<td>${c.n ? `${c.right}/${c.n}` : "0"}</td>` : ""; };
-    h += `<div class="scroll gap"><table class="data" data-hide="${prR ? "2,3,4,7,8" : "2,3,4,6,7"}"><thead><tr><th>Team</th><th>Coaching %</th><th>Pts left</th><th>Avg</th><th>Swing</th><th>Wrong calls</th>${prR ? "<th>Faith calls</th>" : ""}<th>Close L</th><th>Bad beats</th><th>Upsets</th></tr></thead><tbody>`;
+    h += `<div class="scroll gap"><table class="data" data-hide="${prR ? "2,3,4,7,8" : "2,3,4,6,7"}"><thead><tr><th>Team</th><th>Coaching %</th><th>Pts left</th><th>Avg</th><th>Swing</th><th>Wrong calls</th>${prR ? "<th>Lineup calls</th>" : ""}<th>Close L</th><th>Bad beats</th><th>Upsets</th></tr></thead><tbody>`;
     rows.forEach(r => { h += `<tr${r.uid === st.me ? ' class="me"' : ""}><td class="team">${whoInline(r.uid, s)}</td><td>${(r.eff * 100).toFixed(1)}</td><td>${f1(r.lost)}</td><td>${f1(r.avg)}</td><td>${f1(r.sd)}</td><td>${r.wrong}</td>${fc(r.uid)}<td>${r.closeL}</td><td>${r.badBeats}</td><td>${r.upsets}</td></tr>`; });
-    if (prR) h += `<p class="fine">Faith calls: lineup calls against Sleeper's projection that paid off, out of all such calls. <button type="button" class="linkish" data-go="prophets" data-sec="Walking by faith">See Prophecy Check</button></p>`;
+    if (prR) h += `<p class="fine">Lineup calls: calls against Sleeper's projection that paid off, out of all such calls. <button type="button" class="linkish" data-go="prophets" data-sec="Lineup calls">See Projections Check</button></p>`;
     h += `</tbody></table></div><details class="explain"><summary>How the report card works</summary><p>Coaching % is the points you scored divided by the best lineup you could have started from the same roster that week, with hindsight, using the lineup slots your league actually uses. Pts left is the season total of that gap.</p><p>Swing is the standard deviation of your weekly scores: low is steady, high is boom or bust. Close L counts losses by under 5 points. Upsets counts the weeks your win was the league's biggest upset, against a team whose win rate was at least 20 points higher going in.</p><p>Wrong calls counts the times a bench player who could legally fill a starting spot outscored the starter by 5 points or more. Each bench player and each starting spot counts once per week. Bad beats counts losses where you outscored at least 70% of the league that week.</p></details>`;
     return h;
   }
@@ -2817,7 +2834,7 @@ function wTeam(W, tm) {
       const lab = g.lidGame ? '<span class="tag lid glab">Lid game</span>' : g.kind === "consolation" ? '<span class="tag glab">Toilet bowl</span>' : g.title ? '<span class="tag gold glab">Championship</span>' : g.kind === "playoff" ? '<span class="tag gold glab">Playoff</span>' : "";
       h += `<div class="game">${lab}${side(g.a, g.b)}${side(g.b, g.a)}</div>`;
     });
-    return h + `</div>`;
+    return h + `</div>` + bestWorstBlock(s);
   }
 
   /* ---------- Rivalries ---------- */
@@ -2868,7 +2885,7 @@ function wTeam(W, tm) {
     }
 
     // Feud board
-    h += sec("The Feud Board", "Read across: the row member's record against the column member, all seasons. Blue squares mean the row member leads the series. Tan squares mean he trails. Tap a square for the full series.");
+    h += sec("Rivalry Grid", "Read across: the row member's record against the column member, all seasons. Blue squares mean the row member leads the series. Tan squares mean he trails. Tap a square for the full series.");
     const abbr = {}; const used = {};
     act.forEach(o => { let a = o.name.includes(" ") ? o.name.split(" ").map(x => x[0]).join("") : o.name.slice(0, 3); if (used[a]) a = o.name.slice(0, 2) + o.name.slice(-1); used[a] = 1; abbr[o.uid] = a; });
     h += `<div class="scroll"><table class="matrix"><thead><tr><th></th>${act.map(o => `<th title="${esc(o.name)}">${esc(abbr[o.uid])}</th>`).join("")}</tr></thead><tbody>`;
@@ -2887,7 +2904,7 @@ function wTeam(W, tm) {
     h += `</tbody></table></div><p class="fine">Current members only. ${st.withPO ? "Includes postseason games: playoffs, the championship, and the toilet bowl." : "Regular season games only. Switch to With postseason to add playoff and toilet bowl games."}</p>`;
 
     // Against the congregation
-    h += sec("Against the Congregation", `${esc(ownerName(A))} against every opponent.`);
+    h += sec("Against the League", `${esc(ownerName(A))} against every opponent.`);
     h += `<div class="chips" role="group" aria-label="Scope"><button data-scope="all" aria-pressed="${st.rivalScope === "all"}">All seasons</button><button data-scope="season" aria-pressed="${st.rivalScope === "season"}">${esc(s.year)} only</button></div>`;
     const rows = headToHead(st.model, A, st.rivalScope === "season" ? s.year : null, st.withPO);
     if (!rows.length) h += `<p class="empty">No games in this range.</p>`;
@@ -2903,15 +2920,6 @@ function wTeam(W, tm) {
       h += `</tbody></table></div>`;
     }
 
-    // Schedule swap
-    if (s.uids.includes(A) && s.regWeeks.length) {
-      const sw = scheduleSwap(s, A);
-      const own = sw.find(r => r.own);
-      h += sec("Walk a Mile in His Schedule", `${esc(ownerName(A))}'s ${esc(s.year)} scores, replayed against every other team's schedule. His real record is ${rec(own)}.`);
-      h += `<div class="list">${sw.map(r => `<div class="row"><div>${r.own ? "<b>His own schedule</b>" : `${esc(ownerName(r.uid))}'s schedule`}</div><div class="r ${r.w > own.w ? "w" : r.w < own.w ? "l" : ""}">${rec(r)}</div></div>`).join("")}</div>`;
-    } else if (!s.uids.includes(A)) {
-      h += `<p class="fine">Walk a Mile in His Schedule appears when the first member played in ${esc(s.year)}.</p>`;
-    }
     return h;
   }
 
@@ -2924,7 +2932,7 @@ function wTeam(W, tm) {
     let g = heatAxis(L, cw, 11);
     HOURS.forEach((hh, j) => { const v = r.hours[hh]; g += `<rect class="hc h${heatLvl(v, rmax)}" x="${L + j * cw + 0.5}" y="19" width="${cw - 1.5}" height="${rh - 3}" rx="2" data-tip="${esc(`${hrLong(hh)} hour: ${v} ${v === 1 ? "pickup" : "pickups"}`)}"/>`; });
     const top = BLOCKS.slice().sort((a, b) => r.share(b.key) - r.share(a.key))[0];
-    return `<h3>When he works the wire</h3><figure class="chart"><figcaption><span class="muted sm">Median pickup time: <b>${clock(r.med)}</b>, busiest block: ${top.name}, ${Math.round(r.share(top.key) * 100)}% of ${r.n} pickups.</span></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pickups by hour">${g}</svg></figure><div class="linkwrap">${goBtn("moves", "When the Flock Moves")}See everyone's hours</button></div>`;
+    return `<h3>When he works the wire</h3><figure class="chart"><figcaption><span class="muted sm">Median pickup time: <b>${clock(r.med)}</b>, busiest block: ${top.name}, ${Math.round(r.share(top.key) * 100)}% of ${r.n} pickups.</span></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pickups by hour">${g}</svg></figure><div class="linkwrap">${goBtn("moves", "Waiver Timing")}See everyone's hours</button></div>`;
   }
 
   // Member page: this season's roster strength, from Revelation and Spiritual Gifts
@@ -2933,13 +2941,13 @@ function wTeam(W, tm) {
     const ros = st.gCache[s.year + ":ros"], cur = st.gCache[s.year + ":cur"];
     if (!ros || !ros.rank[uid]) return "";
     const fut = revRows(s) || [], exM = revMode(s) === "ex", fi = fut.findIndex(r => r.uid === uid), fr = fut[fi];
-    let h = `<h3>The roster, by gift</h3><div class="me-grid mini">`;
-    if (fr) h += `<div><span class="mk">Revelation</span><span class="mv num">${ordinal(fi + 1)}</span><span class="md">of ${fut.length}, looking ahead</span></div><div><span class="mk">${exM ? "Roster strength" : "Roster value"}</span><span class="mv num">${f1(fr.roster)}</span><span class="md">best roster = 100</span></div>`;
+    let h = `<h3>Roster strength</h3><div class="me-grid mini">`;
+    if (fr) h += `<div><span class="mk">Looking ahead</span><span class="mv num">${ordinal(fi + 1)}</span><span class="md">of ${fut.length}, looking ahead</span></div><div><span class="mk">${exM ? "Roster strength" : "Roster value"}</span><span class="mv num">${f1(fr.roster)}</span><span class="md">best roster = 100</span></div>`;
     if (cur && cur.rank[uid]) h += `<div><span class="mk">Week ${cur.week}</span><span class="mv num">${ordinal(cur.rank[uid].total)}</span><span class="md">${cur.scoring === "proj" ? "projected lineup" : "lineup by value"}</span></div>`;
     h += `</div><div class="gbars">`;
     const r = ros.rank[uid], t = ros.teams[uid];
     G_KEYS.slice().sort((a, b) => r[a] - r[b]).forEach(k => { const band = gBand(r[k], ros.n); h += `<div class="grow"><span class="gl">${k}</span><span class="gbar" role="img" aria-label="${k}: ${ordinal(r[k])} of ${ros.n}"><i class="${band}" style="width:${Math.max(3, t.groups[k] / ros.max[k] * 100).toFixed(1)}%"></i></span><span class="gr ${band}">#${r[k]}</span></div>`; });
-    h += `</div><p class="fine">Rest of season, by trade value.</p><div class="linkwrap"><button type="button" class="go-btn" data-go="gifts" data-sec="Spiritual Gifts" data-gteam="${esc(uid)}">Open in Spiritual Gifts</button></div>`;
+    h += `</div><p class="fine">Rest of season, by trade value.</p><div class="linkwrap"><button type="button" class="go-btn" data-go="gifts" data-sec="Roster Strength" data-gteam="${esc(uid)}">Open in Roster Strength</button></div>`;
     return h;
   }
 
@@ -2948,10 +2956,11 @@ function wTeam(W, tm) {
     if (!st.member || !st.model.owners[st.member]) st.member = (pool.find(o => o.handle === "BentonPerret") || pool[0]).uid;
     const p = memberProfile(st.model, st.member);
     const o = p.o;
-    let h = sec("Member Directory", "One page per member, every season.");
+    let h = sec("Members", "One page per member, every season.");
     h += `<div class="pick"><select id="member" aria-label="Member">${ownerOptions(st.member)}</select></div>`;
     h += `<div class="champ"><div class="glyph" aria-hidden="true"></div><div><b>${esc(o.name)}</b>${o.active ? "" : '<span class="tag">Retired</span>'}<div class="muted">${esc(o.handle || "")} on Sleeper. Member since ${esc(o.seasons[0])}, ${o.seasons.length} ${o.seasons.length === 1 ? "season" : "seasons"}.</div></div></div>`;
-    const tile = (t, v, d) => `<div class="award"><span class="t">${t}</span><span class="v sm">${v}</span>${d ? `<span class="d">${d}</span>` : ""}</div>`;
+    const TGO = { Record: ["standings", "Standings"], "All-play": ["pews", "Everyone Plays Everyone"], Hardware: ["history", "League History"], Coaching: ["pews", "Report Card"], Projections: ["prophets", "Starters vs. projection"], "Lineup calls": ["prophets", "Lineup calls"], "Best week": ["history", "Record Book"], "Worst week": ["history", "Record Book"], "Trade balance": ["trades", "Trade Ledger"], Elo: ["history", "Elo Ratings"], "Close games": ["history", "Close-Game Record"] };
+    const tile = (t, v, d) => { const g = TGO[t]; const body = `<span class="t">${t}</span><span class="v sm">${v}</span>${d ? `<span class="d">${d}</span>` : ""}`; return g ? `<button type="button" class="go award award-go" data-go="${g[0]}" data-sec="${esc(g[1])}">${body}</button>` : `<div class="award">${body}</div>`; };
     h += `<h3>By the numbers</h3><div class="awards">`;
     h += tile("Record", rec(p.at), `${((p.at.pct || 0) * 100).toFixed(1)}% in the regular season`);
     h += tile("All-play", `${p.ap.allW || 0}-${p.ap.allL || 0}`, `Schedule help ${sign(p.ap.luck || 0)} wins`);
@@ -2960,8 +2969,8 @@ function wTeam(W, tm) {
     const prM = prOf(st.model.latest), TM = prM && prM.teams[st.member];
     if (TM && TM.n) {
       const rk = Object.values(prM.teams).filter(t => t.n).sort((a, b) => b.perWeek - a.perWeek), i = rk.findIndex(t => t.uid === st.member);
-      h += tile("Prophecy", `${sign(TM.perWeek)} a week`, `${ordinal(i + 1)} of ${rk.length}. ${esc(st.model.latest.year)} starters against projection`);
-      h += tile("Walking by faith", TM.calls.n ? `${TM.calls.right} of ${TM.calls.n}` : "No calls", TM.calls.n ? `Lineup calls against projection paid off, ${sign(TM.calls.net)} net` : "Always started the higher projection");
+      h += tile("Projections", `${sign(TM.perWeek)} a week`, `${ordinal(i + 1)} of ${rk.length}. ${esc(st.model.latest.year)} starters against projection`);
+      h += tile("Lineup calls", TM.calls.n ? `${TM.calls.right} of ${TM.calls.n}` : "No calls", TM.calls.n ? `Lineup calls against projection paid off, ${sign(TM.calls.net)} net` : "Always started the higher projection");
     }
     if (p.hi) h += tile("Best week", f2(p.hi.pts), `${esc(p.hi.year)} week ${p.hi.week}`);
     if (p.lo) h += tile("Worst week", f2(p.lo.pts), `${esc(p.lo.year)} week ${p.lo.week}`);
@@ -2989,9 +2998,9 @@ function wTeam(W, tm) {
     }
     if (st.tv && st.model.latest.uids.includes(st.member) && !st.model.latest.complete) h += memberRoster(st.member);
     if (st.model.latest.uids.includes(st.member)) h += bookMember(st.member);
-    { const s0 = st.model.latest; if (s0.drafted.length && s0.uids.includes(st.member)) { const c = draftData(s0).cards.find(x => x.uid === st.member); if (c) h += `<div class="row sower-line"><div>${gradeTag(c.grade)} <b>Draft grade</b> <span class="muted">${esc(s0.year)}: ${c.kept.length} of ${c.n} still on the roster, ${c.traded.length} traded, ${c.dropped.length} dropped</span></div><div class="r"><button type="button" class="linkish" data-go="draft" data-sec="The Sower">The Sower</button></div></div>`; } }
+    { const s0 = st.model.latest; if (s0.drafted.length && s0.uids.includes(st.member)) { const c = draftData(s0).cards.find(x => x.uid === st.member); if (c) h += `<div class="row sower-line"><div>${gradeTag(c.grade)} <b>Draft grade</b> <span class="muted">${esc(s0.year)}: ${c.kept.length} of ${c.n} still on the roster, ${c.traded.length} traded, ${c.dropped.length} dropped</span></div><div class="r"><button type="button" class="linkish" data-go="draft" data-sec="Draft Grades">Draft Grades</button></div></div>`; } }
     if (st.tv && st.model.latest.uids.includes(st.member)) { const ideas = tvIdeas(st.member); h += `<h3>Trade ideas this week</h3>` + (ideas.length ? `<div class="ideas">${ideas.map((t, i) => ideaCard(st.member, t, i, st.member !== st.me)).join("")}</div>` : `<p class="fine">No trade passes both the fair and the win-win test for him this week.</p>`); }
-    if (p.bestPick) h += `<h3>Best draft pick</h3><div class="row"><div><b>${esc(p.bestPick.name)}</b> <span class="muted">${esc(p.bestPick.position)}, ${esc(p.bestPick.year)} pick ${p.bestPick.pick_no}</span></div><div class="r">${f1(p.bestPick.seasonPts)}<small>${ordinal(p.bestPick.ptsRank)} in points</small></div></div>`;
+    if (p.bestPick) h += `<h3>Best draft pick</h3><div class="row"><div><b>${pn(p.bestPick.player_id, p.bestPick.name)}</b> <span class="muted">${esc(p.bestPick.position)}, ${esc(p.bestPick.year)} pick ${p.bestPick.pick_no}</span></div><div class="r">${f1(p.bestPick.seasonPts)}<small>${ordinal(p.bestPick.ptsRank)} in points</small></div></div>`;
     if (p.ledger && p.ledger.best) h += `<h3>Best trade</h3><div class="row"><div>Got <b>${esc(p.ledger.best.got.join(", ") || "picks")}</b> <span class="muted">for ${esc(p.ledger.best.gave.join(", ") || "picks")}</span></div><div class="r ${p.ledger.best.net >= 0 ? "w" : "l"}">${signInt(p.ledger.best.net)}<small>${esc(p.ledger.best.year)} week ${p.ledger.best.week}</small></div></div>`;
     return h;
   }
@@ -2999,19 +3008,19 @@ function wTeam(W, tm) {
   /* ---------- Church History ---------- */
   function history() {
     const at = allTime(st.model, st.withPO);
-    let h = sec("Church History", "Champions and lid holders by year.");
+    let h = sec("League History", "Champions and lid holders by year.");
     h += `<div class="stakes"><b>The stakes</b><p>The champion takes home the trophy and picks the charity that gets the pot. Last place takes home an actual toilet bowl lid, decided by the toilet bowl bracket.</p></div><div class="list">`;
     at.champs.slice().reverse().forEach(c => {
       const s = seasonOf(c.year);
       h += c.champion ? `<div class="row yr"><div class="hw"><div><span class="tag gold flush">Trophy</span><div>${whoInline(c.champion, s)}<span class="muted sm hw-n">beat ${esc(ownerName(c.runnerUp))} in the final</span></div></div><div><span class="tag lid flush">Lid</span><div>${c.lid ? whoInline(c.lid, s) : '<span class="muted">none</span>'}</div></div></div><div class="r">${esc(c.year)}</div></div>`
         : `<div class="row"><div class="muted">Season in progress</div><div class="r">${esc(c.year)}</div></div>`;
     });
-    h += `</div>` + sec("Membership Roll", "Every member since year one.") + poChips();
+    h += `</div>` + sec("All-Time Members", "Every member since year one.") + poChips();
     h += `<div class="scroll"><table class="data" data-hide="1,4,5"><thead><tr><th>Member</th><th>Seasons</th><th>Record</th><th>Win %</th><th>Pts/G</th><th>Playoffs</th><th>Titles</th><th>Lids</th></tr></thead><tbody>`;
     at.table.forEach(r => { h += `<tr><td class="team"><b>${esc(r.name)}</b>${r.active ? "" : '<span class="tag">Retired</span>'}</td><td>${r.seasons}</td><td>${rec(r)}</td><td>${(r.pct * 100).toFixed(1)}</td><td>${f1(r.ppg)}</td><td>${r.playoffs}</td><td>${r.titles ? `<span class="tag gold flush">${r.titles}</span>` : "0"}</td><td>${r.lids ? `<span class="tag lid flush">${r.lids}</span>` : "0"}</td></tr>`; });
     h += `</tbody></table></div><p class="fine">${st.withPO ? "Records include postseason games: playoffs, the championship, and the toilet bowl." : "Records count regular season games."} Members are tracked by Sleeper account, so a new team name keeps the same history.</p>`;
     const line = (t, extra) => `<div class="row"><div><b>${esc(teamIn(t.uid, seasonOf(t.year)))}</b> <span class="muted">${esc(ownerName(t.uid))}</span>${gameTag(t.game)}</div><div class="r">${extra}<small>${esc(t.year)} week ${t.week}</small></div></div>`;
-    h += sec("The Book of Numbers", st.withPO ? "All-time records, postseason included." : "All-time records, regular season.");
+    h += sec("Record Book", st.withPO ? "All-time records, postseason included." : "All-time records, regular season.");
     h += `<div class="cols"><div><h3>Highest scores</h3><div class="list">${at.top.map(t => line(t, f2(t.pts))).join("")}</div></div>`;
     h += `<div><h3>Lowest scores</h3><div class="list">${at.bottom.map(t => line(t, f2(t.pts))).join("")}</div></div>`;
     const gline = g => { const wn = g.a.pts >= g.b.pts ? g.a : g.b, ls = wn === g.a ? g.b : g.a; return `<div class="row"><div><b>${esc(ownerName(wn.uid))}</b> <span class="muted">over ${esc(ownerName(ls.uid))}</span>${gameTag(g)}</div><div class="r">${f2(g.margin)}<small>${esc(g.year)} week ${g.week}</small></div></div>`; };
@@ -3092,11 +3101,11 @@ function wTeam(W, tm) {
     const steals = healthy.filter(p => p.gap > 0).sort((a, b) => b.gap - a.gap).slice(0, 5);
     const busts = healthy.filter(p => p.round <= 3 && p.gap < 0).sort((a, b) => a.gap - b.gap).slice(0, 5);
     const pline = p => `<div class="row"><div><b>${pn(p.player_id || p.pid, p.name)}</b> <span class="muted">${esc(p.position)}, ${esc(ownerName(p.uid))}, pick ${p.pick_no}</span></div><div class="r ${p.gap > 0 ? "w" : "l"}">${live ? sign(p.gap) : (p.gap > 0 ? "+" : "") + p.gap}<small>${live ? `worth ${f1(p.val)}, pick expects ${f1(p.exp)}` : `drafted ${esc(p.position)}${p.draftPos}, finished ${esc(p.position)}${p.finishPos}`}</small></div></div>`;
-    h += `<div class="cols"><div><h3>Loaves and fishes</h3><p class="fine top">Picks that fed a multitude: ${live ? "the most value over what the pick should bring" : "the biggest climbs above where they were drafted at their position"}.</p><div class="list">${steals.map(pline).join("") || '<p class="empty">None yet.</p>'}</div></div><div><h3>Built on sand</h3><p class="fine top">First three rounds, healthy, and washed out anyway.</p><div class="list">${busts.map(pline).join("") || '<p class="empty">None. Every early pick held up.</p>'}</div></div></div>`;
+    h += `<div class="cols"><div><h3>Steals</h3><p class="fine top">Picks that fed a multitude: ${live ? "the most value over what the pick should bring" : "the biggest climbs above where they were drafted at their position"}.</p><div class="list">${steals.map(pline).join("") || '<p class="empty">None yet.</p>'}</div></div><div><h3>Busts</h3><p class="fine top">First three rounds, healthy, and washed out anyway.</p><div class="list">${busts.map(pline).join("") || '<p class="empty">None. Every early pick held up.</p>'}</div></div></div>`;
     // The Prayer List: early picks lost to injury
     const rank = p => (p.status === "IR" || p.status === "Out" || p.status === "PUP" ? 0 : 1);
     const pray = D.picks.filter(p => p.hurt && p.round <= 6).sort((a, b) => rank(a) - rank(b) || b.zero - a.zero || a.pick_no - b.pick_no);
-    h += `<h3>The prayer list</h3><p class="fine top">Picks from the first six rounds lost to injury. Lift them up.</p>`;
+    h += `<h3>Lost to injury</h3><p class="fine top">Picks from the first six rounds lost to injury. Lift them up.</p>`;
     if (!pray.length) h += `<p class="empty">Nobody on it. Praise be.</p>`;
     else {
       const show = st.prayAll ? pray : pray.slice(0, 8);
@@ -3108,7 +3117,7 @@ function wTeam(W, tm) {
     const totals = {};
     d.forEach(p => { totals[p.uid] = (totals[p.uid] || 0) + p.seasonPts; });
     const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-    h += `<h3>The harvest</h3><p class="fine top">Total points from each member's draft class, wherever those players ended up.</p><div class="list">`;
+    h += `<h3>Draft class points</h3><p class="fine top">Total points from each member's draft class, wherever those players ended up.</p><div class="list">`;
     ranked.forEach(([uid, pts], i) => { h += `<div class="row"><div><span class="rank">${i + 1}</span>${whoInline(uid, s)}</div><div class="r">${f1(pts)}</div></div>`; });
     h += `</div>`;
     const slots = [];
@@ -3127,7 +3136,7 @@ function wTeam(W, tm) {
   // The Sower: one report card per draft class (Matthew 13)
   function sowerBlock(s, D) {
     const live = D.live, unit = live ? "value" : "spots";
-    let h = sec("The Sower", `"Some fell on good soil, where it produced a crop." Matthew 13:8. Each draft class, graded on a curve against the league${live ? ", and regraded every week as values move" : ""}.`);
+    let h = sec("Draft Grades", `Each draft class, graded on a curve against the league${live ? ", and regraded every week as values move" : ""}. "Some fell on good soil, where it produced a crop." Matthew 13:8.`);
     const prevG = live && D.trend && D.trend.length > 1 ? D.trend[D.trend.length - 2] : null;
     D.cards.forEach(c => {
       const was = prevG && prevG.grades[c.uid] && prevG.grades[c.uid] !== c.grade ? `<span class="sw-was">Was ${esc(prevG.grades[c.uid])} in week ${prevG.week}</span>` : "";
@@ -3152,7 +3161,7 @@ function wTeam(W, tm) {
     if (!m.some(x => x.type !== "trade")) return sec("Waiver Wire", "") + `<p class="empty">No waiver or free agent moves recorded for ${esc(s.year)}.</p>`;
     let h = sec("Waiver Wire", `${esc(s.year)} pickups, drops, and claims.`);
     const adds = m.filter(x => (x.type === "waiver" || x.type === "free_agent") && x.pts > 0).sort((a, b) => b.pts - a.pts).slice(0, 8);
-    h += `<h3>Found sheep</h3><p class="fine top">Best pickups, counting only weeks the player started for the team that added him.</p>`;
+    h += `<h3>Best pickups</h3><p class="fine top">Best pickups, counting only weeks the player started for the team that added him.</p>`;
     h += adds.length ? `<div class="list">${adds.map(x => `<div class="row"><div><b>${esc(x.name)}</b> <span class="muted">${esc(x.pos)}, ${esc(teamIn(x.uid, s))}${x.dropped.length ? ", dropped " + esc(x.dropped.join(", ")) : ""}</span></div><div class="r">${f1(x.pts)}<small>added week ${x.week}</small></div></div>`).join("")}</div>` : `<p class="empty">No pickup has scored in a starting lineup yet.</p>`;
     h += gleanBlock(s);
     h += wireBlock(s);
@@ -3160,23 +3169,21 @@ function wTeam(W, tm) {
     m.filter(x => x.type === "waiver" || x.type === "free_agent").forEach(x => { count[x.uid] = (count[x.uid] || 0) + 1; });
     const busy = Object.entries(count).sort((a, b) => b[1] - a[1]);
     h += prodigalBlock(s);
-    h += sec("Never Misses a Wednesday", `Most waiver and free agent adds in ${esc(s.year)}.`) + `<div class="list">${busy.map(([uid, n]) => `<div class="row"><div>${whoInline(uid, s)}</div><div class="r">${n} ${n === 1 ? "add" : "adds"}</div></div>`).join("")}</div>`;
+    h += sec("Most Waiver Adds", `Most waiver and free agent adds in ${esc(s.year)}.`) + `<div class="list">${busy.map(([uid, n]) => `<div class="row"><div>${whoInline(uid, s)}</div><div class="r">${n} ${n === 1 ? "add" : "adds"}</div></div>`).join("")}</div>`;
     return h;
   }
 
   /* ---------- Trades ---------- */
-  // Trade Desk: one hub over the Advisor, the Trade Chart, and the trade Ledger
-  const deskBar = v => `<div class="desk"><div class="desk-t"><b>Trade Desk</b><span class="muted sm">"Give, and it will be given to you." Luke 6:38</span></div><nav class="seg" aria-label="Trade Desk">${[["advisor", "Advisor"], ["chart", "Chart"], ["trades", "Ledger"]].map(([k, l]) => `<a href="#${k}"${k === v ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav></div>`;
   function trades() {
     const s = season();
-    let h = deskBar("trades") + sec("Trades", `${esc(s.year)} trades, plus the all-time trade ledger.`);
+    let h = sec("Trade History", `${esc(s.year)} trades, plus the all-time trade ledger.`);
     const m = s.moves;
     h += ledgerBlock(s);
     const trades = m.filter(x => x.type === "trade");
     const live = !!(st.tv && s === st.model.latest && String(st.tv.week.season) === String(s.year));
     const TS = live && trades.length ? scalesData(s) : null;
     if (TS) h += scalesBlock(s, TS);
-    h += sec("Potluck Swaps", `Every ${esc(s.year)} trade, newest first.${TS ? " Each one weighed two ways: points so far, and value today." : ""}`);
+    h += sec("Every Trade", `Every ${esc(s.year)} trade, newest first.${TS ? " Each one weighed two ways: points so far, and value today." : ""}`);
     if (!trades.length) h += `<p class="empty">No trades this season.</p>`;
     const lastScored = Math.max(0, ...s.teamWeeks.filter(x => x.pts != null).map(x => x.week));
     trades.slice().reverse().forEach(t => {
@@ -3209,14 +3216,14 @@ function wTeam(W, tm) {
     return `<p class="scale-line"><span><b>Points so far:</b> ${r.fresh ? "no games yet" : ptsTxt}.</span> <span><b>Value today:</b> ${now}.${then}${moved}</span></p>`;
   }
   function scalesBlock(s, TS) {
-    let h = sec("Weighed on the Scales", `"You have been weighed on the scales and found wanting." Daniel 5:27. Every ${esc(s.year)} trade judged again with this week's trade values, wherever the players are now.`);
+    let h = sec("Trade Grades", `Every ${esc(s.year)} trade judged again with this week's trade values, wherever the players are now. "You have been weighed on the scales and found wanting." Daniel 5:27.`);
     const bal = Object.entries(TS.bal).sort((a, b) => b[1] - a[1]);
     h += `<h3>Value balance</h3><p class="fine top">Value received minus value sent, across every trade this season, using the Trade Advisor's math.</p><div class="list">`;
     bal.forEach(([u, x], i) => { h += `<div class="row${u === st.me ? " me" : ""}"><div><span class="rank">${i + 1}</span>${whoInline(u, s)}</div><div class="r ${x > 0.5 ? "w" : x < -0.5 ? "l" : ""}">${sign(x)}</div></div>`; });
     h += `</div>`;
     const spoiled = TS.rows.filter(r => r.favors && !r.multi).sort((a, b) => Math.abs(b.ev.diff) - Math.abs(a.ev.diff)).slice(0, 3);
     if (spoiled.length) {
-      h += `<h3>Spoiled like manna</h3><p class="fine top">Kept overnight, it spoiled (Exodus 16:20). The trades that look most lopsided today.</p><div class="list">`;
+      h += `<h3>Most lopsided</h3><p class="fine top">Kept overnight, it spoiled (Exodus 16:20). The trades that look most lopsided today.</p><div class="list">`;
       spoiled.forEach(r => { const win = r.favors, lose = win === r.a ? r.b : r.a; const got = (win === r.a ? r.aGets : r.bGets).map(tvName).join(", "), gave = (win === r.a ? r.bGets : r.aGets).map(tvName).join(", "); h += `<div class="row"><div><b>${esc(ownerName(win))}</b> got ${esc(got)} <span class="muted">from ${esc(ownerName(lose))} for ${esc(gave)}, week ${r.t.week}</span></div><div class="r">${Math.round(Math.abs(r.ev.diff) * 100)}%<small>apart today</small></div></div>`; });
       h += `</div>`;
     }
@@ -3229,7 +3236,7 @@ function wTeam(W, tm) {
     const ix = pIdx(); if (!ix || ix.season !== s) return "";
     const rows = s.moves.filter(m => (m.type === "waiver" || m.type === "free_agent") && !["K", "DEF"].includes(String(m.pos).toUpperCase()) && !(st.model.owners[m.uid] || {}).orphan).map(m => ({ m, L: playerLine(ix, m.pid, { from: m.week, uid: m.uid }) })).filter(x => x.L.sum.n);
     if (!rows.length) return "";
-    let h = `<h3>Gleanings</h3><p class="fine top">Pickups against Sleeper's projection, counting only weeks on the roster of the member who added them. Kickers and defenses are left out.</p>`;
+    let h = `<h3>Pickups vs. projection</h3><p class="fine top">Pickups against Sleeper's projection, counting only weeks on the roster of the member who added them. Kickers and defenses are left out.</p>`;
     const by = {}; rows.forEach(x => { const b = by[x.m.uid] || (by[x.m.uid] = { uid: x.m.uid, n: 0, gap: 0, wk: 0 }); b.n++; b.gap += x.L.sum.gap; b.wk += x.L.sum.n; });
     const top = rows.slice().sort((a, b) => b.L.sum.gap - a.L.sum.gap).slice(0, 5);
     h += `<div class="list">${top.map(x => `<div class="row"><div><b>${pn(x.m.pid, x.m.name)}</b> <span class="muted">${esc(x.m.pos)}, ${esc(ownerName(x.m.uid))}, week ${x.m.week}</span></div><div class="r ${x.L.sum.gap > 0 ? "w" : "l"}">${sign(x.L.sum.gap)}<small>beat it ${x.L.sum.beat} of ${x.L.sum.n} weeks</small></div></div>`).join("")}</div>`;
@@ -3240,7 +3247,7 @@ function wTeam(W, tm) {
 
   function prodigalBlock(s) {
     const list = prodigalSons(st.model, s.year).filter(x => !["K", "DEF"].includes(String(x.pos).toUpperCase())).slice(0, 6);
-    let h = sec("The Prodigal Son", `Players dropped in ${esc(s.year)} who came back to score for someone else. Kickers and defenses are left out, since everyone streams them.`);
+    let h = sec("Drops That Came Back", `Players dropped in ${esc(s.year)} who came back to score for someone else. Kickers and defenses are left out, since everyone streams them.`);
     if (!list.length) return h + `<p class="empty">No dropped player has started for another team yet.</p>`;
     h += `<div class="list">${list.map(x => `<div class="row"><div><b>${pn(x.pid, x.name)}</b> <span class="muted">${esc(x.pos)}. Dropped by ${esc(ownerName(x.dropper))} in week ${x.week}, mostly started by ${esc(ownerName(x.to))} since.</span></div><div class="r">${f1(x.pts)}<small>best ${f1(x.best.pts)}, week ${x.best.week}</small></div></div>`).join("")}</div>`;
     h += `<p class="fine">Counts points only while the player sat in another team's starting lineup. A player who goes off while unclaimed on waivers does not show up, so this list undercounts.</p>`;
@@ -3264,7 +3271,7 @@ function wTeam(W, tm) {
     const min = minFor(st.wireKind);
     const rows = W.rows.slice().sort((a, b) => ((a.n < min) - (b.n < min)) || a.med - b.med);
     const elig = rows.filter(r => r.n >= min);
-    let h = sec("When the Flock Moves", "What time of day each member works the waiver wire, in Central time.");
+    let h = sec("Waiver Timing", "What time of day each member works the waiver wire, in Central time.");
     h += `<div class="wire-filters"><div class="seg" role="group" aria-label="Move type">${[["pickups", "Pickups"], ["add", "Adds"], ["adddrop", "Add/drops"], ["drop", "Drops"], ["claim", "Claims"]].map(([k, l]) => `<button data-wk="${k}" aria-pressed="${st.wireKind === k}">${l}</button>`).join("")}</div></div>`;
     h += `<div class="chips" role="group" aria-label="Seasons"><button data-ws="all" aria-pressed="${!year}">All seasons</button><button data-ws="season" aria-pressed="${!!year}">${esc(s.year)} only</button></div>`;
     const defs = { pickups: "Free agent pickups: adds plus add/drops.", add: "Free agent adds into an open roster spot.", adddrop: "Free agent pickups that also dropped a player.", drop: "Releases with no pickup.", claim: "Waiver claims. The time shown is when the claim was entered." };
@@ -3384,7 +3391,7 @@ function wTeam(W, tm) {
   function ledgerBlock(s) {
     const scope = st.tradeScope === "all" ? null : s.year;
     const rows = tradeLedger(st.model, scope);
-    let h = sec("The Business Meeting", "The trade ledger. Every trade scored by what the players did after they changed hands.");
+    let h = sec("Trade Ledger", "The trade ledger. Every trade scored by what the players did after they changed hands.");
     h += `<div class="chips" role="group" aria-label="Trade range"><button data-trade="all" aria-pressed="${!scope}">All seasons</button><button data-trade="season" aria-pressed="${!!scope}">${esc(s.year)} only</button></div>`;
     if (!rows.length) return h + `<p class="empty">No trades in this range.</p>`;
     const busiest = rows.slice().sort((a, b) => b.trades - a.trades)[0];
@@ -3490,7 +3497,7 @@ function wTeam(W, tm) {
     const name = info[0] || pid, pos = info[1] || "", team = info[2] || "";
     const own = Object.entries(L0.currentRosters || {}).find(([, r]) => r.includes(pid));
     const inj = st.model.injuries && st.model.injuries[pid];
-    let h = `<div class="pc-h"><div><h2 id="pcTitle">${esc(name)}</h2><p class="muted">${[pos, team].filter(Boolean).map(esc).join(" · ")}${pos || team ? " · " : ""}${own ? `${esc(ownerName(own[0]))}'s roster` : "Free agent"}${inj && inj.s ? ` <span class="inj" title="Sleeper injury status">${esc(inj.s)}</span>` : ""}</p></div><button type="button" class="pc-x" data-pcclose="1" aria-label="Close player card">×</button></div>`;
+    let h = `<div class="pc-h"><div><h2 id="pcTitle">${esc(name)}</h2><p class="muted">${[pos, team].filter(Boolean).map(esc).join(" · ")}${pos || team ? " · " : ""}${own ? `<span class="mlink"${mAttr(own[0])}><b>${esc(ownerName(own[0]))}</b></span>'s roster` : "Free agent"}${inj && inj.s ? ` <span class="inj" title="Sleeper injury status">${esc(inj.s)}</span>` : ""}</p></div><button type="button" class="pc-x" data-pcclose="1" aria-label="Close player card">×</button></div>`;
     { const D = glData(), ns = D.byPid[pid] || [], tm = glNflTeam(pid), tn = (ns.length && D.byTeam[tm]) || [];
       if (ns.length) h += `<div class="pc-sec"><h3>Gleanings</h3>${ns.map(glLine).join("")}${tn.map(n => `<p class="gl-line ${glTone(n)}"><b>${esc(nfl(tm))}.</b> ${glText(n.text)}${n.wk ? ` <span class="gl-wk">Wk ${esc(n.wk)}</span>` : ""}</p>`).join("")}</div>`; }
     // Trade value
@@ -3589,7 +3596,7 @@ function wTeam(W, tm) {
   /* ---------- The Laborers: 2026 usage ---------- */
   function work() {
     const s = season();
-    let h = sec("The Laborers", "The harvest is plentiful, but the laborers are few. Matthew 9:37. Who gets the work in 2026, and who turns it into points.");
+    let h = sec("Usage", "Who gets the work in 2026, and who turns it into points. The harvest is plentiful, but the laborers are few. Matthew 9:37.");
     if (s !== st.model.latest) return h + `<p class="empty">Usage numbers start in 2026.</p>`;
     const W = wkOf();
     if (!W) return h + `<p class="empty">This needs a league export with usage data. Run the export page again and upload the new file.</p>`;
@@ -3667,7 +3674,7 @@ function wTeam(W, tm) {
   /* ---------- Prophecy Check: projections vs. what happened ---------- */
   function prophets() {
     const s = season();
-    let h = sec("Prophecy Check", "Prove all things; hold fast that which is good. 1 Thessalonians 5:21. Sleeper's weekly projections, scored the league's way, against what actually happened.");
+    let h = sec("Projections Check", "Sleeper's weekly projections, scored the league's way, against what actually happened. Prove all things; hold fast that which is good. 1 Thessalonians 5:21.");
     if (!prophOk(s, st.model.projections)) return h + `<p class="empty">${Number(s.year) < 2026 ? "Projection checks start in 2026." : "This needs a league export with projections scored the league's way. Run the export page again and upload the new file."}</p>`;
     const pr = prOf(s);
     if (!pr || !pr.weeks.length) return h + `<p class="empty">No weeks with projections have been played in ${esc(s.year)} yet.</p>`;
@@ -3678,12 +3685,12 @@ function wTeam(W, tm) {
     const wk = pr.weeks.length === 1 ? `week ${pr.weeks[0]}` : `weeks ${pr.weeks[0]} to ${pr.weeks[pr.weeks.length - 1]}`;
     h += `<p class="fine top">${esc(s.year)}, ${wk}. ${(pr.coverage * 100).toFixed(1)}% of starts had a projection.</p>`;
 
-    h += `<h3>Beat the prophecy</h3><p class="fine top">Each lineup's starters, projected against actual.</p><div class="scroll"><table class="data" data-hide="1,2"><thead><tr><th>Team</th><th>Projected</th><th>Actual</th><th>+/−</th><th>Per week</th><th>Weeks over</th></tr></thead><tbody>`;
+    h += `<h3>Starters vs. projection</h3><p class="fine top">Each lineup's starters, projected against actual.</p><div class="scroll"><table class="data" data-hide="1,2"><thead><tr><th>Team</th><th>Projected</th><th>Actual</th><th>+/−</th><th>Per week</th><th>Weeks over</th></tr></thead><tbody>`;
     T.slice().sort((a, b) => b.gap - a.gap).forEach((t, i) => { h += `<tr${t.uid === st.me ? ' class="me"' : ""}><td class="team"><span class="rank">${i + 1}</span>${whoInline(t.uid, s)}</td><td>${f1(t.proj)}</td><td>${f1(t.act)}</td><td class="${cls(t.gap)}">${sign(t.gap)}</td><td class="${cls(t.perWeek)}">${sign(t.perWeek)}</td><td>${t.over} of ${t.n}</td></tr>`; });
     const lg = T.reduce((x, t) => x + t.gap, 0) / Math.max(1, T.reduce((x, t) => x + t.n, 0));
     h += `</tbody></table></div><p class="fine">League-wide, starters run ${sign(lg)} a week against projection${lg < 0 ? ". Most lineups land under, because managers start the players projected highest, and the highest projections tend to run hot" : ""}. Projected is Sleeper's final number for each player that week, the one Sleeper keeps after Monday night, scored with league settings.</p>`;
 
-    h += `<h3>Walking by faith</h3><p class="fine top">Lineup calls against the projections: a starter chosen over a bench player Sleeper projected at least ${P_CALL_GAP} point${P_CALL_GAP === 1 ? "" : "s"} higher who could have filled the same slot.</p><div class="scroll"><table class="data"><thead><tr><th>Team</th><th>Calls</th><th>Paid off</th><th>Net points</th></tr></thead><tbody>`;
+    h += `<h3>Lineup calls</h3><p class="fine top">Lineup calls against the projections: a starter chosen over a bench player Sleeper projected at least ${P_CALL_GAP} point${P_CALL_GAP === 1 ? "" : "s"} higher who could have filled the same slot.</p><div class="scroll"><table class="data"><thead><tr><th>Team</th><th>Calls</th><th>Paid off</th><th>Net points</th></tr></thead><tbody>`;
     T.slice().sort((a, b) => b.calls.net - a.calls.net || b.calls.n - a.calls.n).forEach(t => { const c = t.calls; h += `<tr${t.uid === st.me ? ' class="me"' : ""}><td class="team">${whoInline(t.uid, s)}</td><td>${c.n}</td><td>${c.n ? `${c.right} of ${c.n}` : "None"}</td><td class="${cls(c.net)}">${c.n ? sign(c.net) : "0.0"}</td></tr>`; });
     h += `</tbody></table></div>`;
     const calls = T.flatMap(t => t.calls.list.map(c => ({ ...c, uid: t.uid })));
@@ -3698,7 +3705,7 @@ function wTeam(W, tm) {
     const prow = p => `<div class="row"><div><b>${pn(p.pid, nm(p.pid))}</b> <span class="muted">${esc(ps(p.pid))}, ${esc(ownerName(p.owner))}</span>${inj(p.pid)}</div><div class="r ${cls(p.gap)}">${sign(p.gap)}<small>beat it ${p.beat} of ${p.n} weeks</small></div></div>`;
     if (pl.length) {
       const up = pl.slice().sort((a, b) => b.gap - a.gap).slice(0, 6), dn = pl.slice().sort((a, b) => a.gap - b.gap).slice(0, 6);
-      h += `<div class="cols"><div><h3>Exceeded the prophecy</h3><div class="list">${up.map(prow).join("")}</div></div><div><h3>Fell short</h3><div class="list">${dn.map(prow).join("")}</div></div></div>`;
+      h += `<div class="cols"><div><h3>Beat the projection</h3><div class="list">${up.map(prow).join("")}</div></div><div><h3>Fell short</h3><div class="list">${dn.map(prow).join("")}</div></div></div>`;
       h += `<p class="fine">Every week a player sat on a roster, started or not, with at least 3 such weeks. The name shown is the member who rostered him most of those weeks.</p>`;
     }
 
@@ -3710,16 +3717,16 @@ function wTeam(W, tm) {
 
   function gifts() {
     const s = season();
-    let h = sec("Spiritual Gifts", "There are different kinds of gifts, but the same Spirit. 1 Corinthians 12:4. Where every roster is strong and where it is thin, position by position.");
+    let h = sec("Roster Strength", "Where every roster is strong and where it is thin, position by position. There are different kinds of gifts, but the same Spirit. 1 Corinthians 12:4.");
     const { opts, data, curWeek, ros } = giftsData(s);
-    if (prophOk(s, st.model.projections)) h += `<p class="fine top">Projected against actual, by position: <button type="button" class="linkish" data-go="prophets" data-sec="By position">Prophecy Check</button></p>`;
+    if (prophOk(s, st.model.projections)) h += `<p class="fine top">Projected against actual, by position: <button type="button" class="linkish" data-go="prophets" data-sec="By position">Projections Check</button></p>`;
     if (!data || !Object.keys(data.teams).length) return h + `<p class="empty">No weeks have been played in ${esc(s.year)} yet.</p>`;
     const uids = Object.keys(data.teams);
     if (!st.gTeam || !uids.includes(st.gTeam)) st.gTeam = st.me && uids.includes(st.me) ? st.me : uids.slice().sort((a, b) => data.rank[a].total - data.rank[b].total)[0];
     if (data.mode === "season" && st.gView === "starters") st.gView = "position";
     h += `<div class="gctl"><label class="sel"><span>Week</span><select id="gWeek">${opts.map(([k, l]) => `<option value="${k}"${k === st.gWeek ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div>`;
     const views = [["overall", "Overall"], ["position", "By Position"]].concat(data.mode === "season" ? [] : [["starters", "By Starters"]]).concat([["grid", "League Grid"]]);
-    h += `<div class="chips wrap" role="group" aria-label="Spiritual Gifts view">${views.map(([k, l]) => `<button data-gview="${k}" aria-pressed="${st.gView === k}">${l}</button>`).join("")}</div>`;
+    h += `<div class="chips wrap" role="group" aria-label="Roster Strength view">${views.map(([k, l]) => `<button data-gview="${k}" aria-pressed="${st.gView === k}">${l}</button>`).join("")}</div>`;
     const src = data.mode === "current" ? (data.scoring === "proj" ? `Week ${curWeek}, projected: the best lineup from each current roster by Sleeper's projected points. Players on bye or ruled out sit.${data.missing.length ? ` Sleeper had no ${data.missing.join(" or ")} projections, so ${data.missing.length > 1 ? "those use trade value and stay" : "that uses trade value and stays"} out of the total.` : ""}` : `Week ${curWeek}, looking ahead: the best lineup from each current roster by trade value. Players on bye or ruled out sit.`) : data.mode === "ros" ? `Rest of season: each current roster's best full-strength lineup by trade value. Byes and injuries are not removed.` : data.mode === "season" ? `Weeks ${data.weeks[0]} to ${data.weeks[data.weeks.length - 1]}: average points per week from the players each team started.` : `Week ${data.week}, final: points from the players each team actually started.`;
     h += `<p class="asof-line">${src}</p>`;
     if (data.mode === "current" || data.mode === "ros") h += asOfBanner();
@@ -3728,7 +3735,7 @@ function wTeam(W, tm) {
     else if (st.gView === "starters") h += gStarters(s, data);
     else if (st.gView === "grid") h += gGrid(s, data);
     else h += gPosition(s, data, ros);
-    h += `<details class="explain"><summary>How Spiritual Gifts works</summary><p>Each lineup slot belongs to a group: QB, RB, WR, TE, FLEX, K, and DEF. A group's number is the total of the players in those slots. The bars compare each team to the league's best at that group, and the rank is out of ${data.n}. Green is the top ${Math.round(data.n / 4)}, red is the bottom ${Math.round(data.n / 4)}.</p><p>Played weeks use the points from the players each team actually started. Season so far averages those weeks.</p><p>This week builds each team's best legal lineup from its current roster. It uses Sleeper's projected points when the export includes them, and trade values when it does not. Players whose team is on bye sit, and so do players Sleeper lists as Out, Doubtful, or on IR. Questionable players still count, since most of them play.</p><p>Rest of season uses trade values for a full-strength lineup, with no byes or injuries removed. Kickers and defenses use the FantasyPros ranking, since the trade charts skip them.</p>${ros ? "<p>Good trade partners come from the rest-of-season view: teams in the top third of the league where you are in the bottom third, and the other way around, on QB, RB, WR, and TE.</p>" : ""}</details>`;
+    h += `<details class="explain"><summary>How Roster Strength works</summary><p>Each lineup slot belongs to a group: QB, RB, WR, TE, FLEX, K, and DEF. A group's number is the total of the players in those slots. The bars compare each team to the league's best at that group, and the rank is out of ${data.n}. Green is the top ${Math.round(data.n / 4)}, red is the bottom ${Math.round(data.n / 4)}.</p><p>Played weeks use the points from the players each team actually started. Season so far averages those weeks.</p><p>This week builds each team's best legal lineup from its current roster. It uses Sleeper's projected points when the export includes them, and trade values when it does not. Players whose team is on bye sit, and so do players Sleeper lists as Out, Doubtful, or on IR. Questionable players still count, since most of them play.</p><p>Rest of season uses trade values for a full-strength lineup, with no byes or injuries removed. Kickers and defenses use the FantasyPros ranking, since the trade charts skip them.</p>${ros ? "<p>Good trade partners come from the rest-of-season view: teams in the top third of the league where you are in the bottom third, and the other way around, on QB, RB, WR, and TE.</p>" : ""}</details>`;
     return h;
   }
 
@@ -3745,7 +3752,7 @@ function wTeam(W, tm) {
 
   function gPosition(s, data, ros) {
     const u = st.gTeam, t = data.teams[u], r = data.rank[u];
-    let h = `<h3>${esc(teamIn(u, s))} <span class="muted">${esc(ownerName(u))}, ${ordinal(r.total)} overall</span></h3><button type="button" class="linkish" data-go="members" data-sec="Member Directory" data-member="${esc(u)}">${esc(ownerName(u))}'s member page</button><div class="gbars">`;
+    let h = `<h3>${esc(teamIn(u, s))} <span class="muted">${esc(ownerName(u))}, ${ordinal(r.total)} overall</span></h3><button type="button" class="linkish" data-go="members" data-sec="Members" data-member="${esc(u)}">${esc(ownerName(u))}'s member page</button><div class="gbars">`;
     const keys = G_KEYS.slice().sort((a, b) => r[a] - r[b]);
     keys.forEach(k => {
       const band = gBand(r[k], data.n);
@@ -3788,9 +3795,9 @@ function wTeam(W, tm) {
 
   /* ---------- Trade Chart ---------- */
   function chart() {
-    if (!st.tv) return deskBar("chart") + sec("Trade Chart", "") + `<p class="empty">Trade values have not been loaded yet. They arrive with the weekly charts.</p>`;
+    if (!st.tv) return sec("Trade Chart", "") + `<p class="empty">Trade values have not been loaded yet. They arrive with the weekly charts.</p>`;
     const T = st.tv;
-    let h = deskBar("chart") + sec("Trade Chart", `${esc(srcBlurb())} blended into one value per player, on a 100-point scale.`) + asOfBanner();
+    let h = sec("Trade Chart", `${esc(srcBlurb())} blended into one value per player, on a 100-point scale.`) + asOfBanner();
     const ups = T.cons.list.filter(e => e.delta != null && e.delta >= 2).sort((a, b) => b.delta - a.delta).slice(0, 4);
     const downs = T.cons.list.filter(e => e.delta != null && e.delta <= -2).sort((a, b) => a.delta - b.delta).slice(0, 4);
     if (ups.length || downs.length) h += `<div class="movers"><div><b class="w">Risers</b> ${ups.map(e => `${esc(e.name)} <span class="w">▲${f1(e.delta)}</span>`).join(", ") || "none"}</div><div><b class="l">Fallers</b> ${downs.map(e => `${esc(e.name)} <span class="l">▼${f1(Math.abs(e.delta))}</span>`).join(", ") || "none"}</div></div>`;
@@ -3841,12 +3848,12 @@ function wTeam(W, tm) {
     const pool = s.uids.slice().sort((a, b) => ownerName(a).localeCompare(ownerName(b)));
     if (!st.mtSel) st.mtSel = new Set(st.me && pool.includes(st.me) ? [st.me] : []);
     const sel = [...st.mtSel], k = sel.length, pairOk = k <= 4;
-    let h = sec("Covered Dish Deals", "Three to six teams in one loop: each team sends to the next and gets from the one before. Everybody brings a dish, everybody leaves fed.");
+    let h = sec("Multi-Team Trades", "Three to six teams in one loop: each team sends to the next and gets from the one before. Everybody brings a dish, everybody leaves fed.");
     h += `<p class="fine top">Pick the teams${st.me ? ", starting with yours" : ""}.</p><div class="chips wrap" role="group" aria-label="Teams in the deal">${pool.map(u => `<button data-mtsel="${esc(u)}" aria-pressed="${st.mtSel.has(u)}">${esc(ownerName(u))}${u === st.me ? " (you)" : ""}</button>`).join("")}</div>`;
     if (st.me && st.mtSel.has(st.me)) {
       giftsData(s); const ros = st.gCache[s.year + ":ros"];
       const ps = ros ? gPartners(ros, st.me) : [];
-      if (ps.length) h += `<p class="fine">Good partners for you, from Spiritual Gifts: ${ps.map(p => `${esc(ownerName(p.uid))} (strong at ${p.gets.join(", ")})`).join("; ")}.</p>`;
+      if (ps.length) h += `<p class="fine">Good partners for you, from Roster Strength: ${ps.map(p => `${esc(ownerName(p.uid))} (strong at ${p.gets.join(", ")})`).join("; ")}.</p>`;
     }
     h += `<div class="mt-opts"><button type="button" class="toggle" data-mtpair="1" aria-pressed="${st.mtPair && pairOk}"${pairOk ? "" : " disabled"}>Allow two-for-one${pairOk ? "" : " (up to 4 teams)"}</button>`;
     if (st.me && st.mtSel.has(st.me)) {
@@ -3925,7 +3932,7 @@ function wTeam(W, tm) {
   }
   function offeringBlock(who, s) {
     const T = st.tv, you = who === st.me, nmw = esc(ownerName(who));
-    let h = sec("The Offering", `Lay one player on the offering plate, and every other team is searched for the best return. "Bring the whole tithe into the storehouse." Malachi 3:10.`);
+    let h = sec("Shop a Player", `Lay one player on the offering plate, and every other team is searched for the best return. "Bring the whole tithe into the storehouse." Malachi 3:10.`);
     const ros = (s.currentRosters[who] || []).filter(p => !["K", "DEF"].includes(tvPos(p))).sort((a, b) => tvV(b) - tvV(a));
     const pid = st.shopPid && ros.includes(st.shopPid) ? st.shopPid : null;
     h += `<div class="pick"><select id="shopPid" aria-label="Player to shop"><option value="">${you ? "Choose one of your players" : `Choose one of ${nmw}'s players`}</option>${ros.map(p => { const e = T.cons.byPid[p]; return `<option value="${esc(p)}"${p === pid ? " selected" : ""}>${esc(tvName(p))} · ${esc(tvPos(p) || "")} · ${f1(tvV(p))}${e && e.inj ? " · injured" : ""}</option>`; }).join("")}</select></div>`;
@@ -3937,7 +3944,7 @@ function wTeam(W, tm) {
     const inj = T.cons.byPid[pid] && T.cons.byPid[pid].inj ? ` He is flagged as injured, which other members will see too.` : "";
     h += `<p class="takeaway">${head}</p><p class="fine top">${nm0} would improve ${D.startsFor} of ${D.teams} other lineups.${D.startsFor === 0 ? " Nobody's lineup gets better with him, so returns lean on value alone." : ""}${D.wantMiss ? ` None of these returns a ${esc(st.shopWant)}.` : ""}${inj}</p>`;
     h += `<div class="ideas">${R.rows.map((t, i) => shopCard(who, t, i)).join("")}</div>`;
-    h += `<details class="explain"><summary>How The Offering works</summary><p>Your side is the chosen player alone, or him plus one of your other top players. The other side is one or two of that team's top eight healthy players. Kickers and defenses are left out. Every pairing is scored with the Trade Advisor's math: value within 10% is fair, and a lineup gains when its best weekly lineup scores at least 0.5 more.</p><p>Each team shows its single best deal. Fair deals that help both lineups come first, then fair deals closest to helping both, then the closest on value. A position chip moves deals that return that position up the list.</p></details>`;
+    h += `<details class="explain"><summary>How Shop a Player works</summary><p>Your side is the chosen player alone, or him plus one of your other top players. The other side is one or two of that team's top eight healthy players. Kickers and defenses are left out. Every pairing is scored with the Trade Advisor's math: value within 10% is fair, and a lineup gains when its best weekly lineup scores at least 0.5 more.</p><p>Each team shows its single best deal. Fair deals that help both lineups come first, then fair deals closest to helping both, then the closest on value. A position chip moves deals that return that position up the list.</p></details>`;
     return h;
   }
   function shopCard(who, t, i) {
@@ -3958,9 +3965,9 @@ function wTeam(W, tm) {
   }
 
   function advisor() {
-    if (!st.tv) return deskBar("advisor") + sec("Trade Advisor", "") + `<p class="empty">Trade values have not been loaded yet. They arrive with the weekly charts.</p>`;
+    if (!st.tv) return sec("Trade Advisor", "") + `<p class="empty">Trade values have not been loaded yet. They arrive with the weekly charts.</p>`;
     const T = st.tv, s = st.model.latest, tr = st.trade;
-    let h = deskBar("advisor") + sec("Trade Advisor", "Build a trade and see who wins it, on value and on the weekly lineup.") + asOfBanner(true);
+    let h = sec("Trade Advisor", "Build a trade and see who wins it, on value and on the weekly lineup.") + asOfBanner(true);
     // Ideas
     const pool = s.uids.slice().sort((a, b) => ownerName(a).localeCompare(ownerName(b)));
     const who = st.ideasFor || st.me || pool[0];
@@ -4365,9 +4372,9 @@ function wTeam(W, tm) {
     const tPct = r => { const v = r.sim.title; return r.sim.status === "eliminated" ? "Out" : v >= 0.995 ? ">99%" : v < 0.005 ? (v > 0 ? "<1%" : "0%") : Math.round(v * 100) + "%"; };
     const oPct = v => (v >= 0.995 ? (v === 1 ? "In" : ">99%") : v < 0.005 ? (v > 0 ? "<1%" : "0%") : Math.round(v * 100) + "%");
     const wcls = k => (k <= 3 ? "w" : k > N - 3 ? "l" : "");
-    let h = sec("Exodus", `Playoff power rankings: who is built for Weeks ${X.pw[0]}, ${X.pw[1]}, and ${X.pw[2]}, the road to the championship.`);
-    h += `<details class="explain ex-info"><summary>How Exodus works</summary><p>Each team's best starting lineup for each playoff week, from today's roster. A player's number starts with his 2026 average in league scoring, first downs included. For backs, receivers, and tight ends it leans on his Workload points, and for everyone on this week's Sleeper projection. Then it moves with that week's NFL opponent: how many points that defense has given up to his position this year, pulled toward average because ten games is a small sample.${X.hasFut ? " Sleeper's own projection for that week counts for a quarter." : ""}</p><p>Players on the prayer list (Out, IR, Doubtful, and the rest) count as healthy, because whoever holds them is counting on them for the playoffs. Their numbers carry a wider spread, and the team carries a tag. For those numbers to hold, the man has to get healthy first. The exception is a commissioner's call: when a return week is set for a key player, he sits until that week and the next man up starts.</p><p>Teammates matter too. When a teammate with a big role (18% or more of his team's targets and carries, or a starting quarterback ruled out) will be on or off the field in a playoff week, a player's number uses his 2026 average with or without that teammate, pulled toward his season average because the samples are small.</p>${X.sim ? `<p>Title odds: 10,000 runs. Each run first plays out the rest of the regular season, the same way the Playoff Picture does, to set that run's six seeds. Seeds 1 and 2 sit out Week ${X.pw[0]}. Each run carries its own injuries from the regular season into the playoffs, and a hurt starter's spot goes to the best healthy bench player or a fill-in from waivers, and a hurt lead back's handcuff takes on the bigger role. Then each playoff game in that run is played out from every starter's own range of scores, with the same Monday Night Vigil curves, so upsets happen as often as they should. Players in the same NFL game move together: a quarterback and his receivers rise and fall as a pair, two receivers on one team barely move together, and a defense sinks when its opponent's offense has a big day. One game is a coin with a weight on it, so read these as odds, not a verdict.</p>` : ""}</details>`;
-    if (X.sim) h += `<div class="chips" role="group" aria-label="Exodus order"><button data-exsort="title" aria-pressed="${by === "title"}">Title odds</button><button data-exsort="str" aria-pressed="${by === "str"}">Playoff strength</button></div>`;
+    let h = sec("Playoff Strength", `Playoff power rankings: who is built for Weeks ${X.pw[0]}, ${X.pw[1]}, and ${X.pw[2]}, the road to the championship.`);
+    h += `<details class="explain ex-info"><summary>How Playoff Strength works</summary><p>Each team's best starting lineup for each playoff week, from today's roster. A player's number starts with his 2026 average in league scoring, first downs included. For backs, receivers, and tight ends it leans on his Workload points, and for everyone on this week's Sleeper projection. Then it moves with that week's NFL opponent: how many points that defense has given up to his position this year, pulled toward average because ten games is a small sample.${X.hasFut ? " Sleeper's own projection for that week counts for a quarter." : ""}</p><p>Players on the prayer list (Out, IR, Doubtful, and the rest) count as healthy, because whoever holds them is counting on them for the playoffs. Their numbers carry a wider spread, and the team carries a tag. For those numbers to hold, the man has to get healthy first. The exception is a commissioner's call: when a return week is set for a key player, he sits until that week and the next man up starts.</p><p>Teammates matter too. When a teammate with a big role (18% or more of his team's targets and carries, or a starting quarterback ruled out) will be on or off the field in a playoff week, a player's number uses his 2026 average with or without that teammate, pulled toward his season average because the samples are small.</p>${X.sim ? `<p>Title odds: 10,000 runs. Each run first plays out the rest of the regular season, the same way the Playoff Picture does, to set that run's six seeds. Seeds 1 and 2 sit out Week ${X.pw[0]}. Each run carries its own injuries from the regular season into the playoffs, and a hurt starter's spot goes to the best healthy bench player or a fill-in from waivers, and a hurt lead back's handcuff takes on the bigger role. Then each playoff game in that run is played out from every starter's own range of scores, with the same Monday Night Vigil curves, so upsets happen as often as they should. Players in the same NFL game move together: a quarterback and his receivers rise and fall as a pair, two receivers on one team barely move together, and a defense sinks when its opponent's offense has a big day. One game is a coin with a weight on it, so read these as odds, not a verdict.</p>` : ""}</details>`;
+    if (X.sim) h += `<div class="chips" role="group" aria-label="Playoff Strength order"><button data-exsort="title" aria-pressed="${by === "title"}">Title odds</button><button data-exsort="str" aria-pressed="${by === "str"}">Playoff strength</button></div>`;
     h += `<div class="scroll"><table class="data ex-t" data-hide="${X.sim ? "5,6,7,8" : "4"}"><thead><tr><th>Team</th>${X.pw.map(w => `<th>Wk ${w}</th>`).join("")}${X.sim ? "<th>Title</th>" : ""}<th>Slate</th>${X.sim ? "<th>Final</th><th>Playoffs</th><th>Bye</th>" : ""}</tr></thead><tbody>`;
     rows.forEach((r, i) => {
       const tag = (r.hurt ? ` <span class="inj" title="Starters who must get healthy">${r.hurt} hurt</span>` : "") + (r.sat.length ? ` <span class="inj" title="${esc(r.sat.map(x => `${X.nameOf(x.c.pid)} out until Week ${x.c.call.back} (commissioner's call)`).join("; "))}">${r.sat.length} ${r.sat.length === 1 ? "call" : "calls"}</span>` : "");
@@ -4399,11 +4406,12 @@ function wTeam(W, tm) {
   /* ---------- The Pew Chart: every way to rank the congregation ---------- */
   function pews() {
     const s = season();
-    let h = sec("The Pew Chart", "Who sits where: right now, from here, and for the playoffs.");
+    let h = sec("Power and Luck", "Who is actually good, who is built to win from here, and how much of each record was luck.");
     if (!s.complete && s.regWeeks.length) h += powerBlock(s);
     h += allPlayBlock(s);
+    h += swapBlock(s);
+    h += reportBlock(s);
     h += bookBlock(s);
-    if (s === st.model.latest) h += exodusBlock();
     return h;
   }
 
@@ -4741,7 +4749,7 @@ function wTeam(W, tm) {
   const dPts = (now, was) => { const d = (now - was) * 100; if (Math.abs(d) < 0.5) return `<span class="muted">–</span>`; return `<span class="${d > 0 ? "w" : "l"}">${d > 0 ? "▲" : "▼"}${Math.round(Math.abs(d))}</span>`; };
   function land() {
     const s = st.model.latest, base = ppOf(s);
-    if (!base.odds || !base.regLeft.length) return sec("The Promised Land", "The regular season is over. Come back next fall.");
+    if (!base.odds || !base.regLeft.length) return sec("Playoff Simulator", "The regular season is over. Come back next fall.");
     const L = landState(s);
     if (!L.team || !s.uids.includes(L.team)) L.team = st.me && s.uids.includes(st.me) ? st.me : s.standings[0].uid;
     const pp = landRun(s, L), me = L.team, nm = ownerName(me);
@@ -4749,7 +4757,7 @@ function wTeam(W, tm) {
     const nPick = Object.keys(L.picks).filter(k => base.sched.some(g => base.gKey(g) === k)).length, nAll = base.sched.length;
     const tag = u => pp.status[u] === "clinched" ? `<span class="tag t-up">In</span>` : pp.status[u] === "eliminated" ? `<span class="tag t-down">Out</span>` : "";
     const rec0 = u => { const r = s.standings.find(x => x.uid === u); return r ? rec(r) : ""; };
-    let h = sec("The Promised Land", `Pick any games. We play out the rest ${LAND_SIMS.toLocaleString()} times. "Be strong and courageous." Joshua 1:9.`);
+    let h = sec("Playoff Simulator", `Pick any games. We play out the rest ${LAND_SIMS.toLocaleString()} times. "Be strong and courageous." Joshua 1:9.`);
     h += `<details class="vg-info"><summary><span class="vg-i" aria-hidden="true">i</span>How the simulator works</summary><div class="vg-info-b">
 <p><b>Your picks are locked.</b> Tap a team to make him win that game. Tap again to unlock it. Every game you leave open is simulated.</p>
 <p><b>Open games.</b> Each team's weekly score comes from its roster that week, with byes, random injuries, and fill-ins from waivers. That is the same model as the Playoff Picture. The percentage on each button is that model's lean for the single game.</p>
@@ -4760,7 +4768,7 @@ function wTeam(W, tm) {
 </div></details>`;
     // Screenshot card: the chosen team, then the whole league
     const o = pp.odds[me], b0 = base.odds[me];
-    h += `<section class="pl-shot"><div class="pl-brand"><span class="share-brand">Gambling Baptist · The Promised Land</span><span class="share-wk">${nPick ? `${nPick} of ${nAll} games picked` : "No picks yet: today's odds"}</span></div>`;
+    h += `<section class="pl-shot"><div class="pl-brand"><span class="share-brand">Gambling Baptist · Playoff Simulator</span><span class="share-wk">${nPick ? `${nPick} of ${nAll} games picked` : "No picks yet: today's odds"}</span></div>`;
     h += `<label class="pl-team"><span class="sr">Team</span><select id="landTeam" aria-label="Team">${s.standings.map(r => `<option value="${esc(r.uid)}"${r.uid === me ? " selected" : ""}>${esc(ownerName(r.uid))} · ${esc(rec(r))}</option>`).join("")}</select></label>`;
     h += `<div class="pl-hero"><div><span class="pl-big num">${esc(pct(o.po, pp.status[me]))}</span><span class="pl-lab">to make the playoffs ${tag(me)}</span><span class="pl-d">Today ${esc(pct(b0.po, base.status[me]))} ${dPts(o.po, b0.po)}</span></div>`;
     h += `<div class="pl-mini"><div><b class="num">${esc(pct(o.bye))}</b><span>Bye</span><small>${dPts(o.bye, b0.bye)}</small></div><div><b class="num">${f1(o.projW)}</b><span>Proj. wins</span><small>${(o.projW - b0.projW) >= 0.05 ? `<span class="w">+${f1(o.projW - b0.projW)}</span>` : (o.projW - b0.projW) <= -0.05 ? `<span class="l">−${f1(b0.projW - o.projW)}</span>` : `<span class="muted">–</span>`}</small></div><div><b class="num">${esc(pct(o.last))}</b><span>Lid odds</span><small>${dPts(o.last, b0.last)}</small></div></div></div>`;
@@ -4795,30 +4803,94 @@ function wTeam(W, tm) {
   }
 
   /* ---------- Shell ---------- */
-  function setSheet(open) {
-    $("sheet").hidden = !open; $("scrim").hidden = !open;
-    $("moreBtn").setAttribute("aria-expanded", open ? "true" : "false");
+
+  /* ---------- Navigation (Nov 29): five tabs, one per question; each tab has a page bar ---------- */
+  const HUBS = [
+    { k: "home", label: "Home", views: [["home", "Home"]] },
+    { k: "stand", label: "Standings", q: "Where do we stand?", views: [["standings", "Standings"], ["pews", "Power and Luck"], ["land", "Playoff Simulator"]] },
+    { k: "week", label: "Recap", q: "What happened this week?", views: [["vigil", "Monday Vigil"], ["week", "Weekly Recap"], ["prophets", "Projections"]] },
+    { k: "moves", label: "Moves", q: "Should I make a move?", views: [["advisor", "Trade Advisor"], ["chart", "Trade Chart"], ["gifts", "Roster Strength"], ["work", "Usage"], ["glean", "Gleanings"]] },
+    { k: "league", label: "League", q: "Who's good, all time?", views: [["members", "Members"], ["rivals", "Rivalries"], ["history", "History"], ["trades", "Trades"], ["moves", "Waivers"], ["draft", "Draft"]] },
+  ];
+  const hubOf = v => HUBS.find(h => h.views.some(x => x[0] === v)) || HUBS[0];
+  const vigilOn = () => { const vs = vigilState(); return !!(vs.L && (vs.open || vs.preview)); };
+  const hubViews = h => h.views.filter(([k]) => k !== "vigil" || vigilOn());
+  function hubBar(v) {
+    const h = hubOf(v), vs = hubViews(h); if (vs.length < 2) return "";
+    return `<nav class="hub" aria-label="${esc(h.label)} pages">${vs.map(([k, l]) => `<a href="#${k}"${k === v ? ' aria-current="page"' : ""}>${esc(l)}</a>`).join("")}</nav>`;
   }
-  // Monday: the vigil tab appears and pulses all day. Tuesday: the Recap pulses all day.
+  // Pages that show the latest season only: a link into them always switches the season picker back
+  const LATEST_ONLY = new Set(["home", "vigil", "land", "glean", "chart", "advisor", "gifts", "work"]);
+  const LATEST_SECS = new Set(["Playoff Strength", "Book of Numbers", "Power Rankings", "Playoff Picture", "What's at Stake"]);
+  // Folding: long pages open on their first sections; the rest are one tap away. Your open/closed choice is kept while you use the app.
+  const FOLD = { standings: ["H2", 1], pews: ["H2", 1], week: ["H2", 0], rivals: ["H2", 1], history: ["H2", 0], moves: ["H2", 0], trades: ["H2", 1], advisor: ["H2", 1], draft: ["H2", 1], members: ["H3", 1], work: ["H3", 2], prophets: ["H3", 1] };
+  function foldView(view, v) {
+    const cfg = FOLD[v]; if (!cfg) return;
+    const [lvl, nOpen] = cfg; st.foldOpen = st.foldOpen || {};
+    let seen = 0, grp = null;
+    [...view.children].forEach(el => {
+      const tag = el.tagName, head = (tag === "H2" || (lvl === "H3" && tag === "H3")) && !el.classList.contains("hero-h");
+      if (head) {
+        grp = null;
+        if (tag === lvl) {
+          seen++;
+          if (lvl === "H2" && seen === 1) return;  // the page's own heading never folds
+          const idx = lvl === "H2" ? seen - 1 : seen, key = v + ":" + el.textContent;
+          const d = document.createElement("details"); d.className = "fold"; d.dataset.fk = key;
+          d.open = key in st.foldOpen ? st.foldOpen[key] : idx <= nOpen;
+          const sm = document.createElement("summary"); el.before(d); sm.appendChild(el); d.appendChild(sm); grp = d;
+        }
+        return;
+      }
+      if (grp && !el.classList.contains("next")) grp.appendChild(el);
+    });
+  }
+  const openTo = el => { for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true; };
+  // Keep going: tiles at the bottom of every page, to the pages people open next
+  const NEXT = {
+    standings: [["pews", "Power Rankings", "Power rankings", "Who is playing best, and who is built to win from here"], ["land", "", "Playoff Simulator", "Pick the games and watch the odds move"], ["week", "", "Weekly Recap", "Last week's awards and every score"], ["rivals", "Head to Head", "Head to head", "Any two members, every meeting"]],
+    pews: [["standings", "Playoff Picture", "Playoff odds", "Who gets in, and who gets a bye"], ["land", "", "Playoff Simulator", "Pick the games yourself"], ["prophets", "Lineup calls", "Lineup calls", "Starters against the projections"], ["members", "Book of Numbers", "Your member page", "Every number for one member"]],
+    land: [["standings", "Playoff Picture", "Playoff odds", "The odds with no games picked"], ["standings", "What's at Stake", "What's at stake", "How each game this week moves the odds"], ["standings", "Playoff Strength", "Playoff strength", "Who is built for Weeks 15 to 17"]],
+    vigil: [["week", "", "Weekly Recap", "The full story of the week"], ["standings", "What's at Stake", "What's at stake", "What next week's games mean"], ["land", "", "Playoff Simulator", "Pick the games yourself"]],
+    week: [["standings", "What's at Stake", "What's at stake", "What next week's games mean"], ["pews", "Report Card", "Report card", "Lineup skill all season"], ["prophets", "", "Projections Check", "Starters against Sleeper's projections"], ["history", "Record Book", "Record book", "All-time highs, lows, and bad beats"]],
+    prophets: [["pews", "Report Card", "Report card", "Points left on the bench"], ["work", "", "Usage", "Who gets the work"], ["gifts", "", "Roster Strength", "Every roster, position by position"], ["week", "", "Weekly Recap", "Last week's awards and every score"]],
+    advisor: [["chart", "", "Trade Chart", "Every player's trade value"], ["gifts", "", "Roster Strength", "Where each roster is strong and thin"], ["trades", "Trade Grades", "Trade grades", "Every trade this season, judged again"], ["glean", "", "Gleanings", "Notes on your players"]],
+    chart: [["advisor", "Trade Ideas", "Trade ideas", "Deals built for your roster"], ["advisor", "Shop a Player", "Shop a player", "Find the best return for one player"], ["work", "", "Usage", "Who gets the work"], ["trades", "Trade Grades", "Trade grades", "Every trade this season, judged again"]],
+    gifts: [["advisor", "Build a Trade", "Build a trade", "Fix a weak spot"], ["prophets", "By position", "Projections by position", "Which groups beat their projections"], ["work", "", "Usage", "Who gets the work"], ["glean", "", "Gleanings", "Notes on your players"]],
+    work: [["glean", "", "Gleanings", "Notes on your players"], ["chart", "", "Trade Chart", "Every player's trade value"], ["gifts", "", "Roster Strength", "Every roster, position by position"], ["prophets", "", "Projections Check", "Starters against Sleeper's projections"]],
+    glean: [["work", "", "Usage", "Who gets the work"], ["gifts", "", "Roster Strength", "Every roster, position by position"], ["advisor", "Trade Ideas", "Trade ideas", "Deals built for your roster"], ["chart", "", "Trade Chart", "Every player's trade value"]],
+    members: [["rivals", "Head to Head", "Head to head", "Any two members, every meeting"], ["pews", "Book of Numbers", "Book of Numbers", "Where each record came from"], ["history", "All-Time Members", "All-time members", "Every member's career"], ["trades", "Trade Ledger", "Trade ledger", "Every trade, by points after the deal"]],
+    rivals: [["members", "", "Members", "One page per member"], ["pews", "Schedule Swap", "Schedule swap", "Your scores against every schedule"], ["history", "Close-Game Record", "Close games", "Who wins the tight ones"], ["history", "Elo Ratings", "Elo ratings", "Strength over three seasons"]],
+    history: [["members", "", "Members", "One page per member"], ["rivals", "Rivalry Grid", "Rivalry grid", "Every series in one grid"], ["trades", "Trade Ledger", "Trade ledger", "Every trade, by points after the deal"], ["draft", "Draft Grades", "Draft grades", "Every draft class, graded"]],
+    trades: [["advisor", "", "Trade Advisor", "Build and grade a trade"], ["chart", "", "Trade Chart", "Every player's trade value"], ["moves", "", "Waivers", "Best pickups and drops that came back"], ["pews", "Book of Numbers", "Book of Numbers", "What roster moves added to each record"]],
+    moves: [["trades", "", "Trades", "Every trade, judged two ways"], ["glean", "", "Gleanings", "Notes on your players"], ["work", "", "Usage", "Who gets the work"], ["draft", "", "Draft", "Steals, busts, and grades"]],
+    draft: [["moves", "", "Waivers", "Best pickups and drops that came back"], ["trades", "", "Trades", "Every trade, judged two ways"], ["history", "Record Book", "Record book", "All-time highs, lows, and bad beats"], ["pews", "Book of Numbers", "Book of Numbers", "What the draft added to each record"]],
+  };
+  function nextTiles(v) {
+    const L = (NEXT[v] || []).filter(([t]) => t !== "vigil" || vigilOn()); if (!L.length) return "";
+    return `<section class="next"><p class="next-h">Keep going</p><div class="tiles">${L.map(([t, sc, ti, ln]) => `${goBtn(t, sc, t === "members" && st.me ? ` data-member="${esc(st.me)}"` : "")}<span class="tt">${esc(ti)}</span><span class="tf">${esc(ln)}</span><span class="tc" aria-hidden="true">›</span></button>`).join("")}</div></section>`;
+  }
+
+  // Monday: the Recap tab becomes the Vigil and pulses all day. Tuesday: the Recap pulses all day.
   function navMarks(v) {
-    const dow = new Date().getDay(), vs = vigilState(), showV = !!(vs.L && (vs.open || vs.preview));
-    const pulse = { vigil: showV, week: dow === 2 };
-    document.querySelectorAll('a[href="#vigil"]').forEach(a => { a.hidden = !showV; });
-    document.querySelector("nav.bottom").classList.toggle("six", showV);
-    document.querySelectorAll('a[href="#vigil"], a[href="#week"]').forEach(a => { const k = a.getAttribute("href").slice(1); a.classList.toggle("ping", !!pulse[k]); });
+    const dow = new Date().getDay(), showV = vigilOn(), cur = hubOf(v).k;
+    document.querySelectorAll("nav.tabs a[data-hub], nav.bottom a[data-hub]").forEach(a => {
+      const hk = a.dataset.hub, h = HUBS.find(x => x.k === hk);
+      let href = "#" + h.views[0][0], label = h.label;
+      if (hk === "week") { href = showV ? "#vigil" : "#week"; label = showV ? "Vigil" : "Recap"; a.classList.toggle("ping", showV || dow === 2); }
+      a.setAttribute("href", href); const t = a.querySelector(".nl"); if (t) t.textContent = label;
+      if (hk === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
   }
   let lastView = null;
   function render() {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
-    document.querySelectorAll("nav.tabs a, nav.bottom a, .sheet a").forEach(a => { const hv = a.getAttribute("href").slice(1); if (hv === v || (a.dataset.desk && deskViews.includes(v))) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (moreViews.includes(v)) $("moreBtn").setAttribute("aria-current", "page"); else $("moreBtn").removeAttribute("aria-current");
-    setSheet(false);
     $("seasonWrap").hidden = v === "home" || v === "vigil" || v === "land" || v === "glean" || v === "chart" || v === "advisor";
     navMarks(v);
     const y = window.scrollY;
     const fn = { home, vigil, land, standings, pews, week, rivals, members, history, draft, moves, trades, chart, advisor, gifts, prophets, work, glean }[v];
     const view = $("view"); view.dataset.view = v;
-    try { view.innerHTML = fn(); }
+    try { view.innerHTML = hubBar(v) + fn() + nextTiles(v); }
     catch (e) { view.innerHTML = `<p class="empty">This page did not load: ${esc(e.message)}. Pick another season or refresh.</p>`; return; }
     view.querySelectorAll("table[data-hide]").forEach(t => {
       const idx = t.dataset.hide.split(",").map(Number);
@@ -4829,19 +4901,23 @@ function wTeam(W, tm) {
       btn.addEventListener("click", () => { const on = box.classList.toggle("hide-opt"); btn.textContent = on ? "Show all stats" : "Show fewer stats"; });
       box.after(btn);
     });
-    const heads = [...view.querySelectorAll("h2:not(.hero-h)")];
-    const jumpHeads = heads.slice(1);
+    view.querySelectorAll("button [data-mem], summary [data-mem]").forEach(el => { el.removeAttribute("data-mem"); el.removeAttribute("role"); el.removeAttribute("tabindex"); el.classList.remove("mlink"); });
+    foldView(view, v);
+    const heads = [...view.querySelectorAll("h2:not(.hero-h), h3")];
+    const h2s = heads.filter(x => x.tagName === "H2");
+    let jumpHeads = h2s.slice(1);
+    if (jumpHeads.length < 2 && FOLD[v] && FOLD[v][0] === "H3") jumpHeads = [...view.querySelectorAll("details.fold > summary > h3")];
     if (v !== "home" && jumpHeads.length >= 2) {
       const j = document.createElement("div"); j.className = "jump"; j.setAttribute("role", "navigation"); j.setAttribute("aria-label", "Jump to section");
-      jumpHeads.forEach(hd => { const b = document.createElement("button"); b.type = "button"; b.textContent = hd.textContent; b.addEventListener("click", () => hd.scrollIntoView({ block: "start" })); j.appendChild(b); });
-      const dk = view.querySelector(".desk"); if (dk) dk.after(j); else view.prepend(j);
+      jumpHeads.forEach(hd => { const b = document.createElement("button"); b.type = "button"; b.textContent = hd.textContent; b.addEventListener("click", () => { openTo(hd); hd.scrollIntoView({ block: "start" }); }); j.appendChild(b); });
+      const hb = view.querySelector(".hub"); if (hb) hb.after(j); else view.prepend(j);
     }
     const pressed = view.querySelector('.chips button[data-week][aria-pressed="true"]');
     if (pressed) pressed.parentElement.scrollLeft = pressed.offsetLeft - pressed.parentElement.clientWidth / 2 + pressed.offsetWidth / 2;
     if (st.goto) {
       const target = heads.find(hd => hd.textContent === st.goto);
       st.goto = null;
-      if (target) { target.scrollIntoView({ block: "start" }); lastView = v; return; }
+      if (target) { openTo(target); target.scrollIntoView({ block: "start" }); lastView = v; return; }
     }
     if (lastView !== v) window.scrollTo(0, 0); else window.scrollTo(0, y);
     lastView = v;
@@ -4849,15 +4925,19 @@ function wTeam(W, tm) {
   // The Promised Land: show the tap, then run the simulation
   function landPaint() { const v = $("view"); v.classList.add("pl-busy"); requestAnimationFrame(() => setTimeout(() => { render(); v.classList.remove("pl-busy"); }, 0)); }
   document.addEventListener("change", e => { if (e.target && e.target.id === "exTeam") { st.exTeam = e.target.value; render(); } });
+  document.addEventListener("change", e => { if (e.target && e.target.id === "swapTeam") { st.swapTeam = e.target.value; render(); } });
   document.addEventListener("change", e => { if (e.target && e.target.id === "landTeam" && st.land) { st.land.team = e.target.value; landPaint(); } });
-  $("moreBtn").addEventListener("click", () => setSheet($("sheet").hidden));
-  $("scrim").addEventListener("click", () => setSheet(false));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { setSheet(false); closeCard(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
+  // Member links: tap or Enter on any manager name
+  const goMember = uid => { st.member = uid; st.goto = null; if (location.hash === "#members") render(); else location.hash = "members"; };
+  $("view").addEventListener("keydown", e => { const m = e.target.closest && e.target.closest("[data-mem]"); if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); goMember(m.dataset.mem); } });
+  $("view").addEventListener("toggle", e => { const d = e.target; if (d && d.classList && d.classList.contains("fold")) { st.foldOpen = st.foldOpen || {}; st.foldOpen[d.dataset.fk] = d.open; } }, true);
   $("pscrim").addEventListener("click", closeCard);
+  $("pcard").addEventListener("click", e => { const m = e.target.closest("[data-mem]"); if (m) { e.preventDefault(); closeCard(); goMember(m.dataset.mem); } });
   $("pcard").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.pcclose) { closeCard(); return; }
-    if (b.dataset.pcshop) { st.shopPid = b.dataset.pcshop; st.ideasFor = b.dataset.pcowner; st.multi = null; closeCard(); st.goto = "The Offering"; if (location.hash === "#advisor") render(); else location.hash = "advisor"; return; }
+    if (b.dataset.pcshop) { st.shopPid = b.dataset.pcshop; st.ideasFor = b.dataset.pcowner; st.multi = null; closeCard(); st.goto = "Shop a Player"; if (location.hash === "#advisor") render(); else location.hash = "advisor"; return; }
     if (b.dataset.pcchart) { const key = b.dataset.pcchart, pos = b.dataset.pcpos; closeCard(); st.chartOpen = key; if (st.chartPos !== "all" && st.chartPos !== pos) st.chartPos = "all"; st.goto = null; if (location.hash === "#chart") render(); else location.hash = "chart"; setTimeout(() => { const r = document.querySelector(`[data-tvrow="${CSS.escape(key)}"]`); if (r) r.scrollIntoView({ block: "center" }); }, 60); }
   });
 
@@ -4869,6 +4949,7 @@ function wTeam(W, tm) {
   window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
   $("view").addEventListener("click", e => {
     const p = e.target.closest("[data-tip]"); if (p) { showTip(p); return; } else tip.hidden = true;
+    { const m = e.target.closest("[data-mem]"); if (m && !m.closest("button")) { e.preventDefault(); goMember(m.dataset.mem); return; } }
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.pid) { openCard(b.dataset.pid, b); return; }
     if (b.dataset.lpick) { const L = st.land; if (!L) return; if (L.picks[b.dataset.lpick] === b.dataset.lwho && !b.dataset.lgo) delete L.picks[b.dataset.lpick]; else L.picks[b.dataset.lpick] = b.dataset.lwho; landSave(L); landPaint(); return; }
@@ -4878,7 +4959,10 @@ function wTeam(W, tm) {
       if (b.dataset.who) { st.rival = b.dataset.who; st.rivalB = null; }
       if (b.dataset.member) st.member = b.dataset.member;
       if (b.dataset.gteam) { st.gTeam = b.dataset.gteam; st.gView = "position"; }
-      if (b.dataset.go !== "home") { st.year = st.model.latest.year; $("season").value = st.year; }
+      if (b.dataset.whob) st.rivalB = b.dataset.whob;
+      if (b.dataset.gweek) st.week = +b.dataset.gweek;
+      // A link keeps the season you are looking at, unless it leads somewhere that only shows this season
+      if (LATEST_ONLY.has(b.dataset.go) || LATEST_SECS.has(b.dataset.sec) || $("seasonWrap").hidden) { st.year = st.model.latest.year; $("season").value = st.year; }
       if (b.dataset.go === "trades") st.tradeScope = "all";
       st.goto = b.dataset.sec;
       if (location.hash === "#" + b.dataset.go) render(); else location.hash = b.dataset.go;

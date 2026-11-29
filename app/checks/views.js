@@ -5,7 +5,7 @@ const b=await chromium.launch();let errs=0;
 for(const scheme of ['light','dark'])for(const width of [360,390,768]){
  const c=await b.newContext({viewport:{width,height:844},colorScheme:scheme});const p=await c.newPage();p.on('pageerror',e=>{errs++;console.log('ERR',e.message)});
  await p.goto('http://localhost:8797/');await p.waitForTimeout(1800);
- const hashes=await p.$$eval('nav.tabs a, .sheet a',a=>a.map(x=>x.getAttribute('href')));
+ const hashes=['#home','#standings','#pews','#land','#week','#prophets','#advisor','#chart','#gifts','#work','#glean','#members','#rivals','#history','#trades','#moves','#draft'];  // every page, not just the five tabs (Nov 29)
  const ovf=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
  const title=await p.$eval('.hero-h.st',e=>e.textContent);
  if(width==390)await p.locator('.hero.share').screenshot({path:`${O}/home-${scheme}.png`});

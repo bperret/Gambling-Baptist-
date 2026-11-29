@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(S,q.url.split('?')[0].repl
  const b=await chromium.launch();let bad=0;const fail=m=>{bad++;console.log('FAIL',m);};
  for(const scheme of ['light','dark'])for(const width of [360,390,768]){
   const c=await b.newContext({viewport:{width,height:844},colorScheme:scheme});const p=await c.newPage();p.on('pageerror',e=>fail('pageerror '+e.message));
-  await p.goto('http://localhost:8806/#pews');await p.waitForTimeout(2500);
+  await p.goto('http://localhost:8806/#pews');await p.waitForTimeout(2500);await p.evaluate(()=>document.querySelectorAll('details.fold').forEach(d=>d.open=true));
   const ok=await p.$('.bk-league');if(!ok){fail('no Book of Numbers');await c.close();continue;}
   const t=await p.evaluate(()=>document.getElementById('view').innerText);if(/undefined|\bNaN\b|Infinity/.test(t))fail('bad text');
   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))fail(`overflow ${scheme} ${width}`);
@@ -28,7 +28,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(S,q.url.split('?')[0].repl
   const wfRec=await p.$eval('.bk-wf .bk-v:last-child',e=>e.textContent.trim());if(wfRec!==rows[11][1])fail('waterfall record '+wfRec+' vs '+rows[11][1]);
   if(width===390){const el=await p.$('.bk-league');await p.evaluate(()=>{const h=[...document.querySelectorAll('#view h2')].find(x=>/Book of Numbers/.test(x.textContent));h&&h.scrollIntoView();});await p.screenshot({path:`${O}/book-${scheme}.png`,fullPage:false});}
   // member page
-  await p.evaluate(u=>{location.hash='#members';},ids[0]);await p.waitForTimeout(800);
+  await p.evaluate(u=>{location.hash='#members';},ids[0]);await p.waitForTimeout(800);await p.evaluate(()=>document.querySelectorAll('details.fold').forEach(d=>d.open=true));
   const has=await p.$('.bk-wf');if(!has)fail('member page has no waterfall');else if(width===390&&scheme==='light'){await has.screenshot({path:`${O}/book-member.png`});}
   console.log(scheme,width,'ok rows',rows.length);await c.close();}
  console.log(bad?`${bad} failures`:'all book checks passed');await b.close();srv.close();});

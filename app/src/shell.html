@@ -66,14 +66,9 @@ nav.bottom a, nav.bottom button { display: flex; flex-direction: column; align-i
 nav.bottom svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 nav.bottom [aria-current="page"], nav.bottom button[aria-expanded="true"] { color: var(--blue); }
 nav.bottom [aria-current="page"] svg { fill: var(--sky-tint); }
-.sheet { position: fixed; z-index: 24; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(var(--bar) + 10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent); padding: 6px; display: grid; }
-.sheet a { display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: var(--ink); font-weight: 650; padding: 14px 14px; border-radius: 10px; min-height: 48px; }
-.sheet a span { color: var(--muted); font-weight: 400; font-size: .85rem; }
-.sheet a[aria-current="page"] { background: var(--sky-tint); color: var(--blue); }
-.scrim { position: fixed; inset: 0; z-index: 23; background: color-mix(in srgb, var(--ink) 20%, transparent); }
 @media (min-width: 720px) {
   nav.tabs { display: flex; flex-wrap: wrap; }
-  nav.bottom, .sheet, .scrim { display: none !important; }
+  nav.bottom { display: none !important; }
   .wrap { padding-block-end: 48px; }
   h1 { font-size: 1.55rem; }
 }
@@ -90,7 +85,7 @@ h3 { font-size: 1rem; font-weight: 750; color: var(--brown); margin: 22px 0 6px;
 /* Jump links for long pages */
 .jump { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 2px; scrollbar-width: none; }
 .jump::-webkit-scrollbar { display: none; }
-.jump button { flex: none; font: inherit; font-size: .85rem; font-weight: 600; color: var(--brown); background: var(--tan-tint); border: 1px solid color-mix(in srgb, var(--tan) 70%, transparent); border-radius: 999px; padding: 7px 12px; min-height: 36px; cursor: pointer; }
+.jump button { flex: none; font: inherit; font-size: .85rem; font-weight: 600; color: var(--brown); background: var(--tan-tint); border: 1px solid color-mix(in srgb, var(--tan) 70%, transparent); border-radius: 999px; padding: 7px 12px; min-height: 44px; cursor: pointer; }
 
 /* Segmented controls and chips */
 .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; margin-bottom: 6px; }
@@ -419,7 +414,6 @@ table.pp td.l-al { white-space: normal; min-width: 58px; line-height: 1.25; }
 nav.bottom .ping::after { top: 8px; right: calc(50% - 18px); border: 2px solid var(--surface); }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--loss) 60%, transparent); opacity: 1; } 50% { opacity: .55; } 70% { box-shadow: 0 0 0 10px transparent; opacity: 1; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .ping::after { animation: none; } }
-nav.bottom.six { grid-template-columns: repeat(6, 1fr); }
 
 /* Monday Night Vigil */
 .vg-tile { border-color: var(--blue); text-align: center; }
@@ -568,14 +562,6 @@ table.data.ggrid td.team { min-width: 0; max-width: 76px; overflow: hidden; text
 .gotw h3 { margin-bottom: 2px; }
 .me-stake { border-top: 1px solid var(--line); padding-top: 10px; }
 
-/* Trade Desk hub and grouped More sheet */
-.desk { margin: 4px 0 14px; }
-.desk-t { display: flex; flex-direction: column; gap: 1px; margin-bottom: 8px; }
-.desk-t b { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); }
-.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--sky-tint); border-radius: 12px; padding: 4px; gap: 4px; }
-.seg a { text-align: center; text-decoration: none; color: var(--blue); font-weight: 650; padding: 10px 6px; border-radius: 9px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-.seg a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 15%, transparent); }
-.sheet-h { margin: 8px 14px 2px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brown); }
 
 .me-grid.mini { margin: 6px 0 4px; }
 .tiles-h { margin: 18px 0 8px; }
@@ -717,6 +703,31 @@ body.pc-open { overflow: hidden; }
 .pend ul { margin: 6px 0 8px; padding-left: 18px; }
 .pend-btns { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .ok-msg { color: var(--win); } .bad-msg { color: var(--loss); }
+
+/* Navigation (Nov 29): page bar under each tab, folding sections, member links, Keep going tiles */
+.hub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--sky-tint); border-radius: 12px; padding: 4px; margin: 4px 0 14px; }
+.hub a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 4px 6px; border-radius: 9px; text-decoration: none; color: var(--blue); font-weight: 650; font-size: .86rem; line-height: 1.15; }
+.hub a[aria-current="page"] { background: var(--blue); color: var(--surface); }
+details.fold { margin: 0; border-top: 1px solid var(--line); }
+details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary > h2, details.fold > summary > h3 { margin: 12px 0; }
+details.fold > summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--sky-tint); color: var(--blue); font-weight: 800; font-size: 1.1rem; }
+details.fold[open] > summary::after { content: "\2212"; }
+.mlink { cursor: pointer; border-radius: 4px; }
+.mlink b { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.mlink:hover b, .mlink:focus-visible b { text-decoration-color: var(--blue); }
+.share .mlink b, .hero .mlink b { text-decoration: none; }
+.next { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); }
+.next-h { margin: 0 0 8px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--brown); }
+.next .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.next .tiles .go { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+.next .tiles .go .tc { display: none; }
+.me-grid > .me-go { display: flex; flex-direction: column; min-width: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 6px; margin: -6px; border-radius: 10px; cursor: pointer; }
+.me-grid > .me-go:active, .award-go:active { background: var(--sky-tint); }
+.me-grid > .me-go .mk::after, .award-go .t::after { content: " \203A"; color: var(--blue); }
+.award-go { text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.linkish { min-height: 44px; }
 </style>
 
 <header class="topbar">
@@ -731,50 +742,22 @@ body.pc-open { overflow: hidden; }
 </header>
 <div class="wrap">
   <nav class="tabs" aria-label="Sections">
-    <a href="#home">Home</a>
-    <a href="#vigil" hidden>MNF Vigil</a>
-    <a href="#standings">Bulletin</a>
-    <a href="#pews">Pew Chart</a>
-    <a href="#week">Weekly Recap</a>
-    <a href="#advisor" data-desk="1">Trade Desk</a>
-    <a href="#gifts">Spiritual Gifts</a>
-    <a href="#land">The Promised Land</a>
-    <a href="#prophets">Prophecy Check</a>
-    <a href="#work">The Laborers</a>
-    <a href="#glean">Gleanings</a>
-    <a href="#moves">Waiver Wire</a>
-    <a href="#draft">Draft Day</a>
-    <a href="#members">Members</a>
-    <a href="#rivals">Rivalries</a>
-    <a href="#history">Church History</a>
+    <a href="#home" data-hub="home"><span class="nl">Home</span></a>
+    <a href="#standings" data-hub="stand"><span class="nl">Standings</span></a>
+    <a href="#week" data-hub="week"><span class="nl">Recap</span></a>
+    <a href="#advisor" data-hub="moves"><span class="nl">Moves</span></a>
+    <a href="#members" data-hub="league"><span class="nl">League</span></a>
   </nav>
   <div id="banner" class="stakes" hidden>Example data. These teams, owners, and scores are invented to show the layout.</div>
   <main id="view"><p class="empty">Loading the league…</p></main>
   <footer id="foot">Data from Sleeper.</footer>
 </div>
-<div class="scrim" id="scrim" hidden></div>
 <div class="pscrim" id="pscrim" hidden></div>
 <div class="pcard" id="pcard" role="dialog" aria-modal="true" aria-labelledby="pcTitle" hidden></div>
-<div class="sheet" id="sheet" hidden>
-  <p class="sheet-h">This season</p>
-  <a href="#pews">The Pew Chart <span>Power rankings, playoff odds, all-play</span></a>
-  <a href="#land">The Promised Land <span>Pick the games, see the playoff odds</span></a>
-  <a href="#gifts">Spiritual Gifts <span>Your team, position by position</span></a>
-  <a href="#prophets">Prophecy Check <span>Projections against what happened</span></a>
-  <a href="#work">The Laborers <span>Usage, target trees, backfields</span></a>
-  <a href="#glean">Gleanings <span>Notes on your players</span></a>
-  <a href="#moves">Waiver Wire <span>Pickups, drops, and timing</span></a>
-  <a href="#draft">Draft Day <span>Steals and misses</span></a>
-  <p class="sheet-h">The congregation</p>
-  <a href="#members">Members <span>One page per member</span></a>
-  <a href="#rivals">Rivalries <span>Head to head and the Feud Board</span></a>
-  <a href="#history">Church History <span>Champions, records, Elo</span></a>
-</div>
 <nav class="bottom" aria-label="Sections">
-  <a href="#home"><svg viewBox="0 0 24 24"><path d="M12 3v4M10 5h4"/><path d="M5 21V11l7-4 7 4v10"/><path d="M10 21v-5h4v5"/></svg>Home</a>
-  <a href="#vigil" hidden><svg viewBox="0 0 24 24"><path d="M9 21h6M10 21V10h4v11"/><path d="M12 3c1.6 1.8 2 3 2 4a2 2 0 0 1-4 0c0-1 .4-2.2 2-4z"/></svg>Vigil</a>
-  <a href="#standings"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Bulletin</a>
-  <a href="#week"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Recap</a>
-  <a href="#advisor" data-desk="1"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Trades</a>
-  <button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
+  <a href="#home" data-hub="home"><svg viewBox="0 0 24 24"><path d="M12 3v4M10 5h4"/><path d="M5 21V11l7-4 7 4v10"/><path d="M10 21v-5h4v5"/></svg><span class="nl">Home</span></a>
+  <a href="#standings" data-hub="stand"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="nl">Standings</span></a>
+  <a href="#week" data-hub="week"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="nl">Recap</span></a>
+  <a href="#advisor" data-hub="moves"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span class="nl">Moves</span></a>
+  <a href="#members" data-hub="league"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span class="nl">League</span></a>
 </nav>
