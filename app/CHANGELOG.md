@@ -3,6 +3,12 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-11-29
+- **Book of Numbers** (Benton): where each 2026 record came from, in wins against an average team (half its games). Your moves: Draft, Roster moves (waivers and trades together), Start and sit (hindsight). Out of your hands: Absences (any game missed while his NFL team played, plus confirmed mid-game exits; player-path rule), Boom or bust, Schedule. Bars add up exactly to each record. Pew Chart section after Everyone Plays Everyone (league skill/luck bars, tap a team for its waterfall, every number in a table) and a waterfall on each member page. 2026 only.
+- New data file `hurt.json` from nflverse (weekly NFL injury report and weekly roster status), built by `tools/absences.py`; used only to confirm mid-game exits.
+- New checks: `checks/book_recheck.py` (independent recompute) and `checks/book.js`.
+- Did You Know rotated (`DYK_SEED` 66).
+
 ## 2026-11-28
 - **Revelation after the trade deadline** (Benton): Roster now comes from the Exodus roster engine, not trade values, once the deadline week is scored. It flips every season. Expected best-lineup points a week over every week left, averaged over 300 injury seasons; Future weights unchanged. Note on the page; member page label "Roster strength." Biggest moves against the Week 11 trade-value version: Benton 3rd to 2nd, Connor 2nd to 3rd, Tristan 11th to 9th, Shane 7th to 8th.
 - **Export page (`main`):** now keeps `settings.trade_deadline`. Until the next export, the app uses `TRADE_DEADLINE` (2026: Week 11, the last week with trades).

@@ -644,6 +644,26 @@ body.pc-open { overflow: hidden; }
 .pc-sub { display: block; font-size: .78rem; }
 .pc-line { margin: 2px 0 0; }
 .gl-tile .gl-line { margin: 6px 0 0; }
+.bk-m { background: #2a78d6; } .bk-lk { background: #eda100; } .bk-neg { background: #e34948; } .bk-n0 { background: #888780; }
+.bk-league { display: grid; gap: 2px; margin: 8px 0 6px; }
+.bk-row { display: grid; grid-template-columns: 64px 40px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; min-height: 34px; padding: 4px 6px; border: 1px solid transparent; border-radius: 8px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.bk-row.on { border-color: var(--blue); background: var(--sky-tint); }
+.bk-n { font-weight: 650; font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-r { font-size: .8rem; color: var(--muted); }
+.bk-dv { position: relative; height: 16px; }
+.bk-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); opacity: .6; }
+.bk-dv .bk-bar, .bk-trk .bk-bar { position: absolute; top: 2px; height: 12px; border-radius: 3px; }
+.bk-wf { display: grid; grid-template-columns: 96px minmax(0, 1fr) 46px; gap: 6px 8px; align-items: center; font-size: .86rem; margin: 6px 0; }
+.bk-l { color: var(--muted); } .bk-l b { color: var(--ink); }
+.bk-v { text-align: right; font-variant-numeric: tabular-nums; }
+.bk-trk { position: relative; height: 18px; }
+.bk-tick { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
+.bk-g { grid-column: 1 / -1; font-size: .78rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.bk-g b { color: var(--ink); margin-left: 4px; }
+.bk-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--muted); margin: 6px 0 10px; }
+.bk-key span { display: inline-flex; align-items: center; gap: 5px; }
+.bk-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.bk-tab td, .bk-tab th { white-space: nowrap; }
 .gl-card { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .gl-card:last-of-type { border-bottom: 0; }
 .gl-h { margin-bottom: 4px; }

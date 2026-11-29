@@ -1,5 +1,5 @@
 
-const DYK_SEED = 65;
+const DYK_SEED = 66;
 // 2026 NFL regular season, weeks 1 to 17, away@home (nflverse schedule; Rams as LAR to match Sleeper). Exodus reads opponents from here.
 const NFL26 = {"1":"NE@SEA SF@LAR CHI@CAR TB@CIN NO@DET BUF@HOU BAL@IND CLE@JAX ATL@PIT NYJ@TEN ARI@LAC MIA@LV GB@MIN WAS@PHI DAL@NYG DEN@KC","2":"DET@BUF CAR@ATL NO@BAL MIN@CHI CIN@HOU PIT@NE GB@NYJ CLE@TB PHI@TEN JAX@DEN LV@LAC SEA@ARI WAS@DAL MIA@SF IND@KC NYG@LAR","3":"ATL@GB LAC@BUF CAR@CLE NYJ@DET HOU@IND NE@JAX KC@MIA TEN@NYG CIN@PIT SEA@WAS ARI@SF MIN@TB BAL@DAL LV@NO LAR@DEN PHI@CHI","4":"PIT@CLE IND@WAS TEN@BAL NE@BUF NYJ@CHI JAX@CIN DAL@HOU ARI@NYG LAR@PHI GB@TB MIA@MIN KC@LV LAC@SEA DEN@SF DET@CAR ATL@NO","5":"TB@DAL PHI@JAX CHI@GB CIN@MIA LV@NE MIN@NO CLE@NYJ IND@PIT HOU@TEN NYG@WAS DEN@LAC DET@ARI SF@SEA BAL@ATL BUF@LAR","6":"SEA@DEN HOU@JAX CHI@ATL BAL@CLE TEN@IND NYJ@NE NO@NYG CAR@PHI PIT@TB ARI@LAR LAC@KC BUF@LV DAL@GB WAS@SF","7":"NE@CHI PIT@NO SF@ATL CIN@BAL TB@CAR NYG@HOU IND@MIN MIA@NYJ CLE@TEN DEN@ARI GB@DET LAR@LV KC@SEA DAL@PHI","8":"CAR@GB BAL@BUF TEN@CIN ARI@DAL MIN@DET IND@JAX LV@NYJ CLE@PIT ATL@TB LAC@LAR KC@DEN NE@MIA PHI@WAS CHI@SEA","9":"JAX@BAL CIN@ATL DEN@CAR DAL@IND NYJ@KC DET@MIA CLE@NO NYG@PHI LAR@WAS HOU@LAC GB@NE ARI@SEA LV@SF TB@CHI BUF@MIN","10":"WAS@NYG NE@DET KC@ATL HOU@CLE MIN@GB MIA@IND CAR@NO BUF@NYJ JAX@TEN LAR@ARI SEA@LV SF@DAL PIT@CIN LAC@BAL","11":"IND@HOU MIA@BUF BAL@CAR NO@CHI TEN@DAL TB@DET ARI@KC JAX@NYG NYJ@LAC LV@DEN PIT@PHI MIN@SF CIN@WAS","12":"GB@LAR CHI@DET PHI@DAL KC@BUF DEN@PIT NO@CIN BAL@HOU NYG@IND TEN@JAX NYJ@MIA ATL@MIN NE@LAC WAS@ARI SEA@SF LV@CLE CAR@TB","13":"KC@LAR DET@ATL JAX@CHI CIN@CLE GB@NO SF@NYG LAC@TB WAS@TEN PHI@ARI MIA@DEN CAR@MIN BUF@NE HOU@PIT DAL@SEA","14":"MIN@NE TB@BAL NO@CAR ATL@CLE TEN@DET CHI@MIA DEN@NYJ IND@PHI HOU@WAS LAC@LV KC@CIN NYG@SEA LAR@SF BUF@GB PIT@JAX","15":"SF@LAC SEA@PHI CHI@BUF CIN@CAR MIA@GB JAX@HOU CLE@NYG BAL@PIT NO@TB IND@TEN ATL@WAS NYJ@ARI DAL@LAR DEN@LV DET@MIN NE@KC","16":"HOU@PHI GB@CHI BUF@DEN LAR@SEA TB@ATL CLE@BAL CIN@IND LAC@MIA WAS@MIN ARI@NO NE@NYJ CAR@PIT TEN@LV SF@KC JAX@DAL NYG@DET","17":"BAL@CIN NO@ATL SEA@CAR IND@CLE NYG@DAL WAS@JAX KC@LAC BUF@MIA DEN@NE MIN@NYJ LAR@TB PIT@TEN LV@ARI DET@CHI PHI@SF HOU@GB"};
 // League model built from the export file. Pure functions, no DOM.
@@ -2647,6 +2647,124 @@ function wTeam(W, tm) {
     return `<div class="chips" role="group" aria-label="Power ranking view"><button data-prview="acts" aria-pressed="${view === "acts"}">Acts · right now</button><button data-prview="rev" aria-pressed="${view === "rev"}">Revelation · from here</button></div>`;
   }
 
+  /* ---------- Book of Numbers (Benton, Nov 29): where each 2026 record came from ----------
+     One unit: points above the league average each week, from four best-lineup versions of every team-week:
+       Dh = drafted roster, never changed, absences filled back in;  Oh = the roster he held, absences filled back in;
+       O  = the roster he held, real points (Report Card's optimal);  S = his real score.
+     Your moves: Draft = Dh, Roster moves (waivers and trades) = Oh - Dh, Start and sit = S - O (hindsight).
+     Out of your hands: Absences = O - Oh, Boom or bust = all-play wins the points alone do not explain, Schedule = wins - all-play wins.
+     Each piece is measured against the league average that week. Points become wins at one league rate (least squares through
+     the origin of all-play wins above .500 on points above average), so every team adds up exactly to its record.
+     An absence is any game a player missed while his NFL team played (injury, suspension, illness, inactive), filled in at his
+     2026 points per game played; or a mid-game exit: snap share under 60% of his usual (median) share, usual 40%+, confirmed by
+     the NFL injury list that week or the next (hurt.json) or by missing the next scored week; lost share x his points per game.
+     Player path: a player already out when he joined the roster (or at the draft) is not bad luck for that absence. Kickers and
+     defenses never count. 2026 only: the usage data exists for 2026 alone. */
+  const BK_SEASON = "2026", BK_EXIT = 0.6, BK_USUAL = 0.4;
+  function bookData(s) {
+    if (!s || s.year !== BK_SEASON || !st.raw) return null;
+    const PJ = st.raw.projections, H = st.hurt;
+    if (!PJ || !PJ.usage || !PJ.act || !H || !H.weeks) return null;
+    const key = st.model.exported + ":" + s.year + ":" + (H.through || 0);
+    if (st.bkCache && st.bkCache.key === key) return st.bkCache.v;
+    const weeks = s.regWeeks.slice(); if (weeks.length < 2) return null;
+    const rawS = st.raw.seasons.find(x => String(x.league.season) === s.year); if (!rawS || !rawS.picks) return null;
+    const F = PJ.usage.fields, iS = F.indexOf("snp"), iT = F.indexOf("tsnp"), iG = F.indexOf("gp");
+    const U = w => (PJ.usage.weeks[w] || {}), A = w => (PJ.act[w] || {});
+    const pl = st.model.players, pos = p => (pl[p] || [])[1], nflT = p => (pl[p] || [])[2];
+    const hurt = new Set(); Object.entries(H.weeks).forEach(([w, l]) => (l || []).forEach(p => hurt.add(w + ":" + p)));
+    const wset = new Set(weeks), first = weeks[0];
+    const played = (w, p) => { const v = U(w)[p]; return !!(v && v[iG]); };
+    const teamPlayed = {}; weeks.forEach(w => { const t = new Set(); Object.values(U(w)).forEach(v => { if (v && v[iG]) t.add(v[0]); }); teamPlayed[w] = t; });
+    const missed = (w, p) => { if (!wset.has(w)) return false; const ps = pos(p); if (!ps || ps === "DEF" || ps === "K" || played(w, p)) return false; const v = U(w)[p]; return !!((v && teamPlayed[w].has(v[0])) || teamPlayed[w].has(nflT(p))); };
+    const ppgM = {}, ppg = p => { if (ppgM[p] != null) return ppgM[p]; let t = 0, n = 0; weeks.forEach(w => { if (played(w, p)) { t += A(w)[p] || 0; n++; } }); return (ppgM[p] = n ? t / n : 0); };
+    const share = (w, p) => { const v = U(w)[p]; return v && v[iG] && v[iT] ? v[iS] / v[iT] : null; };
+    const usualM = {}, usual = p => { if (usualM[p] != null) return usualM[p]; const sh = weeks.map(w => share(w, p)).filter(x => x != null).sort((a, b) => a - b); return (usualM[p] = sh.length ? sh[Math.floor(sh.length / 2)] : 0); };
+    const leftEarly = (w, p) => { const x = share(w, p), ps = pos(p); if (x == null || ps === "DEF" || ps === "K") return 0; const u = usual(p); if (u < BK_USUAL || x >= BK_EXIT * u) return 0;
+      return (hurt.has(w + ":" + p) || hurt.has((w + 1) + ":" + p) || missed(w + 1, p)) ? 1 - x / u : 0; };
+    const healthy = (w, p, w0) => {
+      const a = A(w)[p] || 0;
+      if (w0 < w && missed(w0, p)) { let all = true; for (let x = w0; x <= w; x++) if (!missed(x, p)) { all = false; break; } if (all) return a; }
+      if (w0 === w && w > first && missed(w, p) && missed(w - 1, p)) return a;
+      if (missed(w, p) && ppg(p) > 0) return ppg(p);
+      const le = leftEarly(w, p); return le ? a + ppg(p) * le : a;
+    };
+    const order = s.slotElig.map((e, i) => i).sort((a, b) => s.slotElig[a].size - s.slotElig[b].size);
+    const opt = (ros, f) => { const av = ros.map(p => ({ p, ps: pos(p), v: f(p) })).sort((a, b) => b.v - a.v), used = new Set(); let t = 0;
+      order.forEach(i => { const c = av.find(x => !used.has(x.p) && s.slotElig[i].has(x.ps)); if (c) { used.add(c.p); t += c.v; } }); return t; };
+    const D = {}; rawS.picks.forEach(k => { const u = s.rosterOwner[k.roster_id]; if (u && k.player_id) (D[u] = D[u] || []).push(String(k.player_id)); });
+    const J = {}, prev = {}, sums = {};
+    s.uids.forEach(u => { J[u] = {}; prev[u] = new Set(); sums[u] = { draft: 0, moves: 0, lineup: 0, absence: 0, pts: 0 }; });
+    weeks.forEach(w => {
+      const tws = s.teamWeeks.filter(t => t.week === w && sums[t.uid]); if (!tws.length) return;
+      const L = tws.map(t => {
+        const ros = (t.roster || []).map(String), cur = new Set(ros);
+        ros.forEach(p => { if (!prev[t.uid].has(p)) J[t.uid][p] = w; }); prev[t.uid] = cur;
+        return { u: t.uid, Dh: opt(D[t.uid] || [], p => healthy(w, p, first)), Oh: opt(ros, p => healthy(w, p, J[t.uid][p] || w)), O: t.optimal, S: t.pts };
+      });
+      const n = L.length, av = k => L.reduce((a, x) => a + x[k], 0) / n, aDh = av("Dh"), aOh = av("Oh"), aO = av("O"), aS = av("S");
+      L.forEach(x => { const r = sums[x.u]; r.draft += x.Dh - aDh; r.moves += (x.Oh - x.Dh) - (aOh - aDh); r.absence += (x.O - x.Oh) - (aO - aOh); r.lineup += (x.S - x.O) - (aS - aO); r.pts += x.S - aS; });
+    });
+    const st0 = s.standings.filter(r => sums[r.uid] && r.gp);
+    const expW = r => { const g = r.allW + r.allL + r.allT; return g ? (r.allW + r.allT / 2) / g * r.gp : 0; };  // unrounded, so the bars add up exactly
+    let sxy = 0, sxx = 0; st0.forEach(r => { const x = sums[r.uid].pts, y = expW(r) - r.gp / 2; sxy += x * y; sxx += x * x; });
+    const k = sxx ? sxy / sxx : 0;
+    const rows = st0.map(r => {
+      const m = sums[r.uid], f = { draft: m.draft * k, moves: m.moves * k, lineup: m.lineup * k, absence: m.absence * k };
+      const wins = r.w + r.t / 2;
+      f.boom = (expW(r) - r.gp / 2) - (f.draft + f.moves + f.lineup + f.absence); f.sched = wins - expW(r);
+      return { uid: r.uid, w: r.w, l: r.l, t: r.t, gp: r.gp, wins, base: r.gp / 2, f, mine: f.draft + f.moves + f.lineup, luck: f.absence + f.boom + f.sched };
+    });
+    const v = { rows, k, ppw: k ? 1 / k : 0, weeks: weeks.length, last: weeks[weeks.length - 1] };
+    st.bkCache = { key, v }; return v;
+  }
+  const BK_PARTS = [["draft", "Draft", "m"], ["moves", "Roster moves", "m"], ["lineup", "Start and sit", "m"], ["absence", "Absences", "l"], ["boom", "Boom or bust", "l"], ["sched", "Schedule", "l"]];
+  const bkSigned = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
+  function bkWaterfall(r) {
+    let lo = r.base, hi = r.base, cum = r.base;
+    BK_PARTS.forEach(([k]) => { cum += r.f[k]; lo = Math.min(lo, cum); hi = Math.max(hi, cum); });
+    lo = Math.min(lo, r.wins) - 0.3; hi = Math.max(hi, r.wins) + 0.3;
+    const X = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+    const bar = (a, b, cls) => { const L = Math.min(a, b), R = Math.max(a, b); return `<span class="bk-trk"><i class="bk-bar ${cls}" style="left:${X(L)}%;width:${Math.max(+X(R) - +X(L), 0.8)}%"></i></span>`; };
+    const tick = v => `<span class="bk-trk"><i class="bk-tick" style="left:${X(v)}%"></i></span>`;  // the start and the record are points, not lengths
+    let h = `<div class="bk-wf" role="img" aria-label="${esc(ownerName(r.uid))}: average ${r.base.toFixed(1)} wins, your moves ${bkSigned(r.mine)}, out of your hands ${bkSigned(r.luck)}, record ${r.wins} wins">`;
+    h += `<span class="bk-l">Average team</span>${tick(r.base)}<span class="bk-v num">${r.base.toFixed(1)}</span>`;
+    cum = r.base;
+    BK_PARTS.forEach(([k, lab, g], i) => {
+      if (i === 0) h += `<span class="bk-g">Your moves <b class="num">${bkSigned(r.mine)}</b></span>`;
+      if (i === 3) h += `<span class="bk-g">Out of your hands <b class="num">${bkSigned(r.luck)}</b></span>`;
+      const v = r.f[k], a = cum; cum += v;
+      h += `<span class="bk-l">${lab}</span>${bar(a, cum, v < 0 ? "bk-neg" : g === "m" ? "bk-m" : "bk-lk")}<span class="bk-v num">${bkSigned(v)}</span>`;
+    });
+    h += `<span class="bk-l"><b>Record</b></span>${tick(r.wins)}<span class="bk-v num"><b>${r.w}-${r.l}${r.t ? "-" + r.t : ""}</b></span></div>`;
+    return h;
+  }
+  const bkKey = () => `<div class="bk-key"><span><i class="bk-sw bk-m"></i>Your moves, helped</span><span><i class="bk-sw bk-lk"></i>Out of your hands, helped</span><span><i class="bk-sw bk-neg"></i>Hurt</span></div>`;
+  const bkExplain = B => `<details class="explain"><summary>How the Book of Numbers works</summary><p>Every bar is in wins, measured against an average team (half its games). Each team's bars add up exactly to its record.</p><p><b>Your moves.</b> Draft: your best lineup each week from the roster you drafted, never changed. Roster moves: what your waiver adds and trades changed in that best lineup. Start and sit: your real score against your best possible lineup, in hindsight, as in the Report Card.</p><p><b>Out of your hands.</b> Absences: points lost when a player missed a game his NFL team played (injury, suspension, illness, inactive) or left a game hurt, filled back in at his 2026 points per game. A player who was already out when you got him counts as your move, not bad luck. Boom or bust: how your points fell across weeks; steady weeks beat more teams than one huge week and one dud. Schedule: your wins against your all-play record, the same as Schedule help.</p><p>Points turn into wins at one league rate: ${B.ppw.toFixed(0)} points above average per all-play win this season. Weeks 1 to ${B.last}. Kickers and defenses never count as absences. 2026 only.</p></details>`;
+  function bookBlock(s) {
+    const B = bookData(s); if (!B) return "";
+    const rows = B.rows.slice().sort((a, b) => b.wins - a.wins || (b.mine + b.luck) - (a.mine + a.luck));
+    const pick = rows.find(r => r.uid === st.bkTeam) || rows.find(r => r.uid === st.me) || rows[0];
+    let h = sec("Book of Numbers", "Where each record came from: your moves, and what was out of your hands.");
+    const M = Math.max(2, Math.ceil(Math.max(...rows.map(r => Math.max(Math.max(r.mine, 0) + Math.max(r.luck, 0), -Math.min(r.mine, 0) - Math.min(r.luck, 0)))) * 2) / 2);
+    const P = v => (Math.abs(v) / M * 50).toFixed(2);
+    h += `<div class="bk-league" role="list">`;
+    rows.forEach(r => {
+      let pos = 0, neg = 0, bars = "";
+      [[r.mine, "bk-m"], [r.luck, "bk-lk"]].forEach(([v, c]) => { const off = v >= 0 ? pos : neg; bars += `<i class="bk-bar ${c}" style="${v >= 0 ? "left" : "right"}:calc(50% + ${P(off)}%);width:${P(v)}%"></i>`; if (v >= 0) pos += Math.abs(v); else neg += Math.abs(v); });
+      h += `<button type="button" role="listitem" class="bk-row${r.uid === pick.uid ? " on" : ""}" data-bkteam="${esc(r.uid)}" aria-pressed="${r.uid === pick.uid}" aria-label="${esc(ownerName(r.uid))}, ${r.w}-${r.l}: your moves ${bkSigned(r.mine)}, out of your hands ${bkSigned(r.luck)}"><span class="bk-n">${esc(ownerName(r.uid))}</span><span class="bk-r num">${r.w}-${r.l}${r.t ? "-" + r.t : ""}</span><span class="bk-dv"><i class="bk-mid"></i>${bars}</span></button>`;
+    });
+    h += `</div><div class="bk-key"><span><i class="bk-sw bk-m"></i>Your moves</span><span><i class="bk-sw bk-lk"></i>Out of your hands</span><span class="muted">Wins against an average team. Tap a team.</span></div>`;
+    h += `<h3>${esc(teamIn(pick.uid, s))} <span class="muted">${esc(ownerName(pick.uid))}</span></h3>` + bkWaterfall(pick) + bkKey();
+    h += `<details class="explain"><summary>Show every number</summary><div class="scroll"><table class="data bk-tab"><thead><tr><th>Team</th><th>Rec</th><th>Draft</th><th>Moves</th><th>Start/sit</th><th>Yours</th><th>Absences</th><th>Boom/bust</th><th>Schedule</th><th>Luck</th></tr></thead><tbody>${rows.map(r => `<tr${r.uid === st.me ? ' class="me"' : ""}><td class="team">${esc(ownerName(r.uid))}</td><td class="num">${r.w}-${r.l}${r.t ? "-" + r.t : ""}</td>${["draft", "moves", "lineup"].map(k => `<td class="num">${bkSigned(r.f[k])}</td>`).join("")}<td class="num"><b>${bkSigned(r.mine)}</b></td>${["absence", "boom", "sched"].map(k => `<td class="num">${bkSigned(r.f[k])}</td>`).join("")}<td class="num"><b>${bkSigned(r.luck)}</b></td></tr>`).join("")}</tbody></table></div></details>`;
+    return h + bkExplain(B);
+  }
+  function bookMember(uid) {
+    const s = st.model.latest, B = bookData(s); if (!B) return "";
+    const r = B.rows.find(x => x.uid === uid); if (!r) return "";
+    return `<h3>Book of Numbers</h3><p class="muted sm">Where the ${r.w}-${r.l}${r.t ? "-" + r.t : ""} came from, in wins against an average team.</p>${bkWaterfall(r)}${bkKey()}<div class="linkwrap"><button type="button" class="go-btn" data-go="pews" data-sec="Book of Numbers">Compare the league</button></div>`;
+  }
+
   function allPlayBlock(s) {
     const years = st.model.seasons.map(x => x.year);
     if (st.apScope !== "all" && !years.includes(st.apScope)) st.apScope = s.year;
@@ -2870,6 +2988,7 @@ function wTeam(W, tm) {
       }
     }
     if (st.tv && st.model.latest.uids.includes(st.member) && !st.model.latest.complete) h += memberRoster(st.member);
+    if (st.model.latest.uids.includes(st.member)) h += bookMember(st.member);
     { const s0 = st.model.latest; if (s0.drafted.length && s0.uids.includes(st.member)) { const c = draftData(s0).cards.find(x => x.uid === st.member); if (c) h += `<div class="row sower-line"><div>${gradeTag(c.grade)} <b>Draft grade</b> <span class="muted">${esc(s0.year)}: ${c.kept.length} of ${c.n} still on the roster, ${c.traded.length} traded, ${c.dropped.length} dropped</span></div><div class="r"><button type="button" class="linkish" data-go="draft" data-sec="The Sower">The Sower</button></div></div>`; } }
     if (st.tv && st.model.latest.uids.includes(st.member)) { const ideas = tvIdeas(st.member); h += `<h3>Trade ideas this week</h3>` + (ideas.length ? `<div class="ideas">${ideas.map((t, i) => ideaCard(st.member, t, i, st.member !== st.me)).join("")}</div>` : `<p class="fine">No trade passes both the fair and the win-win test for him this week.</p>`); }
     if (p.bestPick) h += `<h3>Best draft pick</h3><div class="row"><div><b>${esc(p.bestPick.name)}</b> <span class="muted">${esc(p.bestPick.position)}, ${esc(p.bestPick.year)} pick ${p.bestPick.pick_no}</span></div><div class="r">${f1(p.bestPick.seasonPts)}<small>${ordinal(p.bestPick.ptsRank)} in points</small></div></div>`;
@@ -4283,6 +4402,7 @@ function wTeam(W, tm) {
     let h = sec("The Pew Chart", "Who sits where: right now, from here, and for the playoffs.");
     if (!s.complete && s.regWeeks.length) h += powerBlock(s);
     h += allPlayBlock(s);
+    h += bookBlock(s);
     if (s === st.model.latest) h += exodusBlock();
     return h;
   }
@@ -4780,6 +4900,7 @@ function wTeam(W, tm) {
     if (b.dataset.gbcancel) { st.pending = null; st.pubMsg = null; render(); return; }
     if (b.dataset.prayall) { st.prayAll = true; render(); return; }
     if (b.dataset.tierjump) { const el = document.getElementById("tier-" + b.dataset.tierjump); if (el) el.scrollIntoView({ block: "start" }); return; }
+    if (b.dataset.bkteam) { st.bkTeam = b.dataset.bkteam; render(); return; }
     if (b.dataset.glscope) { st.glScope = b.dataset.glscope; store.set("gb-glscope", st.glScope); render(); return; }
     if (b.dataset.exsort) { st.exSort = b.dataset.exsort; render(); return; }
     if (b.dataset.exwk) { st.exWk = +b.dataset.exwk; render(); return; }
@@ -4912,7 +5033,7 @@ function wTeam(W, tm) {
 
   function start(raw) {
     st.raw = raw;
-    Object.assign(st, { land: null, revRos: null, vigilCache: null, exCache: undefined, exEngine: undefined, gCache: {}, ppCache: {}, stakeCache: {}, dCache: {}, scaleCache: {}, ideaCache: {}, mtRes: null, multi: null });
+    Object.assign(st, { land: null, revRos: null, bkCache: null, vigilCache: null, exCache: undefined, exEngine: undefined, gCache: {}, ppCache: {}, stakeCache: {}, dCache: {}, scaleCache: {}, ideaCache: {}, mtRes: null, multi: null });
     st.model = buildLeague(raw); st.pIdx = undefined; st.prCache = null; st.wk = undefined;
     Object.values(st.model.owners).forEach(o => { if (NICK[o.name]) { o.handle = o.name; o.name = NICK[o.name]; } });
     st.model.seasons.forEach(x => Object.keys(x.teamName).forEach(uid => { const o = st.model.owners[uid]; if (o && o.handle && x.teamName[uid] === o.handle) x.teamName[uid] = "Team " + o.name; }));
@@ -4935,7 +5056,7 @@ function wTeam(W, tm) {
   // A page republished from the drop zone carries its data inline; otherwise read the published files
   const inlineJSON = id => { const el = document.getElementById(id); if (!el) return null; try { return JSON.parse(el.textContent); } catch (e) { return null; } };
   const dIn = inlineJSON("gb-data"), vIn = inlineJSON("gb-values");
-  Promise.all([dIn ? Promise.resolve(dIn) : getJSON("data.json"), vIn ? Promise.resolve(vIn) : getJSON("values.json").catch(() => null), getJSON("notes.json").catch(() => null)])
-    .then(([raw, vals, notes]) => { st.values = vals; st.notes = notes; start(raw); })
+  Promise.all([dIn ? Promise.resolve(dIn) : getJSON("data.json"), vIn ? Promise.resolve(vIn) : getJSON("values.json").catch(() => null), getJSON("notes.json").catch(() => null), getJSON("hurt.json").catch(() => null)])
+    .then(([raw, vals, notes, hurt]) => { st.values = vals; st.notes = notes; st.hurt = hurt; start(raw); })
     .catch(e => { $("view").innerHTML = `<p class="empty">The league data did not load (${esc(e.message)}). Refresh the page to try again.</p>`; });
 })();
