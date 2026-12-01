@@ -2,300 +2,6 @@
  "season": "2026",
  "items": [
   {
-   "pid": "6813",
-   "wk": 11,
-   "tag": "pew",
-   "text": "8.8 Standard PPR points a game on 13.7 Expected Fantasy Points over his last four. Before that stretch: 19.6 on 18.3.",
-   "src": "lr"
-  },
-  {
-   "pid": "12518",
-   "wk": 11,
-   "tag": "pew",
-   "text": "Two games since Josh Downs and Keenan Allen were traded: a 17% target share, 6.4 Expected Fantasy Points and 2.8 Standard PPR points a game. Before the trades: 23%, 12.7, and 12.0. He and Jonathan Taylor are still the only Colts at a 15% target share or better in those two games.",
-   "src": "lr"
-  },
-  {
-   "pid": "5001",
-   "wk": 11,
-   "tag": "pew",
-   "text": "A 65% route share or better in each of his first four games, and only once since. Target shares of 6% and 4% over his last two.",
-   "src": "lr"
-  },
-  {
-   "pid": "7569",
-   "wk": 11,
-   "tag": "",
-   "text": "28 routes but only 5 targets in Week 11. Tank Dell drew 4 targets on 16 routes.",
-   "src": "lr"
-  },
-  {
-   "pid": "5892",
-   "wk": 11,
-   "tag": "call",
-   "text": "A 72% snap share and a 72% rush share with Woody Marks out on Thursday. His 19.2 Expected Fantasy Points were his first game above 9 since Week 1.",
-   "src": "lr"
-  },
-  {
-   "pid": "12474",
-   "wk": 11,
-   "tag": "",
-   "text": "Missed Thursday's game. David Montgomery took 72% of the snaps and 72% of the rushes without him, with 19.2 Expected Fantasy Points, his first game above 9 since Week 1.",
-   "src": "lr"
-  },
-  {
-   "pid": "8138",
-   "wk": 11,
-   "tag": "manna",
-   "text": "16 or more Standard PPR points in every game since Week 1, with more than 2 targets in only three of those games. He has not reached 4 targets in a game since Week 1.",
-   "src": "lr"
-  },
-  {
-   "pid": "4984",
-   "wk": 11,
-   "tag": "",
-   "text": "12.2 Standard PPR points against Miami, with no rush attempts. It was the first game of his career with 10 or more passes and no rush. Miami has allowed 7.6 a game to quarterbacks over its last three: Jared Goff, Daniel Jones, and Allen.",
-   "src": "lr"
-  },
-  {
-   "pid": "8134",
-   "wk": 11,
-   "tag": "call",
-   "text": "A 79% route share against Miami, his highest since Week 4. His 9 targets were a season high, and his 20% target share tied his best since Week 4.",
-   "src": "lr"
-  },
-  {
-   "pid": "4983",
-   "wk": 11,
-   "tag": "",
-   "text": "16.7 Standard PPR points a game in his six games with a 70% route share or better.",
-   "src": "lr"
-  },
-  {
-   "pid": "12495",
-   "wk": 11,
-   "tag": "pew",
-   "text": "A 73% snap share on Sunday, near his usual since De'Von Achane got hurt. His 55% rush share was his lowest since Week 5. Under 10 Standard PPR points in three of his last four.",
-   "src": "lr"
-  },
-  {
-   "pid": "13296",
-   "wk": 11,
-   "tag": "fast",
-   "text": "Only 2 catches for 30 yards against Buffalo, on a 30% target share (10 targets). Target shares of 38%, 25%, and 30% over his last three.",
-   "src": "lr"
-  },
-  {
-   "pid": "12519",
-   "wk": 11,
-   "tag": "pew",
-   "text": "A 63% route share against New Orleans, and no game at 70% since Week 5. Kalif Raymond drew more targets than he did for the first time since Week 1.",
-   "src": "lr"
-  },
-  {
-   "pid": "11620",
-   "wk": 11,
-   "tag": "fast",
-   "text": "Under 10 Standard PPR points on Sunday for the first time in four games, on a 19% target share. His target shares over those four: 17%, 18%, 20%, and 19%.",
-   "src": "lr"
-  },
-  {
-   "pid": "11560",
-   "wk": 11,
-   "tag": "pew",
-   "text": "Under 15 Standard PPR points in each of his last three games.",
-   "src": "lr"
-  },
-  {
-   "pid": "6790",
-   "wk": 11,
-   "tag": "pew",
-   "text": "Against New Orleans: a 47% snap share, his lowest since Week 4, and a 42% rush share, his lowest since Week 5. Three straight games under a 10% target share.",
-   "src": "lr"
-  },
-  {
-   "pid": "12534",
-   "wk": 11,
-   "tag": "call",
-   "text": "22 snaps on Sunday, five fewer than D'Andre Swift, with 8 carries and 1 target. Salvon Ahmed added 6 carries on 9 snaps.",
-   "src": "lr"
-  },
-  {
-   "pid": "8144",
-   "wk": 11,
-   "tag": "call",
-   "text": "A 38.5% target share against Chicago, and at least 23% in all but one game this season. His 27% slot rate was his highest since Jordyn Tyson returned, up from 15% the week before.",
-   "src": "lr"
-  },
-  {
-   "pid": "13281",
-   "wk": 11,
-   "tag": "pew",
-   "text": "Route and target shares by week. Week 9: 35% and 16%. Week 10: 72% and 39%. Week 11: 43% and 5%.",
-   "src": "lr"
-  },
-  {
-   "pid": "7543",
-   "wk": 11,
-   "tag": "",
-   "text": "A 45% snap share against Chicago, and no game at 60% this year. His 64% rush share was a season high and gave him 14 carries, also a season high. It was only the second time he topped 10 carries.",
-   "src": "lr"
-  },
-  {
-   "pid": "12545",
-   "wk": 11,
-   "tag": "",
-   "text": "6, 5, and 3 scrambles over his last three games, after none of his first eight reached 3. Still, 14.4 Standard PPR points a game since Week 3, down from 23.1 in Weeks 1 to 3.",
-   "src": "lr"
-  },
-  {
-   "pid": "7588",
-   "wk": 11,
-   "tag": "",
-   "text": "24 goal-line rushes this season, the most by a running back through 11 weeks since at least 2016.",
-   "src": "lr"
-  },
-  {
-   "pid": "8137",
-   "wk": 11,
-   "tag": "call",
-   "text": "43.5 and 23.8 Standard PPR points over his last two games, two of his three best this season. His target shares in them, 37% and 30%, were also two of his three highest.",
-   "src": "lr"
-  },
-  {
-   "pid": "6786",
-   "wk": 11,
-   "tag": "",
-   "text": "Under a 25% target share only twice this year, and under 20% only once, in a game he got hurt.",
-   "src": "lr"
-  },
-  {
-   "pid": "3294",
-   "wk": 11,
-   "tag": "manna",
-   "text": "9 passing touchdowns over his last two games. He had 9 in the six games before that.",
-   "src": "lr"
-  },
-  {
-   "pid": "5967",
-   "wk": 11,
-   "tag": "",
-   "text": "81% of Tennessee's snaps and a 51% route share on Sunday. He ran for 110 yards but drew 1 target and did not catch it. His 4% target share was his second lowest this season.",
-   "src": "lr"
-  },
-  {
-   "pid": "13279",
-   "wk": 11,
-   "tag": "",
-   "text": "A 77% route share on Sunday, the most of any Titans wide receiver. None reached 80%. Chimere Dike was at 71% and Elic Ayomanor at 49%, down from 86% in Week 10.",
-   "src": "lr"
-  },
-  {
-   "pid": "12540",
-   "wk": 11,
-   "tag": "call",
-   "text": "A 71% route share on Sunday, with 64% of his routes from the slot. Carnell Tate was at 77% and Elic Ayomanor at 49%, down from 86% in Week 10.",
-   "src": "lr"
-  },
-  {
-   "pid": "12514",
-   "wk": 11,
-   "tag": "fast",
-   "text": "2 catches for 18 yards against Detroit. He has not topped 70 receiving yards since Week 10 of last season, and his high this year is 63 (Week 1). Even so, at least a 15% target share in every game this year.",
-   "src": "lr"
-  },
-  {
-   "pid": "11584",
-   "wk": 11,
-   "tag": "",
-   "text": "A 25% targets per route run rate with Baker Mayfield on the field this season, and 11% with him off it. Tampa Bay threw 32 and 33 passes over its last two games, after 11 and 3 in the two before.",
-   "src": "lr"
-  },
-  {
-   "pid": "8148",
-   "wk": 11,
-   "tag": "manna",
-   "text": "19.3 Standard PPR points on Sunday, his first game above 10 in three weeks, on only a 14% target share. Target shares of 8%, 22%, and 14% over his last three.",
-   "src": "lr"
-  },
-  {
-   "pid": "10859",
-   "wk": 11,
-   "tag": "call",
-   "text": "A 21% target share against Tampa Bay, his highest in a game since Week 4.",
-   "src": "lr"
-  },
-  {
-   "pid": "9221",
-   "wk": 11,
-   "tag": "",
-   "text": "28.1 Standard PPR points a game through 11 weeks. Among running backs since 2016, only Christian McCaffrey's 2019 start (30.3) was higher.",
-   "src": "lr"
-  },
-  {
-   "pid": "8130",
-   "wk": 11,
-   "tag": "fast",
-   "text": "Weeks 1 to 9: 90% route share, 1.71 yards per route run, 27% targets per route run, 5 touchdowns, 6 end-zone targets, 18.1 Standard PPR points a game. Weeks 10 and 11: 83%, 1.82, 38%, no touchdowns, no end-zone targets, 11.8 a game.",
-   "src": "lr"
-  },
-  {
-   "pid": "8132",
-   "wk": 11,
-   "tag": "pew",
-   "text": "3 more snaps than Bam Knight on Sunday. Each had 7 carries, and he ran 9 routes to Knight's 8. Together they scored 7.8 Standard PPR points.",
-   "src": "lr"
-  },
-  {
-   "pid": "13337",
-   "wk": 11,
-   "tag": "call",
-   "text": "82% of Kansas City's snaps and 79% of its rushes on Sunday, and 92% and 95% through three quarters. 59.4 Standard PPR points over his last two. Among 291 players with 50 or more routes this year, only Jaxon Smith-Njigba and Mike Evans have more yards per route run.",
-   "src": "lr"
-  },
-  {
-   "pid": "9500",
-   "wk": 11,
-   "tag": "call",
-   "text": "His route share rose from 21% in Week 10 to 33% in Week 11, with 100% and then 85% of his routes from the slot. A 13.5% target share this week, and a 48% targets per route run rate since joining Kansas City.",
-   "src": "lr"
-  },
-  {
-   "pid": "10229",
-   "wk": 11,
-   "tag": "pew",
-   "text": "A 50% route share against Arizona (51% with Patrick Mahomes on the field). He has not topped 70% since his Week 4 injury. Since his return four weeks ago, his target share has stayed between 16% and 24%.",
-   "src": "lr"
-  },
-  {
-   "pid": "5846",
-   "wk": 11,
-   "tag": "fast",
-   "text": "1.2 Standard PPR points in Week 11, in a game he was ejected from. Single digits six times this year and double digits four times, yet under 10 Expected Fantasy Points only once. Only Michael Wilson and AJ Brown have fallen short of their expected points by more a game.",
-   "src": "lr"
-  },
-  {
-   "pid": "13274",
-   "wk": 11,
-   "tag": "call",
-   "text": "Ran a route on all 19 dropbacks after DK Metcalf was ejected against Philadelphia. Roman Wilson and Max Hurleman each ran 17. Before the ejection: Bernard 88%, Wilson 62%, Hurleman 3%.",
-   "src": "lr"
-  },
-  {
-   "pid": "8228",
-   "wk": 11,
-   "tag": "pew",
-   "text": "9.4 and 8.0 Expected Fantasy Points over his last two, with 9.1 and 4.9 Standard PPR points: his two lowest totals in both this season. His rush shares of 30% and 45% were also his lowest.",
-   "src": "lr"
-  },
-  {
-   "pid": "96",
-   "wk": 11,
-   "tag": "",
-   "text": "Three games this year at 10 or more air yards per attempt: Weeks 1, 3, and 4. Since Week 4, the lowest air yards per attempt in the league among quarterbacks with 100 or more attempts.",
-   "src": "lr"
-  },
-  {
    "pid": "13337",
    "wk": 11,
    "tone": "up",
@@ -623,6 +329,825 @@
    "tone": "down",
    "text": "1.11 yards per route run, 39th of 43 receivers with 50+ targets.",
    "src": "nl"
+  },
+  {
+   "pid": "11586",
+   "wk": 12,
+   "tone": "up",
+   "text": "Career-high 73% snap rate and 68% of the Rams' rushes, his first game over a 50% rush share: 32 carries, 184 yards, 1 TD, 205 total yards. First among 100-carry backs in yards before contact per attempt (1.93).",
+   "src": "lr"
+  },
+  {
+   "pid": "8150",
+   "wk": 12,
+   "tone": "down",
+   "text": "Playing through turf toe: 12 carries, 46 yards, 1 TD, and a 24% target share (tied for the team high). He and Corum shared the field for 17 snaps.",
+   "src": "lr"
+  },
+  {
+   "pid": "12718",
+   "wk": 12,
+   "tone": "up",
+   "text": "71% route share when no other Rams receiver reached 35%, and a 24% target share: 4 catches, 69 yards. A 2-yard TD was overturned on review.",
+   "src": "lr"
+  },
+  {
+   "pid": "421",
+   "wk": 12,
+   "tone": "down",
+   "text": "No 20-point game since Week 5. The Rams passed on 8.3% of second-half plays against Green Bay, the lowest rate by any team this season.",
+   "src": "lr"
+  },
+  {
+   "pid": "6804",
+   "wk": 12,
+   "tone": "down",
+   "text": "With Christian Watson on the field: 10.5 standard points in Week 12 and 0.52 points per dropback this season. Without him: -1.8 and 0.30. Threw 2 INTs; two more were overturned.",
+   "src": "lr"
+  },
+  {
+   "pid": "8167",
+   "wk": 12,
+   "tone": "",
+   "text": "4 catches, 65 yards, 1 TD before leaving at the end of the first half with a concussion.",
+   "src": "pl"
+  },
+  {
+   "pid": "12501",
+   "wk": 12,
+   "tone": "down",
+   "text": "17% target share, his first game under 20% this season: 1 catch, 39 yards on 5 targets. His last route came with about 5 minutes left.",
+   "src": "lr"
+  },
+  {
+   "pid": "9484",
+   "wk": 12,
+   "tone": "down",
+   "text": "17% target share (18% after Watson left); no 20% game since Week 6. 3 catches, 24 yards, and a lost fumble.",
+   "src": "lr"
+  },
+  {
+   "pid": "5850",
+   "wk": 12,
+   "tone": "",
+   "text": "Out in Week 12. Kaleb Johnson led the backfield with a 54% snap share but had 8 rushes for 13 yards; Chris Brooks ran more routes (13 to 10) and caught 4 passes.",
+   "src": "lr"
+  },
+  {
+   "pid": "6790",
+   "wk": 12,
+   "tone": "",
+   "text": "50% of snaps after 47% the week before; he was over 50% in all but one game before that. 9 carries, 65 yards, 1 TD; 7 catches, 97 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "11620",
+   "wk": 12,
+   "tone": "up",
+   "text": "100% route share after Colston Loveland's injury and a 20% target share, his fourth 20% game: 6 catches, 87 yards, 2 TDs on a season-high 19.1 expected PPR points.",
+   "src": "lr"
+  },
+  {
+   "pid": "12519",
+   "wk": 12,
+   "tone": "up",
+   "text": "85% route share after Loveland's injury: 3 catches, 44 yards on 7 targets.",
+   "src": "lr"
+  },
+  {
+   "pid": "12534",
+   "wk": 12,
+   "tone": "",
+   "text": "Managing turf toe: 8 carries, 15 yards, 2 TDs.",
+   "src": "pl"
+  },
+  {
+   "pid": "11560",
+   "wk": 12,
+   "tone": "up",
+   "text": "30 of 44, 345 yards, 2 TDs, no interceptions; 15 rushing yards and a 2-point run.",
+   "src": "pl"
+  },
+  {
+   "pid": "9221",
+   "wk": 12,
+   "tone": "up",
+   "text": "21 carries, 205 yards, 3 TDs, plus 5 catches for 47. Averaging 30.0 PPR points a game, second only to Christian McCaffrey's 2019 (30.6) since 2019.",
+   "src": "lr"
+  },
+  {
+   "pid": "8148",
+   "wk": 12,
+   "tone": "up",
+   "text": "25% target share, his second-highest of the season, on 16.1 expected PPR points: 6 catches, 68 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "10859",
+   "wk": 12,
+   "tone": "",
+   "text": "First TD since Week 5 on a 94% snap share, but a 14% target share; no 10-expected-point game since Week 4.",
+   "src": "lr"
+  },
+  {
+   "pid": "7547",
+   "wk": 12,
+   "tone": "up",
+   "text": "7 catches, 146 yards on 10 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "7588",
+   "wk": 12,
+   "tone": "up",
+   "text": "29 carries, 101 yards, 2 TDs, plus a receiving TD, on an 84% snap share (ties his season high). 27 goal-line rushes, four more than any back through 12 weeks since 2016.",
+   "src": "lr"
+  },
+  {
+   "pid": "8137",
+   "wk": 12,
+   "tone": "",
+   "text": "Target shares of 37%, 30%, and 32% over the last three games. Week 12: 5 catches, 67 yards on 9 targets, with a deep drop.",
+   "src": "lr"
+  },
+  {
+   "pid": "6786",
+   "wk": 12,
+   "tone": "up",
+   "text": "Target shares of 27%, 36%, and 36% over the last three. Week 12: 7 catches, 134 yards on 10 targets, plus several pass interference flags drawn.",
+   "src": "lr"
+  },
+  {
+   "pid": "3294",
+   "wk": 12,
+   "tone": "up",
+   "text": "291 passing yards, 2 TDs, plus a rushing TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "7525",
+   "wk": 12,
+   "tone": "up",
+   "text": "14 targets, 11 catches, 200 yards, 2 TDs. Leads the NFL with a 37.9% target share; only Smith-Njigba, Puka Nacua, and Lamb average more PPR points among receivers.",
+   "src": "lr"
+  },
+  {
+   "pid": "11557",
+   "wk": 12,
+   "tone": "up",
+   "text": "331 yards, 3 TDs, 1 INT, plus a rushing TD. 17.2 air yards per attempt, the highest of any 20-attempt game this season by over 2 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "4866",
+   "wk": 12,
+   "tone": "down",
+   "text": "5 carries, 7 yards before leaving early in the first half.",
+   "src": "pl"
+  },
+  {
+   "pid": "11577",
+   "wk": 12,
+   "tone": "up",
+   "text": "The only other Eagles back to play after Barkley left: 10 carries, 46 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "13294",
+   "wk": 12,
+   "tone": "up",
+   "text": "Most snaps and routes among Eagles receivers: 5 catches, 51 yards, 1 TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "13337",
+   "wk": 12,
+   "tone": "up",
+   "text": "96% of snaps, the most by a Chiefs back this year: 17 carries, 72 yards, a TD (fifth straight game with one), and 4 catches. 35.1, 24.3, and 19.6 points in three games without Kenneth Walker.",
+   "src": "lr"
+  },
+  {
+   "pid": "9500",
+   "wk": 12,
+   "tone": "",
+   "text": "Route share has risen each week in Kansas City: 21%, 33%, 35%. Week 12: 1 catch, 13 yards on 4 targets.",
+   "src": "lr"
+  },
+  {
+   "pid": "10229",
+   "wk": 12,
+   "tone": "",
+   "text": "Back from a hamstring injury: 2 catches, 19 yards on 5 targets. His slot rate is 33% since Josh Downs arrived, down from 49%.",
+   "src": "lr"
+  },
+  {
+   "pid": "1466",
+   "wk": 12,
+   "tone": "up",
+   "text": "Double-digit expected PPR points in 6 of his last 7 games, after 1 of his first 4. Week 12: 4 catches, 71 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "4046",
+   "wk": 12,
+   "tone": "down",
+   "text": "16 of 29, 174 yards, no TDs; fumbled twice (both recovered).",
+   "src": "pl"
+  },
+  {
+   "pid": "4984",
+   "wk": 12,
+   "tone": "down",
+   "text": "10 of 21, 81 yards, 2 INTs. 13 or fewer standard points in three of his last four, with a negative EPA per dropback in all three.",
+   "src": "lr"
+  },
+  {
+   "pid": "8138",
+   "wk": 12,
+   "tone": "up",
+   "text": "32 carries, 117 yards, 1 TD, 19.5 PPR points: 16+ points in every game since Week 1.",
+   "src": "lr"
+  },
+  {
+   "pid": "10236",
+   "wk": 12,
+   "tone": "",
+   "text": "73% route share, his first game over 70% this season, but 2 catches for 13 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "4983",
+   "wk": 12,
+   "tone": "down",
+   "text": "2 catches, 15 yards on 6 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "8134",
+   "wk": 12,
+   "tone": "",
+   "text": "3 catches, 33 yards on 6 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "11563",
+   "wk": 12,
+   "tone": "down",
+   "text": "22 of 40, 169 yards, 2 INTs and a lost fumble, both turnovers returned for TDs. His last three games are the three lowest in air yards per attempt among 341 games with 20+ throws this season. 0.7 or fewer rushing points in each of his last four.",
+   "src": "lr"
+  },
+  {
+   "pid": "13345",
+   "wk": 12,
+   "tone": "down",
+   "text": "27% rushing success rate, his career low (49% coming in): 15 carries, 26 yards. 8 catches, 46 yards on 10 targets; handled nearly all the backfield work.",
+   "src": "lr"
+  },
+  {
+   "pid": "7526",
+   "wk": 12,
+   "tone": "down",
+   "text": "12.3 expected PPR points; he has reached 15 just once, in Week 2. 5 catches, 53 yards on 8 targets.",
+   "src": "lr"
+  },
+  {
+   "pid": "12492",
+   "wk": 12,
+   "tone": "",
+   "text": "4 catches, 42 yards on 7 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "8228",
+   "wk": 12,
+   "tone": "",
+   "text": "65% rush share, his highest since Week 5, and a three-week high of 11.6 expected PPR points, but 5.6 actual: 20 carries, 46 yards. Third straight game under 10.",
+   "src": "lr"
+  },
+  {
+   "pid": "7021",
+   "wk": 12,
+   "tone": "",
+   "text": "11 carries, 71 yards, and a lost fumble.",
+   "src": "pl"
+  },
+  {
+   "pid": "5846",
+   "wk": 12,
+   "tone": "",
+   "text": "3 catches, 36 yards, 1 TD on 4 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "3198",
+   "wk": 12,
+   "tone": "up",
+   "text": "14% target share. In three Jacoby Brissett starts: 11%, 14%, 14%, after 10% or lower in every other game. 20 carries, 83 yards; cleared a concussion check.",
+   "src": "lr"
+  },
+  {
+   "pid": "5995",
+   "wk": 12,
+   "tone": "up",
+   "text": "Has beaten his expected points four straight weeks: 18.2, 8.8, 17.6, and 14.5 actual on 7.4 to 9.8 expected. 8 carries, 41 yards, 1 TD.",
+   "src": "lr"
+  },
+  {
+   "pid": "9997",
+   "wk": 12,
+   "tone": "up",
+   "text": "Target shares of 31% and 33% the last two games; over 30% in seven games this year. 5 catches, 110 yards, and a 75-yard TD.",
+   "src": "lr"
+  },
+  {
+   "pid": "5012",
+   "wk": 12,
+   "tone": "",
+   "text": "2 catches, 20 yards on 3 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "9758",
+   "wk": 12,
+   "tone": "up",
+   "text": "346 yards, 2 TDs through 8 sacks. 20+ standard points in all but one game since Week 3; QB2 over that span.",
+   "src": "lr"
+  },
+  {
+   "pid": "5892",
+   "wk": 12,
+   "tone": "down",
+   "text": "13 carries, 35 yards. Out-snapped Woody Marks 37 to 33, but Marks ran more routes (20 to 18), drew more targets (7 to 3), and played the only goal-line snap.",
+   "src": "lr"
+  },
+  {
+   "pid": "7569",
+   "wk": 12,
+   "tone": "up",
+   "text": "6 catches, 102 yards on 8 targets; four catches on third down, all first downs.",
+   "src": "pl"
+  },
+  {
+   "pid": "5001",
+   "wk": 12,
+   "tone": "",
+   "text": "69% route share: 3 catches, 26 yards, 1 TD.",
+   "src": "lr"
+  },
+  {
+   "pid": "7564",
+   "wk": 12,
+   "tone": "down",
+   "text": "1 catch, 15 yards on 5 targets with Tee Higgins out. 8.1 and 2.5 points in his last two after 30+ in the three before; his fourth career stretch of back-to-back games under 10.",
+   "src": "lr"
+  },
+  {
+   "pid": "9224",
+   "wk": 12,
+   "tone": "down",
+   "text": "Samaje Perine has outscored him two straight games. Brown has more snaps (66 to 55) and routes (33 to 17), but Perine has more rushes (20 to 18) and took the short-yardage work. 2 targets in Week 12.",
+   "src": "lr"
+  },
+  {
+   "pid": "4147",
+   "wk": 12,
+   "tone": "up",
+   "text": "14 carries, 64 yards; took all the short-yardage carries and more goal-line work than Chase Brown.",
+   "src": "pl"
+  },
+  {
+   "pid": "6770",
+   "wk": 12,
+   "tone": "down",
+   "text": "19 pass attempts, his fewest in a completed game since 2021 Week 3: 141 yards, 1 TD, plus a rushing TD. Played through an ankle injury.",
+   "src": "lr"
+  },
+  {
+   "pid": "8144",
+   "wk": 12,
+   "tone": "up",
+   "text": "7 catches, 129 yards on 11 targets: back-to-back weeks with double-digit targets and 100+ yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "13281",
+   "wk": 12,
+   "tone": "up",
+   "text": "Career-high 82% route share (43% the week before) and an 18% target share: 3 catches, 38 yards on 7 targets. 22 targets over the last three weeks.",
+   "src": "lr"
+  },
+  {
+   "pid": "11834",
+   "wk": 12,
+   "tone": "up",
+   "text": "3 catches, 27 yards, 1 TD on 8 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "7543",
+   "wk": 12,
+   "tone": "down",
+   "text": "26.7 expected PPR points on 5 goal-line rushes, but 11.9 actual; 0 for 8 on goal-line rushes this season. 40% snap share, same as Audric Estime, but 15 rushes to Estime's 6.",
+   "src": "lr"
+  },
+  {
+   "pid": "13285",
+   "wk": 12,
+   "tone": "up",
+   "text": "36% target share, his first game over 20%: 4 catches, 140 yards, 1 TD, every catch 25+ yards. First on the team and 15th in the NFL in receiving yards a game since J.J. McCarthy took over.",
+   "src": "lr"
+  },
+  {
+   "pid": "8131",
+   "wk": 12,
+   "tone": "down",
+   "text": "9% target share, after 8% the week before. Under 20% in 3 of 5 games with McCarthy, after never under 24% before him.",
+   "src": "lr"
+  },
+  {
+   "pid": "11632",
+   "wk": 12,
+   "tone": "",
+   "text": "4 catches, 77 yards on 6 targets, including a 56-yard screen.",
+   "src": "pl"
+  },
+  {
+   "pid": "12481",
+   "wk": 12,
+   "tone": "down",
+   "text": "Hurt his calf late. Through three quarters he out-snapped Devin Singletary 26 to 11 and had 12 rushes to 2; 13 carries, 53 yards in all.",
+   "src": "lr"
+  },
+  {
+   "pid": "11565",
+   "wk": 12,
+   "tone": "",
+   "text": "13 of 22, 268 yards, 1 TD, 1 INT.",
+   "src": "pl"
+  },
+  {
+   "pid": "6813",
+   "wk": 12,
+   "tone": "up",
+   "text": "88% snap rate, his highest since Week 2, with Seth McGowan out: 21 carries, 133 yards, 2 TDs, plus 3 catches for 46 on a 16% target share. Never under 9% this year.",
+   "src": "lr"
+  },
+  {
+   "pid": "12518",
+   "wk": 12,
+   "tone": "up",
+   "text": "Season-high 36% target share; no other Colts pass catcher topped 12%. 6 catches, 63 yards. A penalty on him erased an Anthony Richardson TD run.",
+   "src": "lr"
+  },
+  {
+   "pid": "9229",
+   "wk": 12,
+   "tone": "up",
+   "text": "First start of 2026: 10 designed runs, six more than any quarterback in a game this season. 13 carries, 53 yards, 1 TD, plus 198 passing yards and 1 INT.",
+   "src": "lr"
+  },
+  {
+   "pid": "8155",
+   "wk": 12,
+   "tone": "down",
+   "text": "Out-snapped 33 to 18 by Braelon Allen after a second-quarter fumble (Hall led 6 to 5 before it): 11 carries, 23 yards. Last among 29 backs with 100+ carries in yards after contact per attempt.",
+   "src": "lr"
+  },
+  {
+   "pid": "11576",
+   "wk": 12,
+   "tone": "up",
+   "text": "Out-snapped Breece Hall 33 to 18 and took 13 second-half carries to Hall's 4: 13 carries, 54 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "8146",
+   "wk": 12,
+   "tone": "",
+   "text": "4 catches, 94 yards and a lost fumble. 10.2 points a game since his last TD in Week 5; target shares of 39%, 35%, 25%, and 25% over the last four.",
+   "src": "lr"
+  },
+  {
+   "pid": "12495",
+   "wk": 12,
+   "tone": "up",
+   "text": "Ran 30 of 32 running back routes with a season-high 17.5% target share: 7 catches, 48 yards, plus 65 rushing. Left briefly in the third quarter and came back.",
+   "src": "lr"
+  },
+  {
+   "pid": "13296",
+   "wk": 12,
+   "tone": "down",
+   "text": "22.5% target share, his lowest in four games, with 13.0, 10.1, 5.0, and 7.9 points over that span: 3 catches, 49 yards on 9 targets.",
+   "src": "lr"
+  },
+  {
+   "pid": "8408",
+   "wk": 12,
+   "tone": "",
+   "text": "28 snaps to Aaron Jones' 24 and 12 rushes to 9, with his first TD since Week 1. Jones has 4 goal-line rushes to Mason's 1 over the last three games.",
+   "src": "lr"
+  },
+  {
+   "pid": "4199",
+   "wk": 12,
+   "tone": "up",
+   "text": "9 carries, 40 yards, 1 TD: a rushing TD in every game with Kirk Cousins. Ran more routes than Mason (10 to 7).",
+   "src": "pl"
+  },
+  {
+   "pid": "6794",
+   "wk": 12,
+   "tone": "",
+   "text": "13 targets, 8 catches, 74 yards; a TD catch was called back for holding. 35 targets in three games with Cousins.",
+   "src": "pl"
+  },
+  {
+   "pid": "5844",
+   "wk": 12,
+   "tone": "up",
+   "text": "5 catches, 73 yards, 1 TD. 11+ points in four of his last five; TE5 in points a game since Week 6.",
+   "src": "lr"
+  },
+  {
+   "pid": "9509",
+   "wk": 12,
+   "tone": "up",
+   "text": "82% snap share: 27 carries, 151 yards, 1 TD. A rushing TD in three straight games, after none in the four before.",
+   "src": "lr"
+  },
+  {
+   "pid": "8112",
+   "wk": 12,
+   "tone": "",
+   "text": "6 catches, 108 yards on 10 targets. Still one TD all season, but WR18 in points a game.",
+   "src": "lr"
+  },
+  {
+   "pid": "7553",
+   "wk": 12,
+   "tone": "down",
+   "text": "3 catches, 19 yards; no TD in four games.",
+   "src": "ez"
+  },
+  {
+   "pid": "12522",
+   "wk": 12,
+   "tone": "up",
+   "text": "23 standard points a game over his last four, up from 10.6 in Weeks 1 to 7. Week 12: 253 passing yards and a TD each way.",
+   "src": "lr"
+  },
+  {
+   "pid": "13279",
+   "wk": 12,
+   "tone": "up",
+   "text": "8 catches, 141 yards on 9 targets. 27% targets per route run, behind only Malik Nabers, Puka Nacua, Chris Olave, and Rashee Rice among rookie receivers with 200+ routes since 2016.",
+   "src": "lr"
+  },
+  {
+   "pid": "5967",
+   "wk": 12,
+   "tone": "up",
+   "text": "With Tyjae Spears healthy: 11.3 points a game, 56% of snaps, 30% of routes. Without him: 19.6, 82%, 47%. Spears went on IR Nov 21. Week 12: 20 carries, 75 yards, 5 catches.",
+   "src": "lr"
+  },
+  {
+   "pid": "10219",
+   "wk": 12,
+   "tone": "up",
+   "text": "47% snap share with Bhayshul Tuten out: 12 carries, 38 yards, 3 TDs, scoring on 3 of 4 goal-line chances.",
+   "src": "lr"
+  },
+  {
+   "pid": "5947",
+   "wk": 12,
+   "tone": "up",
+   "text": "88% route share and 27% target share with Parker Washington out: 6 catches, 60 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "13394",
+   "wk": 12,
+   "tone": "up",
+   "text": "6 targets (20%) on a 70% route share, to Brian Thomas Jr.'s 2: 5 catches, 58 yards. 10th in points per route among receivers with 100+ routes.",
+   "src": "lr"
+  },
+  {
+   "pid": "9480",
+   "wk": 12,
+   "tone": "",
+   "text": "5 catches, 58 yards before his final play with about 13 minutes left; one catch in the second half.",
+   "src": "lr"
+  },
+  {
+   "pid": "9487",
+   "wk": 12,
+   "tone": "",
+   "text": "A late scratch with a shoulder injury from practice.",
+   "src": "ez"
+  },
+  {
+   "pid": "7523",
+   "wk": 12,
+   "tone": "",
+   "text": "25 of 31, 258 yards, plus a rushing TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "7611",
+   "wk": 12,
+   "tone": "up",
+   "text": "4 TDs (3 rushing, 1 receiving) and 140 total yards on a 74% snap share and 64% route share, his second-highest route share of the season.",
+   "src": "lr"
+  },
+  {
+   "pid": "3214",
+   "wk": 12,
+   "tone": "down",
+   "text": "5 catches, 38 yards, tied for the team lead with 5 targets; no TD in five games. Rookie Eli Raridon led the team in receiving yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "12507",
+   "wk": 12,
+   "tone": "up",
+   "text": "Weeks 1 to 9: 8.5 points a game on a 43% snap share. Weeks 10 to 12: 15.9 on 63%. Week 12: 22 carries, 100 yards, 1 TD.",
+   "src": "lr"
+  },
+  {
+   "pid": "11635",
+   "wk": 12,
+   "tone": "down",
+   "text": "2 catches, 38 yards on 6 targets with backup DJ Uiagalelei starting for an injured Justin Herbert.",
+   "src": "pl"
+  },
+  {
+   "pid": "12533",
+   "wk": 12,
+   "tone": "down",
+   "text": "Led the backfield with 26 snaps, 12 of 22 back carries, and all 4 red-zone runs, scoring twice, but ran for 14 yards on a 25% success rate.",
+   "src": "lr"
+  },
+  {
+   "pid": "11566",
+   "wk": 12,
+   "tone": "down",
+   "text": "160 passing yards, the fewest by any quarterback against Arizona this season, and the first to score under 12 standard points against them.",
+   "src": "lr"
+  },
+  {
+   "pid": "2449",
+   "wk": 12,
+   "tone": "up",
+   "text": "Tied for the team lead with 7 targets (23%): 7 catches, 66 yards, setting up both TDs.",
+   "src": "lr"
+  },
+  {
+   "pid": "8210",
+   "wk": 12,
+   "tone": "",
+   "text": "Tied for the team lead with 7 targets (23%): 4 catches, 28 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "8130",
+   "wk": 12,
+   "tone": "up",
+   "text": "90% route share and a team-high 9 targets: 6 catches, 67 yards, 1 TD. Averages 7.2 points a game in fourth quarters, nearly 2 more than any other tight end.",
+   "src": "lr"
+  },
+  {
+   "pid": "8132",
+   "wk": 12,
+   "tone": "up",
+   "text": "21 carries, 83 yards, plus a receiving TD; took 12 of 14 carries after Bam Knight hurt his back.",
+   "src": "pl"
+  },
+  {
+   "pid": "9488",
+   "wk": 12,
+   "tone": "up",
+   "text": "7 catches, 138 yards, 1 TD: 100+ yards in 9 of 11 games. 0.86 points per route run, on pace for the best mark by any receiver since at least 2016.",
+   "src": "lr"
+  },
+  {
+   "pid": "4943",
+   "wk": 12,
+   "tone": "down",
+   "text": "Sacked 9 times: 211 yards, 2 TDs, 2 INTs.",
+   "src": "pl"
+  },
+  {
+   "pid": "9753",
+   "wk": 12,
+   "tone": "",
+   "text": "15 carries, 58 yards, 3 catches; left briefly with a shoulder injury and came back.",
+   "src": "pl"
+  },
+  {
+   "pid": "13286",
+   "wk": 12,
+   "tone": "down",
+   "text": "Under 40% of snaps in each of the last three games; his rush share has topped out at 32%. 8 carries, 27 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "7527",
+   "wk": 12,
+   "tone": "",
+   "text": "225 yards, 2 TDs, 1 INT after 24 first-half passing yards; -0.03 EPA per dropback.",
+   "src": "lr"
+  },
+  {
+   "pid": "4034",
+   "wk": 12,
+   "tone": "up",
+   "text": "Team-high 81% route share: 5 catches, 26 yards, 1 TD, plus 13 carries for 55.",
+   "src": "lr"
+  },
+  {
+   "pid": "4217",
+   "wk": 12,
+   "tone": "up",
+   "text": "73% route share and 8 targets: 2 catches, 55 yards, 1 TD.",
+   "src": "lr"
+  },
+  {
+   "pid": "2216",
+   "wk": 12,
+   "tone": "down",
+   "text": "70% route share and 8 targets, but 2 catches for 39 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "5872",
+   "wk": 12,
+   "tone": "",
+   "text": "6 catches, 87 yards on 8 targets, plus 22 rushing; left late with a shoulder injury.",
+   "src": "pl"
+  },
+  {
+   "pid": "1479",
+   "wk": 12,
+   "tone": "down",
+   "text": "62% route share: 2 catches, 13 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "13414",
+   "wk": 12,
+   "tone": "down",
+   "text": "11% rush share, his lowest of the season: 3 carries, 6 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "13298",
+   "wk": 12,
+   "tone": "up",
+   "text": "86% route share and 22% target share with Denzel Boston out: 5 catches, 62 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "12512",
+   "wk": 12,
+   "tone": "down",
+   "text": "Dylan Sampson has out-snapped him 113 to 84 over the last three games; under 9 points in three of his last four. 12 carries, 42 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "12469",
+   "wk": 12,
+   "tone": "up",
+   "text": "Out-snapped Quinshon Judkins 113 to 84 over the last three games. Week 12: 3 carries, 3 catches on 5 targets.",
+   "src": "lr"
+  },
+  {
+   "pid": "12506",
+   "wk": 12,
+   "tone": "up",
+   "text": "10+ points in five straight games; his target share is up from 17.4% in his first six to 21.5% in his last five. 6 catches, 52 yards.",
+   "src": "lr"
+  },
+  {
+   "pid": "9482",
+   "wk": 12,
+   "tone": "up",
+   "text": "Season-high 36% target share on a 72% route share: 5 catches, 73 yards, 1 TD, a season-high 18.3 points with Brock Bowers out.",
+   "src": "lr"
+  },
+  {
+   "pid": "13269",
+   "wk": 12,
+   "tone": "",
+   "text": "11 of 15, 174 yards, 1 TD; sacked 6 times.",
+   "src": "pl"
+  },
+  {
+   "pid": "12527",
+   "wk": 12,
+   "tone": "up",
+   "text": "3 catches, 66 yards, plus 42 rushing. Second only to Emmett Johnson in yards per route run among backs with 50+ carries and 100+ routes.",
+   "src": "lr"
   }
  ],
  "teams": [
@@ -667,6 +1192,55 @@
    "tone": "up",
    "text": "Over the last three weeks: 7th in neutral pass rate (was 29th) and 10th in passing yards a game (was 31st). 28.5 points a game over the last month.",
    "src": "nl"
+  },
+  {
+   "team": "LAR",
+   "wk": 12,
+   "tone": "",
+   "text": "Two-back sets on 24% of plays in Weeks 10 and 12, after none in Weeks 1 to 9. The Rams haven't run a play while trailing by 7+ in five of their last six games.",
+   "src": "lr"
+  },
+  {
+   "team": "GB",
+   "wk": 12,
+   "tone": "",
+   "text": "After Christian Watson's concussion, Bo Melton led with 3 targets on 12 dropbacks. Green Bay ran 16 second-half plays.",
+   "src": "lr"
+  },
+  {
+   "team": "CHI",
+   "wk": 12,
+   "tone": "",
+   "text": "After Colston Loveland's injury: Rome Odunze 100% route share, Luther Burden 85%, Sam Roush 72%, Kalif Raymond 63%. Chicago still used three-receiver sets on 54% of plays.",
+   "src": "lr"
+  },
+  {
+   "team": "CIN",
+   "wk": 12,
+   "tone": "",
+   "text": "With Tee Higgins out: Andrei Iosivas 73% route share, Colbie Young 54%, Dohnte Meyers 39%. No Bengal had more than 5 targets.",
+   "src": "lr"
+  },
+  {
+   "team": "IND",
+   "wk": 12,
+   "tone": "",
+   "text": "32% of the Colts' offensive TDs have come through the air, the second-lowest rate after 12 weeks since 2016.",
+   "src": "lr"
+  },
+  {
+   "team": "CLE",
+   "wk": 12,
+   "tone": "down",
+   "text": "Deshaun Watson left late with a likely season-ending injury; Shedeur Sanders took over.",
+   "src": "pl"
+  },
+  {
+   "team": "JAX",
+   "wk": 12,
+   "tone": "",
+   "text": "With Parker Washington out: Jakobi Meyers 88% route share and 27% target share; Brian Thomas Jr. and Josh Cameron 70% each.",
+   "src": "lr"
   }
  ]
 }

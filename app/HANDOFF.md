@@ -51,6 +51,7 @@ The commissioner sends the export JSON (or uses the drop zone), the Reddit trade
    - `lr`, the Late-Round Monday notes (he pastes or sends a PDF): tags `call` New Calling (green), `pew` Back Pew (red), `manna` Manna, `fast` Fasting (neutral), or none; no `tone` needed. Label points "Standard PPR points." Expected Fantasy Points stay separate from Workload points. No small-sample or missing-context filters.
    - `nl`, the FF Newsletter (Wednesday or Thursday; he sends the Substack link, which WebFetch reads in full; the PDF export clips the right edge, so check numbers against the web page): copy `tools/nl_2026_w11.py` for the new week. Analysis & Hype lines `tone: "up"`, Cold Water `"down"`, the rest `""`. NFL team context goes in `teams` (one line per team). Leaderboards split into one line per rostered player with his rank. Leave out defenders entirely (Benton, Nov 25), trade and waiver advice (keep only the facts under it), highlight clips, and trivia. Merge any line that repeats a Late-Round note.
    - `wk` is the last game week the line covers.
+   - Two more feeds since Dec 1: `pl` = Pitcher List "What We Saw Roundup" (football.pitcherlist.com; the roundup page lists one `?series_post=` page per game, readable with WebFetch) and `ez` = The Endzone View Sunday recap (text Benton pastes). Same rules. Copy `tools/notes_2026_w12.py` for a new week; it replaces `lr`, `pl`, and `ez` together and keeps `nl`.
 6. Run the checks, run `build.py --publish`, publish, and commit.
 
 ## Model settings (do not change without being asked)

@@ -9,6 +9,7 @@ History before Nov 18, 2026 was not logged here; see `git log` on `app-source` a
 - `hurt.json` refreshed (still Weeks 1 to 12; the Week 13 report is not out yet).
 - Gleanings still Week 11: the Late-Round Monday dump is a subscriber email Benton forwards, and the newsletter's newest post could not be found from its archive or feed (both served old lists); the newsletter needs the link from him.
 - Did You Know rotated (`DYK_SEED` 68).
+- **Gleanings, Week 12** (later Dec 1): 117 player notes and 7 team notes from three feeds, merged so no fact repeats: the Late-Round Monday dump (`lr`, Bluesky thread PDF from Benton), Pitcher List "What We Saw" game pages (`pl`, read from the web), and The Endzone View recap (`ez`, text from Benton). `tools/notes_2026_w12.py`. The FF Newsletter's Week 11 notes stay until its next issue. Did You Know rotated (`DYK_SEED` 69).
 
 ## 2026-11-29 (navigation)
 - **Five tabs, one per question** (design consultant's plan, Benton approved all of it): Home · Standings (Standings, Power and Luck, Playoff Simulator) · Recap (Monday Vigil on Mondays, Weekly Recap, Projections) · Moves (Trade Advisor, Trade Chart, Roster Strength, Usage, Gleanings) · League (Members, Rivalries, History, Trades, Waivers, Draft). Each tab opens a page bar (`hubBar`). The More sheet and the Trade Desk bar are gone. On Mondays the Recap tab becomes "Vigil" and pulses. Every old #hash still works.
