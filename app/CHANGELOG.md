@@ -3,6 +3,13 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-12-01
+- Week 12 final export loaded by Benton (drop zone).
+- **Commissioner's calls:** Bowers back Week 13 (was 12), Jeremiyah Love 14 (was 13), Tee Higgins 13, Brenton Strange 14, Denzel Boston 14, Malik Washington out for the season. Walker, Jacobs, Omar Cooper Jr., and Tuten confirmed at Week 13. RJ Harvey (Week 13, still IR) not addressed; counts as healthy from Week 13.
+- `hurt.json` refreshed (still Weeks 1 to 12; the Week 13 report is not out yet).
+- Gleanings still Week 11: the Late-Round Monday dump is a subscriber email Benton forwards, and the newsletter's newest post could not be found from its archive or feed (both served old lists); the newsletter needs the link from him.
+- Did You Know rotated (`DYK_SEED` 68).
+
 ## 2026-11-29 (navigation)
 - **Five tabs, one per question** (design consultant's plan, Benton approved all of it): Home · Standings (Standings, Power and Luck, Playoff Simulator) · Recap (Monday Vigil on Mondays, Weekly Recap, Projections) · Moves (Trade Advisor, Trade Chart, Roster Strength, Usage, Gleanings) · League (Members, Rivalries, History, Trades, Waivers, Draft). Each tab opens a page bar (`hubBar`). The More sheet and the Trade Desk bar are gone. On Mondays the Recap tab becomes "Vigil" and pulses. Every old #hash still works.
 - **Section moves:** Playoff Strength (Exodus) to Standings; Report Card and Schedule Swap (from Rivalries, now with its own team picker) to Power and Luck; Best and Worst Weeks to the Weekly Recap.
