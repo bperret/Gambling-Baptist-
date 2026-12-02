@@ -1,5 +1,5 @@
 
-const DYK_SEED = 69;
+const DYK_SEED = 70;
 // 2026 NFL regular season, weeks 1 to 17, away@home (nflverse schedule; Rams as LAR to match Sleeper). Exodus reads opponents from here.
 const NFL26 = {"1":"NE@SEA SF@LAR CHI@CAR TB@CIN NO@DET BUF@HOU BAL@IND CLE@JAX ATL@PIT NYJ@TEN ARI@LAC MIA@LV GB@MIN WAS@PHI DAL@NYG DEN@KC","2":"DET@BUF CAR@ATL NO@BAL MIN@CHI CIN@HOU PIT@NE GB@NYJ CLE@TB PHI@TEN JAX@DEN LV@LAC SEA@ARI WAS@DAL MIA@SF IND@KC NYG@LAR","3":"ATL@GB LAC@BUF CAR@CLE NYJ@DET HOU@IND NE@JAX KC@MIA TEN@NYG CIN@PIT SEA@WAS ARI@SF MIN@TB BAL@DAL LV@NO LAR@DEN PHI@CHI","4":"PIT@CLE IND@WAS TEN@BAL NE@BUF NYJ@CHI JAX@CIN DAL@HOU ARI@NYG LAR@PHI GB@TB MIA@MIN KC@LV LAC@SEA DEN@SF DET@CAR ATL@NO","5":"TB@DAL PHI@JAX CHI@GB CIN@MIA LV@NE MIN@NO CLE@NYJ IND@PIT HOU@TEN NYG@WAS DEN@LAC DET@ARI SF@SEA BAL@ATL BUF@LAR","6":"SEA@DEN HOU@JAX CHI@ATL BAL@CLE TEN@IND NYJ@NE NO@NYG CAR@PHI PIT@TB ARI@LAR LAC@KC BUF@LV DAL@GB WAS@SF","7":"NE@CHI PIT@NO SF@ATL CIN@BAL TB@CAR NYG@HOU IND@MIN MIA@NYJ CLE@TEN DEN@ARI GB@DET LAR@LV KC@SEA DAL@PHI","8":"CAR@GB BAL@BUF TEN@CIN ARI@DAL MIN@DET IND@JAX LV@NYJ CLE@PIT ATL@TB LAC@LAR KC@DEN NE@MIA PHI@WAS CHI@SEA","9":"JAX@BAL CIN@ATL DEN@CAR DAL@IND NYJ@KC DET@MIA CLE@NO NYG@PHI LAR@WAS HOU@LAC GB@NE ARI@SEA LV@SF TB@CHI BUF@MIN","10":"WAS@NYG NE@DET KC@ATL HOU@CLE MIN@GB MIA@IND CAR@NO BUF@NYJ JAX@TEN LAR@ARI SEA@LV SF@DAL PIT@CIN LAC@BAL","11":"IND@HOU MIA@BUF BAL@CAR NO@CHI TEN@DAL TB@DET ARI@KC JAX@NYG NYJ@LAC LV@DEN PIT@PHI MIN@SF CIN@WAS","12":"GB@LAR CHI@DET PHI@DAL KC@BUF DEN@PIT NO@CIN BAL@HOU NYG@IND TEN@JAX NYJ@MIA ATL@MIN NE@LAC WAS@ARI SEA@SF LV@CLE CAR@TB","13":"KC@LAR DET@ATL JAX@CHI CIN@CLE GB@NO SF@NYG LAC@TB WAS@TEN PHI@ARI MIA@DEN CAR@MIN BUF@NE HOU@PIT DAL@SEA","14":"MIN@NE TB@BAL NO@CAR ATL@CLE TEN@DET CHI@MIA DEN@NYJ IND@PHI HOU@WAS LAC@LV KC@CIN NYG@SEA LAR@SF BUF@GB PIT@JAX","15":"SF@LAC SEA@PHI CHI@BUF CIN@CAR MIA@GB JAX@HOU CLE@NYG BAL@PIT NO@TB IND@TEN ATL@WAS NYJ@ARI DAL@LAR DEN@LV DET@MIN NE@KC","16":"HOU@PHI GB@CHI BUF@DEN LAR@SEA TB@ATL CLE@BAL CIN@IND LAC@MIA WAS@MIN ARI@NO NE@NYJ CAR@PIT TEN@LV SF@KC JAX@DAL NYG@DET","17":"BAL@CIN NO@ATL SEA@CAR IND@CLE NYG@DAL WAS@JAX KC@LAC BUF@MIA DEN@NE MIN@NYJ LAR@TB PIT@TEN LV@ARI DET@CHI PHI@SF HOU@GB"};
 // League model built from the export file. Pure functions, no DOM.
@@ -1077,7 +1077,8 @@ const G_OUT = new Set(["Out", "Doubtful", "IR", "PUP", "Sus", "NA", "DNR", "COV"
 function giftsCurrent(cons, season, players, week, opts) {
   opts = opts || {};
   const ros = opts.mode === "ros";
-  const proj = !ros && opts.proj ? opts.proj : null;
+  // Rest of season scores by trade value, or by average projected points (opts.rosProj) once trades are closed
+  const proj = ros ? opts.rosProj || null : opts.proj || null;
   const inj = opts.injuries || {};
   const bye = ros ? new Set() : gByes(season.year, week);
   const val = pid => (cons.byPid[pid] ? cons.byPid[pid].value : 0);
@@ -1099,7 +1100,7 @@ function giftsCurrent(cons, season, players, week, opts) {
     const total = G_KEYS.filter(k => !missing.includes(k)).reduce((a, k) => a + groups[k], 0);
     teams[uid] = { groups, starters, total, out };
   });
-  return gFinish(season, { mode: ros ? "ros" : "current", scoring: ros || !proj ? "value" : "proj", missing, week, teams });
+  return gFinish(season, { mode: ros ? "ros" : "current", scoring: proj ? "proj" : "value", missing, week, teams });
 }
 
 // Ranks for every group, the total, and each labeled starter slot
@@ -2335,7 +2336,7 @@ function wTeam(W, tm) {
     { const el = eloRatings(st.model).filter(r => !(st.model.owners[r.uid] || {}).orphan && st.model.owners[r.uid].active); if (el.length > 1) { const pk = el.slice().sort((a, b) => b.peak.elo - a.peak.elo)[0]; h += tile("history", "Elo Ratings", "Elo ratings", `${esc(ownerName(el[0].uid))} is the best team in the league by Elo, at ${Math.round(el[0].elo)}. ${pk.uid !== el[0].uid ? `${esc(ownerName(pk.uid))} holds the all-time peak, ${Math.round(pk.peak.elo)}.` : "He also holds the all-time peak."}`); } }
     { const bbs = badBeats(st.model); if (bbs.length) { const b0 = bbs[0]; h += tile("history", "Record Book", "Bad beats", `${esc(ownerName(b0.uid))} scored ${f1(b0.pts)} in ${esc(b0.year)} week ${b0.week}, beat ${b0.beat} of ${b0.of} teams, and lost to ${esc(ownerName(b0.opp))}.`); } }
     if (st.me) { const gd = giftsData(st.model.latest); const d = gd.data; if (d && d.rank[st.me]) { const r = d.rank[st.me], ks = G_CORE.slice().sort((x, y) => r[x] - r[y]); h += tile("gifts", "Roster Strength", "Roster strength", `Your strongest group ${d.mode === "current" ? "this week" : "lately"}: ${ks[0]}, ${ordinal(r[ks[0]])} in the league. Thinnest: ${ks[ks.length - 1]}, ${ordinal(r[ks[ks.length - 1]])}.`); } }
-    if (st.tv) { const top = st.tv.cons.list[0]; const fa = st.tv.cons.list.find(e => !(e.pid && st.tv.owner[e.pid])); h += tile("chart", "Trade Chart", "Trade chart", `${Object.keys(st.tv.week.sources).length} expert sources blended into one value. ${esc(top.name)} sits atop the chart at ${f1(top.value)}.${fa ? ` Best free agent: ${esc(fa.name)} (${f1(fa.value)}).` : ""}`); }
+    if (st.tv && !tradesClosed()) { const top = st.tv.cons.list[0]; const fa = st.tv.cons.list.find(e => !(e.pid && st.tv.owner[e.pid])); h += tile("chart", "Trade Chart", "Trade chart", `${Object.keys(st.tv.week.sources).length} expert sources blended into one value. ${esc(top.name)} sits atop the chart at ${f1(top.value)}.${fa ? ` Best free agent: ${esc(fa.name)} (${f1(fa.value)}).` : ""}`); }
     { const W = s === st.model.latest ? wkOf() : null; if (W) { const top = Object.values(W.players).filter(p => p.g >= 3 && p.pos !== "QB").sort((a, b) => b.wpg - a.wpg)[0]; if (top) h += tile("work", "Usage", "Usage", `${esc(s.pinfo(top.pid)[0] || top.pid)} gets the most work of any back or receiver: ${f1(top.wpg)} Workload points a game. Target trees, backfield splits, and who turns work into points.`); } }
     { const pr = prophecy(s, st.model.projections); const tl = pr ? Object.values(pr.teams).filter(t => t.n) : []; if (tl.length > 1) { tl.sort((a, b) => b.perWeek - a.perWeek); const lo = tl[tl.length - 1]; h += tile("prophets", "Projections Check", "Projections check", `${esc(ownerName(tl[0].uid))}'s starters ${tl[0].perWeek >= 0 ? `beat Sleeper's projections by ${f1(tl[0].perWeek)} a week, the most in the league` : `came closest to Sleeper's projections, ${f1(Math.abs(tl[0].perWeek))} a week under`}. ${esc(ownerName(lo.uid))}'s are ${lo.perWeek >= 0 ? "up" : "down"} ${f1(Math.abs(lo.perWeek))}.`); } }
     const lids = st.model.seasons.filter(x => x.lid);
@@ -2366,7 +2367,7 @@ function wTeam(W, tm) {
     { const sd = !s.complete ? stakesData(s) : null; const g = sd && sd.games.find(x => x.a === uid || x.b === uid);
       if (g) { const line = stakeSentence(uid, uid === g.a ? g.ca : g.cb, sd.pp); out += `<p class="me-line me-stake"><b>Week ${sd.week} vs ${esc(ownerName(uid === g.a ? g.b : g.a))}.</b> ${esc(line)} ${seriesLine(g, uid)} <button type="button" class="linkish" data-go="standings" data-sec="What's at Stake">What's at stake</button></p>`; } }
     if (nem && nem.w < nem.l) out += `<p class="me-line">Your nemesis: <b>${esc(ownerName(nem.uid))}</b> owns you ${nem.w}-${nem.l}${nem.t ? "-" + nem.t : ""}. <button type="button" class="linkish" data-go="rivals" data-sec="Head to Head" data-who="${esc(uid)}" data-whob="${esc(nem.uid)}">Every meeting</button></p>`;
-    if (st.tv) { const n = tvIdeas(uid).length; out += `<div class="me-ideas">${goBtn("advisor", "Trade Ideas")}${n ? `${n} trade ${n === 1 ? "idea" : "ideas"} for you this week` : "Open the Trade Advisor"}</button></div>`; }
+    if (st.tv && !tradesClosed()) { const n = tvIdeas(uid).length; out += `<div class="me-ideas">${goBtn("advisor", "Trade Ideas")}${n ? `${n} trade ${n === 1 ? "idea" : "ideas"} for you this week` : "Open the Trade Advisor"}</button></div>`; }
     out += `</section>`;
     return out;
   }
@@ -2604,6 +2605,18 @@ function wTeam(W, tm) {
   const TRADE_DEADLINE = { "2024": 8, "2025": 11, "2026": 11 };  // used when the export has no trade_deadline (last trade week each season)
   const REV_N = 300;
   const deadlineOf = s => { const v = s.tradeDeadline || TRADE_DEADLINE[s.year]; return v > 0 && v < 99 ? v : null; };
+  /* Trades closed (Benton, Dec 2): from the first scored week at or past the deadline until the next season's league
+     shows up in the export. While closed: the Trade Advisor and every link into it are hidden, Moves opens on Gleanings,
+     trade values read as locked at the deadline, and Roster Strength's rest of season uses Sleeper projections. */
+  function tradesClosed() {
+    const L = st.model && st.model.latest; if (!L) return false;
+    if (L.complete) return true;
+    const dl = deadlineOf(L); if (!dl) return false;
+    const played = L.regWeeks.filter(w => L.teamWeeks.some(t => t.week === w && !t.playoff && t.result));
+    return played.length > 0 && Math.max(...played) >= dl;
+  }
+  // Wording for trade values: "today" while trades are open, "at the deadline" once they lock
+  const tvWhen = () => (tradesClosed() ? "at the deadline" : "today");
   function revMode(s) {
     if (!st.model || s !== st.model.latest || s.complete) return null;
     const dl = deadlineOf(s), lastW = s.regWeeks[s.regWeeks.length - 1] || 0;
@@ -3094,7 +3107,7 @@ function wTeam(W, tm) {
     const d = s.drafted;
     if (!d.length) return `<p class="empty">No draft found for ${esc(s.year)}.</p>`;
     const D = draftData(s), live = D.live;
-    const how = live ? `each pick's trade value today against the value expected at that pick` : `where each player finished at his position against where he was drafted at it, by points per game played`;
+    const how = live ? `each pick's trade value ${tvWhen()} against the value expected at that pick` : `where each player finished at his position against where he was drafted at it, by points per game played`;
     let h = sec("Draft Day", `${esc(s.year)} draft, judged by ${how}. Kickers and defenses are left out.`);
     if (live) h += asOfBanner();
     const healthy = D.picks.filter(p => !p.hurt);
@@ -3124,7 +3137,7 @@ function wTeam(W, tm) {
     d.filter(p => p.round === 1).sort((a, b) => a.pick_no - b.pick_no).forEach(p => slots.push(p.uid));
     const rounds = Math.max(...d.map(p => p.round));
     const valOf = pid => (live && st.tv.cons.byPid[pid] ? st.tv.cons.byPid[pid].value : null);
-    h += `<h3>Draft board</h3>${live ? '<p class="fine top">Each cell shows points so far, then trade value today.</p>' : ""}<div class="scroll"><table class="data board"><thead><tr><th>Rd</th>${slots.map(uid => `<th class="l-al">${esc(ownerName(uid))}</th>`).join("")}</tr></thead><tbody>`;
+    h += `<h3>Draft board</h3>${live ? `<p class="fine top">Each cell shows points so far, then trade value ${tvWhen()}.</p>` : ""}<div class="scroll"><table class="data board"><thead><tr><th>Rd</th>${slots.map(uid => `<th class="l-al">${esc(ownerName(uid))}</th>`).join("")}</tr></thead><tbody>`;
     for (let r = 1; r <= rounds; r++) {
       h += `<tr><td>${r}</td>`;
       slots.forEach(uid => { const p = d.find(x => x.round === r && x.uid === uid); const vv = p ? valOf(p.player_id) : null; h += p ? `<td class="pk">${esc(p.name)}<span>${esc(p.position)}, ${f1(p.seasonPts)}${vv != null ? ` · value ${f1(vv)}` : ""}</span></td>` : `<td class="pk muted">·</td>`; });
@@ -3150,7 +3163,7 @@ function wTeam(W, tm) {
       if (live && c.thornCost >= 5) h += `<p class="fine">Thorns cost this class ${f1(c.thornCost)} points of value.</p>`;
       h += `<div class="list">${c.picks.map(p => { const f = p.fate.kind === "kept" ? "Good soil" : p.fate.kind === "traded" ? `Carried off${p.fate.to ? " to " + esc(ownerName(p.fate.to)) : ""}` : `Rocky ground${p.fate.week ? ", week " + p.fate.week : ""}`; return `<div class="row"><div><b>${esc(p.name)}</b> <span class="muted">${esc(p.position)}, pick ${p.pick_no}. ${f}${p.hurt ? ". Among thorns" : ""}</span></div><div class="r ${p.gap >= 0 ? "w" : "l"}">${p.gap >= 0 ? "+" : ""}${fmt(p.gap)}<small>${live ? `worth ${f1(p.val)}` : `${esc(p.position)}${p.draftPos} to ${esc(p.position)}${p.finishPos}`}</small></div></div>`; }).join("")}</div></div></details>`;
     });
-    h += `<details class="explain"><summary>How the grades work</summary><p>Each pick gets a gap. ${live ? "This season, the gap is the player's trade value today minus the value expected at his pick, read from the same 100-point curve as the Trade Chart: pick 1 expects 100, pick 12 about 75, pick 50 about 35." : "In past seasons, the gap is how many spots he finished above or below where he was drafted at his position, by points per game played."} A class's score is the sum of its gaps.</p><p>Grades are on a curve: an A means well above the league average class, a C below it. So every week somebody gets the top grade and somebody gets the F. Take it up with the Sower.</p><p>Picks count toward the drafter's grade wherever they are now. Good soil means still on his team, carried off means traded, rocky ground means dropped, and among thorns means injured: missed two or more weeks${live ? " or listed by Sleeper as IR, Out, PUP, or Doubtful" : ""}.</p></details>`;
+    h += `<details class="explain"><summary>How the grades work</summary><p>Each pick gets a gap. ${live ? `This season, the gap is the player's trade value ${tvWhen()} minus the value expected at his pick, read from the same 100-point curve as the Trade Chart: pick 1 expects 100, pick 12 about 75, pick 50 about 35.` : "In past seasons, the gap is how many spots he finished above or below where he was drafted at his position, by points per game played."} A class's score is the sum of its gaps.</p><p>Grades are on a curve: an A means well above the league average class, a C below it. So every week somebody gets the top grade and somebody gets the F. Take it up with the Sower.</p><p>Picks count toward the drafter's grade wherever they are now. Good soil means still on his team, carried off means traded, rocky ground means dropped, and among thorns means injured: missed two or more weeks${live ? " or listed by Sleeper as IR, Out, PUP, or Doubtful" : ""}.</p></details>`;
     return h;
   }
 
@@ -3183,7 +3196,7 @@ function wTeam(W, tm) {
     const live = !!(st.tv && s === st.model.latest && String(st.tv.week.season) === String(s.year));
     const TS = live && trades.length ? scalesData(s) : null;
     if (TS) h += scalesBlock(s, TS);
-    h += sec("Every Trade", `Every ${esc(s.year)} trade, newest first.${TS ? " Each one weighed two ways: points so far, and value today." : ""}`);
+    h += sec("Every Trade", `Every ${esc(s.year)} trade, newest first.${TS ? ` Each one weighed two ways: points so far, and value ${tvWhen()}.` : ""}`);
     if (!trades.length) h += `<p class="empty">No trades this season.</p>`;
     const lastScored = Math.max(0, ...s.teamWeeks.filter(x => x.pts != null).map(x => x.week));
     trades.slice().reverse().forEach(t => {
@@ -3213,21 +3226,21 @@ function wTeam(W, tm) {
     const last = st.tv.hist.length > 1 ? r.trend[r.trend.length - 2] : null;
     const moved = last && last.label !== r.label ? ` Was ${esc(last.label.toLowerCase())} in week ${last.week}.` : "";
     const then = r.then && r.then.week !== st.tv.week.week ? ` When made: ${esc(r.then.label.toLowerCase())}, ${Math.round(Math.abs(r.then.diff) * 100)}% apart.` : "";
-    return `<p class="scale-line"><span><b>Points so far:</b> ${r.fresh ? "no games yet" : ptsTxt}.</span> <span><b>Value today:</b> ${now}.${then}${moved}</span></p>`;
+    return `<p class="scale-line"><span><b>Points so far:</b> ${r.fresh ? "no games yet" : ptsTxt}.</span> <span><b>Value ${tvWhen()}:</b> ${now}.${then}${moved}</span></p>`;
   }
   function scalesBlock(s, TS) {
-    let h = sec("Trade Grades", `Every ${esc(s.year)} trade judged again with this week's trade values, wherever the players are now. "You have been weighed on the scales and found wanting." Daniel 5:27.`);
+    let h = sec("Trade Grades", `Every ${esc(s.year)} trade judged again with ${tradesClosed() ? "the trade values locked at the deadline" : "this week's trade values"}, wherever the players are now. "You have been weighed on the scales and found wanting." Daniel 5:27.`);
     const bal = Object.entries(TS.bal).sort((a, b) => b[1] - a[1]);
-    h += `<h3>Value balance</h3><p class="fine top">Value received minus value sent, across every trade this season, using the Trade Advisor's math.</p><div class="list">`;
+    h += `<h3>Value balance</h3><p class="fine top">Value received minus value sent, across every trade this season, using the trade values and the same trade math throughout.</p><div class="list">`;
     bal.forEach(([u, x], i) => { h += `<div class="row${u === st.me ? " me" : ""}"><div><span class="rank">${i + 1}</span>${whoInline(u, s)}</div><div class="r ${x > 0.5 ? "w" : x < -0.5 ? "l" : ""}">${sign(x)}</div></div>`; });
     h += `</div>`;
     const spoiled = TS.rows.filter(r => r.favors && !r.multi).sort((a, b) => Math.abs(b.ev.diff) - Math.abs(a.ev.diff)).slice(0, 3);
     if (spoiled.length) {
-      h += `<h3>Most lopsided</h3><p class="fine top">Kept overnight, it spoiled (Exodus 16:20). The trades that look most lopsided today.</p><div class="list">`;
-      spoiled.forEach(r => { const win = r.favors, lose = win === r.a ? r.b : r.a; const got = (win === r.a ? r.aGets : r.bGets).map(tvName).join(", "), gave = (win === r.a ? r.bGets : r.aGets).map(tvName).join(", "); h += `<div class="row"><div><b>${esc(ownerName(win))}</b> got ${esc(got)} <span class="muted">from ${esc(ownerName(lose))} for ${esc(gave)}, week ${r.t.week}</span></div><div class="r">${Math.round(Math.abs(r.ev.diff) * 100)}%<small>apart today</small></div></div>`; });
+      h += `<h3>Most lopsided</h3><p class="fine top">Kept overnight, it spoiled (Exodus 16:20). The trades that look most lopsided ${tvWhen()}.</p><div class="list">`;
+      spoiled.forEach(r => { const win = r.favors, lose = win === r.a ? r.b : r.a; const got = (win === r.a ? r.aGets : r.bGets).map(tvName).join(", "), gave = (win === r.a ? r.bGets : r.aGets).map(tvName).join(", "); h += `<div class="row"><div><b>${esc(ownerName(win))}</b> got ${esc(got)} <span class="muted">from ${esc(ownerName(lose))} for ${esc(gave)}, week ${r.t.week}</span></div><div class="r">${Math.round(Math.abs(r.ev.diff) * 100)}%<small>apart ${tvWhen()}</small></div></div>`; });
       h += `</div>`;
     }
-    h += `<details class="explain"><summary>How the scales work</summary><p>Each trade is weighed with this week's trade values, using the same math as the Trade Advisor: values raised to the 1.5 power, plus roster-spot credit for the side that got fewer players. A player counts at today's value even if he was dropped or traded again later, so later moves never change a trade's score.</p><p>Labels are for hindsight, not blame: within 10% is still even, within 30% is leaning, and beyond that it spoiled like manna. A trade can be fair when made and spoil later.</p><p>Points so far is the existing ledger: what each side's new players scored in its starting lineup. Trades undone within 48 hours are ignored everywhere. ${TS.skipped ? `${TS.skipped} trade${TS.skipped === 1 ? "" : "s"} with draft picks or more than two teams ${TS.skipped === 1 ? "is" : "are"} not weighed.` : ""}</p></details>`;
+    h += `<details class="explain"><summary>How the scales work</summary><p>Each trade is weighed with ${tradesClosed() ? "the trade values locked at the deadline (they stop updating once trades close)" : "this week's trade values"}, using the same trade math as ${tradesClosed() ? "the Trade Advisor used before the deadline" : "the Trade Advisor"}: values raised to the 1.5 power, plus roster-spot credit for the side that got fewer players. A player counts at his value ${tvWhen()} even if he was dropped or traded again later, so later moves never change a trade's score.</p><p>Labels are for hindsight, not blame: within 10% is still even, within 30% is leaning, and beyond that it spoiled like manna. A trade can be fair when made and spoil later.</p><p>Points so far is the existing ledger: what each side's new players scored in its starting lineup. Trades undone within 48 hours are ignored everywhere. ${TS.skipped ? `${TS.skipped} trade${TS.skipped === 1 ? "" : "s"} with draft picks or more than two teams ${TS.skipped === 1 ? "is" : "are"} not weighed.` : ""}</p></details>`;
     return h;
   }
 
@@ -3446,6 +3459,10 @@ function wTeam(W, tm) {
 
   function asOfBanner(big) {
     const T = st.tv; if (!T) return "";
+    if (tradesClosed() && String(T.week.season) === String(st.model.latest.year)) {
+      const dl = deadlineOf(st.model.latest);
+      return `<div class="asof locked${big ? " big" : ""}" role="note"><b>Locked at the trade deadline</b><span>Trades closed after Week ${dl}. These values are from Week ${T.week.week}, loaded ${esc(fmtDate(T.week.loaded + "T12:00:00-05:00"))}, and will not be updated again this season. Injuries and role changes since then are not reflected.</span></div>`;
+    }
     const days = Math.round((new Date(T.exported) - new Date(T.week.loaded + "T12:00:00-05:00")) / 864e5);
     const stale = days > 7;
     const names = Object.values(T.week.sources).map(x => x.name);
@@ -3469,16 +3486,30 @@ function wTeam(W, tm) {
     const curWeek = played.length ? Math.max(...played) + 1 : 1;
     const canCur = !!(st.tv && s === st.model.latest && String(st.tv.week.season) === String(s.year) && !s.complete && s.currentRosters);
     const pj = st.model.projections, projOk = !!(canCur && pj && String(pj.season) === String(s.year) && Number(pj.week) === curWeek && pj.pts && Object.keys(pj.pts).length);
-    const opts = (canCur ? [["cur", projOk ? `Week ${curWeek} · projected` : `Week ${curWeek} · this week`], ["ros", "Rest of season · trade value"]] : []).concat(played.length ? [["season", "Season so far"]] : []).concat(played.slice().reverse().map(w => [String(w), `Week ${w} · actual`]));
+    // After the deadline, rest of season averages Sleeper's projections for this week and every later week in the export
+    const rosProj = canCur && tradesClosed() ? gRosProj(pj, curWeek) : null;
+    const opts = (canCur ? [["cur", projOk ? `Week ${curWeek} · projected` : `Week ${curWeek} · this week`], ["ros", rosProj ? "Rest of season · projected" : "Rest of season · trade value"]] : []).concat(played.length ? [["season", "Season so far"]] : []).concat(played.slice().reverse().map(w => [String(w), `Week ${w} · actual`]));
     if (!opts.length) return { opts, data: null };
     if (!opts.some(o => o[0] === st.gWeek)) st.gWeek = opts[0][0];
     const key = s.year + ":" + st.gWeek;
-    const cur = mode => giftsCurrent(st.tv.cons, s, st.model.players || {}, curWeek, { mode, proj: projOk ? pj.pts : null, injuries: st.model.injuries || {} });
+    const cur = mode => giftsCurrent(st.tv.cons, s, st.model.players || {}, curWeek, { mode, proj: projOk ? pj.pts : null, rosProj: rosProj ? rosProj.pts : null, injuries: st.model.injuries || {} });
     if (!st.gCache[key]) st.gCache[key] = st.gWeek === "cur" ? cur("week") : st.gWeek === "ros" ? cur("ros") : st.gWeek === "season" ? giftsSeason(s) : giftsActual(s, Number(st.gWeek));
     const rk = s.year + ":ros";
     if (canCur && !st.gCache[rk]) st.gCache[rk] = cur("ros");
     const ck = s.year + ":cur"; if (canCur && !st.gCache[ck]) st.gCache[ck] = cur("week");
-    return { opts, data: st.gCache[key], curWeek, ros: canCur ? st.gCache[rk] : null };
+    return { opts, data: st.gCache[key], curWeek, ros: canCur ? st.gCache[rk] : null, rosWeeks: rosProj ? rosProj.weeks : null };
+  }
+  // Average projected points per week from this week on, counting only weeks a player is projected to score (full strength, like trade value)
+  function gRosProj(pj, curWeek) {
+    if (!pj) return null;
+    const src = [];
+    if (pj.pts && Number(pj.week) === curWeek) src.push([curWeek, pj.pts]);
+    Object.entries(pj.future || {}).forEach(([w, m]) => { if (+w > curWeek && m) src.push([+w, m]); });
+    if (!src.length) return null;
+    const sum = {}, n = {};
+    src.forEach(([, m]) => Object.entries(m).forEach(([pid, v]) => { if (v > 0) { sum[pid] = (sum[pid] || 0) + v; n[pid] = (n[pid] || 0) + 1; } }));
+    const pts = {}; Object.keys(sum).forEach(pid => { pts[pid] = sum[pid] / n[pid]; });
+    return { pts, weeks: src.map(x => x[0]).sort((a, b) => a - b) };
   }
   const gNum = (data, v) => (data.mode === "current" ? f1(v) : f1(v));
   const gUnit = data => (data.scoring === "proj" ? "proj pts" : data.mode === "current" || data.mode === "ros" ? "value" : data.mode === "season" ? "pts per week" : "pts");
@@ -3502,7 +3533,7 @@ function wTeam(W, tm) {
       if (ns.length) h += `<div class="pc-sec"><h3>Gleanings</h3>${ns.map(glLine).join("")}${tn.map(n => `<p class="gl-line ${glTone(n)}"><b>${esc(nfl(tm))}.</b> ${glText(n.text)}${n.wk ? ` <span class="gl-wk">Wk ${esc(n.wk)}</span>` : ""}</p>`).join("")}</div>`; }
     // Trade value
     const e = st.tv && st.tv.cons.byPid[pid];
-    if (e) { const tr = tvTier(e.value); h += `<div class="pc-sec"><h3>Trade value</h3><div class="row"><div>${tr ? `Tier ${tr.n} · ${esc(tr.name)}` : ""}<small class="muted pc-sub">Week ${st.tv.week.week} blend</small></div><div class="r">${f1(e.value)}${e.delta != null && Math.abs(e.delta) >= 0.5 ? `<small class="${e.delta > 0 ? "w" : "l"}">${e.delta > 0 ? "▲" : "▼"}${f1(Math.abs(e.delta))} since last week</small>` : ""}</div></div><button type="button" class="linkish" data-pcchart="${esc(e.key)}" data-pcpos="${esc(e.pos)}">Open on the Trade Chart</button>${own && !["K", "DEF"].includes(pos) ? ` <button type="button" class="linkish" data-pcshop="${esc(pid)}" data-pcowner="${esc(own[0])}">Shop this player</button>` : ""}</div>`; }
+    if (e) { const tr = tvTier(e.value); h += `<div class="pc-sec"><h3>Trade value</h3><div class="row"><div>${tr ? `Tier ${tr.n} · ${esc(tr.name)}` : ""}<small class="muted pc-sub">Week ${st.tv.week.week} blend${tradesClosed() ? ", locked at the deadline" : ""}</small></div><div class="r">${f1(e.value)}${e.delta != null && Math.abs(e.delta) >= 0.5 ? `<small class="${e.delta > 0 ? "w" : "l"}">${e.delta > 0 ? "▲" : "▼"}${f1(Math.abs(e.delta))} since last week</small>` : ""}</div></div><button type="button" class="linkish" data-pcchart="${esc(e.key)}" data-pcpos="${esc(e.pos)}">Open on the Trade Chart</button>${own && !["K", "DEF"].includes(pos) && !tradesClosed() ? ` <button type="button" class="linkish" data-pcshop="${esc(pid)}" data-pcowner="${esc(own[0])}">Shop this player</button>` : ""}</div>`; }
     // Against projection
     const ix = pIdx(), L = ix ? playerLine(ix, pid) : null;
     if (L) {
@@ -3718,7 +3749,8 @@ function wTeam(W, tm) {
   function gifts() {
     const s = season();
     let h = sec("Roster Strength", "Where every roster is strong and where it is thin, position by position. There are different kinds of gifts, but the same Spirit. 1 Corinthians 12:4.");
-    const { opts, data, curWeek, ros } = giftsData(s);
+    const { opts, data, curWeek, ros, rosWeeks } = giftsData(s);
+    if (tradesClosed() && s === st.model.latest && !s.complete) h += `<div class="asof locked" role="note"><b>Trades are closed</b><span>The trade values stopped updating at the Week ${deadlineOf(s)} deadline, so this page now runs on Sleeper's projections instead: this week's projected points, and an average of the weeks left for rest of season.</span></div>`;
     if (prophOk(s, st.model.projections)) h += `<p class="fine top">Projected against actual, by position: <button type="button" class="linkish" data-go="prophets" data-sec="By position">Projections Check</button></p>`;
     if (!data || !Object.keys(data.teams).length) return h + `<p class="empty">No weeks have been played in ${esc(s.year)} yet.</p>`;
     const uids = Object.keys(data.teams);
@@ -3727,15 +3759,15 @@ function wTeam(W, tm) {
     h += `<div class="gctl"><label class="sel"><span>Week</span><select id="gWeek">${opts.map(([k, l]) => `<option value="${k}"${k === st.gWeek ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div>`;
     const views = [["overall", "Overall"], ["position", "By Position"]].concat(data.mode === "season" ? [] : [["starters", "By Starters"]]).concat([["grid", "League Grid"]]);
     h += `<div class="chips wrap" role="group" aria-label="Roster Strength view">${views.map(([k, l]) => `<button data-gview="${k}" aria-pressed="${st.gView === k}">${l}</button>`).join("")}</div>`;
-    const src = data.mode === "current" ? (data.scoring === "proj" ? `Week ${curWeek}, projected: the best lineup from each current roster by Sleeper's projected points. Players on bye or ruled out sit.${data.missing.length ? ` Sleeper had no ${data.missing.join(" or ")} projections, so ${data.missing.length > 1 ? "those use trade value and stay" : "that uses trade value and stays"} out of the total.` : ""}` : `Week ${curWeek}, looking ahead: the best lineup from each current roster by trade value. Players on bye or ruled out sit.`) : data.mode === "ros" ? `Rest of season: each current roster's best full-strength lineup by trade value. Byes and injuries are not removed.` : data.mode === "season" ? `Weeks ${data.weeks[0]} to ${data.weeks[data.weeks.length - 1]}: average points per week from the players each team started.` : `Week ${data.week}, final: points from the players each team actually started.`;
+    const src = data.mode === "current" ? (data.scoring === "proj" ? `Week ${curWeek}, projected: the best lineup from each current roster by Sleeper's projected points. Players on bye or ruled out sit.${data.missing.length ? ` Sleeper had no ${data.missing.join(" or ")} projections, so ${data.missing.length > 1 ? "those use trade value and stay" : "that uses trade value and stays"} out of the total.` : ""}` : `Week ${curWeek}, looking ahead: the best lineup from each current roster by trade value. Players on bye or ruled out sit.`) : data.mode === "ros" ? (data.scoring === "proj" ? `Rest of season, projected: each current roster's best full-strength lineup by average projected points per week, from Sleeper's projections for ${rosWeeks && rosWeeks.length > 1 ? "Weeks " + rosWeeks.slice(0, -1).join(", ") + " and " + rosWeeks[rosWeeks.length - 1] : "this week"}. Byes and injuries are not removed: a player counts at what he is projected to score in the weeks he plays.` : `Rest of season: each current roster's best full-strength lineup by trade value. Byes and injuries are not removed.`) : data.mode === "season" ? `Weeks ${data.weeks[0]} to ${data.weeks[data.weeks.length - 1]}: average points per week from the players each team started.` : `Week ${data.week}, final: points from the players each team actually started.`;
     h += `<p class="asof-line">${src}</p>`;
-    if (data.mode === "current" || data.mode === "ros") h += asOfBanner();
+    if ((data.mode === "current" || data.mode === "ros") && data.scoring === "value") h += asOfBanner();
     if (st.gView !== "overall" && st.gView !== "grid") h += `<div class="gctl"><label class="sel"><span>Team</span><select id="gTeam">${uids.slice().sort((a, b) => ownerName(a).localeCompare(ownerName(b))).map(u => `<option value="${esc(u)}"${u === st.gTeam ? " selected" : ""}>${esc(ownerName(u))}${u === st.me ? " (you)" : ""} · ${esc(teamIn(u, s))}</option>`).join("")}</select></label></div>`;
     if (st.gView === "overall") h += gOverall(s, data);
     else if (st.gView === "starters") h += gStarters(s, data);
     else if (st.gView === "grid") h += gGrid(s, data);
     else h += gPosition(s, data, ros);
-    h += `<details class="explain"><summary>How Roster Strength works</summary><p>Each lineup slot belongs to a group: QB, RB, WR, TE, FLEX, K, and DEF. A group's number is the total of the players in those slots. The bars compare each team to the league's best at that group, and the rank is out of ${data.n}. Green is the top ${Math.round(data.n / 4)}, red is the bottom ${Math.round(data.n / 4)}.</p><p>Played weeks use the points from the players each team actually started. Season so far averages those weeks.</p><p>This week builds each team's best legal lineup from its current roster. It uses Sleeper's projected points when the export includes them, and trade values when it does not. Players whose team is on bye sit, and so do players Sleeper lists as Out, Doubtful, or on IR. Questionable players still count, since most of them play.</p><p>Rest of season uses trade values for a full-strength lineup, with no byes or injuries removed. Kickers and defenses use the FantasyPros ranking, since the trade charts skip them.</p>${ros ? "<p>Good trade partners come from the rest-of-season view: teams in the top third of the league where you are in the bottom third, and the other way around, on QB, RB, WR, and TE.</p>" : ""}</details>`;
+    h += `<details class="explain"><summary>How Roster Strength works</summary><p>Each lineup slot belongs to a group: QB, RB, WR, TE, FLEX, K, and DEF. A group's number is the total of the players in those slots. The bars compare each team to the league's best at that group, and the rank is out of ${data.n}. Green is the top ${Math.round(data.n / 4)}, red is the bottom ${Math.round(data.n / 4)}.</p><p>Played weeks use the points from the players each team actually started. Season so far averages those weeks.</p><p>This week builds each team's best legal lineup from its current roster. It uses Sleeper's projected points when the export includes them, and trade values when it does not. Players whose team is on bye sit, and so do players Sleeper lists as Out, Doubtful, or on IR. Questionable players still count, since most of them play.</p><p>Rest of season uses trade values for a full-strength lineup, with no byes or injuries removed. Kickers and defenses use the FantasyPros ranking, since the trade charts skip them. After the trade deadline the trade values stop updating, so rest of season switches to Sleeper's projections: each player's average projected points in the weeks left that the export covers.</p>${ros && !tradesClosed() ? "<p>Good trade partners come from the rest-of-season view: teams in the top third of the league where you are in the bottom third, and the other way around, on QB, RB, WR, and TE.</p>" : ""}</details>`;
     return h;
   }
 
@@ -3760,7 +3792,7 @@ function wTeam(W, tm) {
     });
     h += `</div>`;
     if (data.mode === "current" && t.out && t.out.length) h += `<p class="fine">Sitting this week: ${t.out.map(o => `${esc(gPlayer(o.pid))} (${o.why === "bye" ? "bye" : esc(o.why)})`).join(", ")}.</p>`;
-    if ((data.mode === "current" || data.mode === "ros") && ros && ros.teams[u]) {
+    if ((data.mode === "current" || data.mode === "ros") && ros && ros.teams[u] && !tradesClosed()) {
       const ps = gPartners(ros, u);
       if (ps.length) {
         h += `<h3>Good trade partners</h3><div class="list">`;
@@ -3823,7 +3855,7 @@ function wTeam(W, tm) {
         if (open) {
           const src = Object.entries(T.week.sources).map(([k, sObj]) => { const x = e.src[k]; const w = Math.round((sObj.w != null ? sObj.w : 1) / Object.values(T.week.sources).reduce((a, y) => a + (y.w != null ? y.w : 1), 0) * 100); return `<div class="row"><div>${esc(sObj.name)}<small>${w}% of the blend</small></div><div class="r">${x ? (sObj.kind === "rank" ? `#${x.rk} overall` : `${x.v}`) : "not listed"}<small>${x ? (sObj.kind === "rank" ? "rest of season" : "rank " + (x.rank % 1 ? x.rank.toFixed(1) : x.rank)) : `counted as rank ${sObj.rows.length + 1}`}</small></div></div>`; }).join("");
           const histVals = T.hist.map(hh => { const x = e.pid ? hh.cons.byPid[e.pid] : hh.cons.list.find(y => y.key === e.key); return x ? `Wk ${hh.week}: ${f1(x.value)}` : null; }).filter(Boolean);
-          h += `<div class="pdetail">${e.pid ? `<button type="button" class="go-btn" data-pid="${esc(e.pid)}">Player card</button>` : ""}<div class="list">${src}</div>${e.ppgAvg != null ? `<p class="fine">Points per game on the charts: ${f1(e.ppgAvg)}.</p>` : ""}${e.nSrc === 1 ? `<p class="fine">Only ${esc(T.week.sources[Object.keys(e.src)[0]].name)} lists him, so his value leans on a single opinion.</p>` : ""}${e.spread >= 25 && e.nSrc > 1 ? `<p class="fine">The sources disagree on him: their ranks are ${Math.round(e.spread)} spots apart.</p>` : ""}${e.sosPO != null ? `<p class="fine">Playoff schedule from FantasyPros: ${e.sosPO} of 5 stars. More stars means easier opponents.</p>` : ""}${histVals.length > 1 ? `<p class="fine">History: ${histVals.join(", ")}</p>` : ""}${own ? `<button type="button" class="go-btn" data-tvadd="${esc(e.pid)}">Put him in a trade</button>` : ""}</div>`;
+          h += `<div class="pdetail">${e.pid ? `<button type="button" class="go-btn" data-pid="${esc(e.pid)}">Player card</button>` : ""}<div class="list">${src}</div>${e.ppgAvg != null ? `<p class="fine">Points per game on the charts: ${f1(e.ppgAvg)}.</p>` : ""}${e.nSrc === 1 ? `<p class="fine">Only ${esc(T.week.sources[Object.keys(e.src)[0]].name)} lists him, so his value leans on a single opinion.</p>` : ""}${e.spread >= 25 && e.nSrc > 1 ? `<p class="fine">The sources disagree on him: their ranks are ${Math.round(e.spread)} spots apart.</p>` : ""}${e.sosPO != null ? `<p class="fine">Playoff schedule from FantasyPros: ${e.sosPO} of 5 stars. More stars means easier opponents.</p>` : ""}${histVals.length > 1 ? `<p class="fine">History: ${histVals.join(", ")}</p>` : ""}${own && !tradesClosed() ? `<button type="button" class="go-btn" data-tvadd="${esc(e.pid)}">Put him in a trade</button>` : ""}</div>`;
         }
       });
       if (cap < rows.length) h += `<button type="button" class="go-btn ghost" data-tvmore="1">Show ${rows.length - cap} more</button>`;
@@ -4814,14 +4846,18 @@ function wTeam(W, tm) {
     { k: "stand", label: "Standings", q: "Where do we stand?", views: [["standings", "Standings"], ["pews", "Power and Luck"], ["land", "Playoff Simulator"]] },
     { k: "week", label: "Recap", q: "What happened this week?", views: [["vigil", "Monday Vigil"], ["week", "Weekly Recap"], ["prophets", "Projections"]] },
     { k: "moves", label: "Moves", q: "Should I make a move?", views: [["advisor", "Trade Advisor"], ["chart", "Trade Chart"], ["gifts", "Roster Strength"], ["work", "Usage"], ["glean", "Gleanings"]] },
-    { k: "league", label: "League", q: "Who's good, all time?", views: [["members", "Members"], ["rivals", "Rivalries"], ["history", "History"], ["trades", "Trades"], ["moves", "Waivers"], ["draft", "Draft"]] },
+    { k: "league", label: "League", q: "Who's good, all time?", views: [["members", "Members"], ["rivals", "Rivalries"], ["history", "History"], ["trades", "Trade History"], ["moves", "Waivers"], ["draft", "Draft"]] },
   ];
   const hubOf = v => HUBS.find(h => h.views.some(x => x[0] === v)) || HUBS[0];
   const vigilOn = () => { const vs = vigilState(); return !!(vs.L && (vs.open || vs.preview)); };
-  const hubViews = h => h.views.filter(([k]) => k !== "vigil" || vigilOn());
+  const MOVES_CLOSED = ["glean", "work", "gifts", "chart"];  // after the deadline: no Trade Advisor, Gleanings first, the locked chart last
+  const hubViews = h => {
+    const vs = h.views.filter(([k]) => k !== "vigil" || vigilOn());
+    return h.k === "moves" && tradesClosed() ? MOVES_CLOSED.map(k => vs.find(x => x[0] === k)).filter(Boolean) : vs;
+  };
   function hubBar(v) {
     const h = hubOf(v), vs = hubViews(h); if (vs.length < 2) return "";
-    return `<nav class="hub" aria-label="${esc(h.label)} pages">${vs.map(([k, l]) => `<a href="#${k}"${k === v ? ' aria-current="page"' : ""}>${esc(l)}</a>`).join("")}</nav>`;
+    return `<nav class="hub n${vs.length}" aria-label="${esc(h.label)} pages">${vs.map(([k, l]) => `<a href="#${k}"${k === v ? ' aria-current="page"' : ""}>${esc(l)}</a>`).join("")}</nav>`;
   }
   // Pages that show the latest season only: a link into them always switches the season picker back
   const LATEST_ONLY = new Set(["home", "vigil", "land", "glean", "chart", "advisor", "gifts", "work"]);
@@ -4861,17 +4897,21 @@ function wTeam(W, tm) {
     advisor: [["chart", "", "Trade Chart", "Every player's trade value"], ["gifts", "", "Roster Strength", "Where each roster is strong and thin"], ["trades", "Trade Grades", "Trade grades", "Every trade this season, judged again"], ["glean", "", "Gleanings", "Notes on your players"]],
     chart: [["advisor", "Trade Ideas", "Trade ideas", "Deals built for your roster"], ["advisor", "Shop a Player", "Shop a player", "Find the best return for one player"], ["work", "", "Usage", "Who gets the work"], ["trades", "Trade Grades", "Trade grades", "Every trade this season, judged again"]],
     gifts: [["advisor", "Build a Trade", "Build a trade", "Fix a weak spot"], ["prophets", "By position", "Projections by position", "Which groups beat their projections"], ["work", "", "Usage", "Who gets the work"], ["glean", "", "Gleanings", "Notes on your players"]],
-    work: [["glean", "", "Gleanings", "Notes on your players"], ["chart", "", "Trade Chart", "Every player's trade value"], ["gifts", "", "Roster Strength", "Every roster, position by position"], ["prophets", "", "Projections Check", "Starters against Sleeper's projections"]],
+    work: [["glean", "", "Gleanings", "Notes on your players"], ["trades", "", "Trade History", "Every trade this season, judged again"], ["gifts", "", "Roster Strength", "Every roster, position by position"], ["prophets", "", "Projections Check", "Starters against Sleeper's projections"]],
     glean: [["work", "", "Usage", "Who gets the work"], ["gifts", "", "Roster Strength", "Every roster, position by position"], ["advisor", "Trade Ideas", "Trade ideas", "Deals built for your roster"], ["chart", "", "Trade Chart", "Every player's trade value"]],
     members: [["rivals", "Head to Head", "Head to head", "Any two members, every meeting"], ["pews", "Book of Numbers", "Book of Numbers", "Where each record came from"], ["history", "All-Time Members", "All-time members", "Every member's career"], ["trades", "Trade Ledger", "Trade ledger", "Every trade, by points after the deal"]],
     rivals: [["members", "", "Members", "One page per member"], ["pews", "Schedule Swap", "Schedule swap", "Your scores against every schedule"], ["history", "Close-Game Record", "Close games", "Who wins the tight ones"], ["history", "Elo Ratings", "Elo ratings", "Strength over three seasons"]],
     history: [["members", "", "Members", "One page per member"], ["rivals", "Rivalry Grid", "Rivalry grid", "Every series in one grid"], ["trades", "Trade Ledger", "Trade ledger", "Every trade, by points after the deal"], ["draft", "Draft Grades", "Draft grades", "Every draft class, graded"]],
     trades: [["advisor", "", "Trade Advisor", "Build and grade a trade"], ["chart", "", "Trade Chart", "Every player's trade value"], ["moves", "", "Waivers", "Best pickups and drops that came back"], ["pews", "Book of Numbers", "Book of Numbers", "What roster moves added to each record"]],
-    moves: [["trades", "", "Trades", "Every trade, judged two ways"], ["glean", "", "Gleanings", "Notes on your players"], ["work", "", "Usage", "Who gets the work"], ["draft", "", "Draft", "Steals, busts, and grades"]],
-    draft: [["moves", "", "Waivers", "Best pickups and drops that came back"], ["trades", "", "Trades", "Every trade, judged two ways"], ["history", "Record Book", "Record book", "All-time highs, lows, and bad beats"], ["pews", "Book of Numbers", "Book of Numbers", "What the draft added to each record"]],
+    moves: [["trades", "", "Trade History", "Every trade, judged two ways"], ["glean", "", "Gleanings", "Notes on your players"], ["work", "", "Usage", "Who gets the work"], ["draft", "", "Draft", "Steals, busts, and grades"]],
+    draft: [["moves", "", "Waivers", "Best pickups and drops that came back"], ["trades", "", "Trade History", "Every trade, judged two ways"], ["history", "Record Book", "Record book", "All-time highs, lows, and bad beats"], ["pews", "Book of Numbers", "Book of Numbers", "What the draft added to each record"]],
   };
   function nextTiles(v) {
-    const L = (NEXT[v] || []).filter(([t]) => t !== "vigil" || vigilOn()); if (!L.length) return "";
+    const TH = ["trades", "", "Trade History", "Every trade this season, judged again"], seen = new Set();
+    const L = (NEXT[v] || []).filter(([t]) => t !== "vigil" || vigilOn())
+      .map(x => (x[0] === "advisor" && tradesClosed() ? TH : x))
+      .filter(x => { const k = x[0] + "|" + x[1]; if (x[0] === v || seen.has(k) || (x[0] === "trades" && [...seen].some(z => z.startsWith("trades|")))) return false; seen.add(k); return true; });
+    if (!L.length) return "";
     return `<section class="next"><p class="next-h">Keep going</p><div class="tiles">${L.map(([t, sc, ti, ln]) => `${goBtn(t, sc, t === "members" && st.me ? ` data-member="${esc(st.me)}"` : "")}<span class="tt">${esc(ti)}</span><span class="tf">${esc(ln)}</span><span class="tc" aria-hidden="true">›</span></button>`).join("")}</div></section>`;
   }
 
@@ -4880,7 +4920,7 @@ function wTeam(W, tm) {
     const dow = new Date().getDay(), showV = vigilOn(), cur = hubOf(v).k;
     document.querySelectorAll("nav.tabs a[data-hub], nav.bottom a[data-hub]").forEach(a => {
       const hk = a.dataset.hub, h = HUBS.find(x => x.k === hk);
-      let href = "#" + h.views[0][0], label = h.label;
+      let href = "#" + hubViews(h)[0][0], label = h.label;
       if (hk === "week") { href = showV ? "#vigil" : "#week"; label = showV ? "Vigil" : "Recap"; a.classList.toggle("ping", showV || dow === 2); }
       a.setAttribute("href", href); const t = a.querySelector(".nl"); if (t) t.textContent = label;
       if (hk === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -4888,7 +4928,8 @@ function wTeam(W, tm) {
   }
   let lastView = null;
   function render() {
-    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    let v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    if (v === "advisor" && tradesClosed()) { v = "glean"; st.goto = null; try { history.replaceState(null, "", "#glean"); } catch (e) { /* the hash stays; the page still shows Gleanings */ } }
     $("seasonWrap").hidden = v === "home" || v === "vigil" || v === "land" || v === "glean" || v === "chart" || v === "advisor";
     navMarks(v);
     const y = window.scrollY;
@@ -4941,6 +4982,7 @@ function wTeam(W, tm) {
   $("pcard").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.pcclose) { closeCard(); return; }
+    if ((b.dataset.pcshop || b.dataset.gpartner || b.dataset.idea || b.dataset.shop || b.dataset.tvadd) && tradesClosed()) return;
     if (b.dataset.pcshop) { st.shopPid = b.dataset.pcshop; st.ideasFor = b.dataset.pcowner; st.multi = null; closeCard(); st.goto = "Shop a Player"; if (location.hash === "#advisor") render(); else location.hash = "advisor"; return; }
     if (b.dataset.pcchart) { const key = b.dataset.pcchart, pos = b.dataset.pcpos; closeCard(); st.chartOpen = key; if (st.chartPos !== "all" && st.chartPos !== pos) st.chartPos = "all"; st.goto = null; if (location.hash === "#chart") render(); else location.hash = "chart"; setTimeout(() => { const r = document.querySelector(`[data-tvrow="${CSS.escape(key)}"]`); if (r) r.scrollIntoView({ block: "center" }); }, 60); }
   });

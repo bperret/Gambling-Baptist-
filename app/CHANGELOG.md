@@ -3,6 +3,17 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-12-02
+- **Trades closed mode (Benton):** from the first scored week at or past the trade deadline until the next season's league arrives, the app plays down trades. `tradesClosed()`.
+  - Trade Advisor hidden: off the Moves page bar, the Home "Trade Ideas" button, "Shop this player" on player cards, "Put him in a trade" on the Trade Chart, and "Build a trade" partners on Roster Strength. Links to `#advisor` show Gleanings. Keep going tiles that pointed to the Advisor point to Trade History.
+  - Moves opens on Gleanings; order Gleanings, Usage, Roster Strength, Trade Chart.
+  - Trade values read as locked: a "Locked at the trade deadline" banner replaces the stale-values warning (Trade Chart, Roster Strength, player card). Trade grades and draft grades say "at the deadline" instead of "today". Home drops the Trade Chart tile.
+  - Roster Strength: rest of season switches from trade value to Sleeper projections (average projected points over this week and later weeks in the export), with a "Trades are closed" note.
+- League tab "Trades" renamed "Trade History" (stays in League). Usage's Keep going tiles now include Trade History.
+- Page bars with 2 or 4 pages lay out in even rows (2 by 2 on phones, 4 across on wide screens).
+- `checks/nav.js` knows trades-closed mode: no trade-builder links anywhere, Moves opens on Gleanings, `#advisor` shows Gleanings. Passes with the deadline at 11 (closed) and at 14 (open).
+- Did You Know rotated (`DYK_SEED` 70).
+
 ## 2026-12-01
 - Week 12 final export loaded by Benton (drop zone).
 - **Commissioner's calls:** Bowers back Week 13 (was 12), Jeremiyah Love 14 (was 13), Tee Higgins 13, Brenton Strange 14, Denzel Boston 14, Malik Washington out for the season. Walker, Jacobs, Omar Cooper Jr., and Tuten confirmed at Week 13. RJ Harvey (Week 13, still IR) not addressed; counts as healthy from Week 13.

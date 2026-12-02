@@ -17,11 +17,16 @@ const srv=http.createServer((q,r)=>{const f=path.join(S,q.url.split('?')[0].repl
   const tabs=await p.$$eval(width>=720?'nav.tabs a[data-hub]':'nav.bottom a[data-hub]',a=>a.map(x=>x.getAttribute('href')));
   if(tabs.length!==5)fail('tabs '+tabs.length);
   for(const t of tabs){await p.goto('http://localhost:8807/'+t);await p.waitForTimeout(500);reach.add(t.slice(1));(await p.$$eval('.hub a',a=>a.map(x=>x.getAttribute('href').slice(1)))).forEach(v=>reach.add(v));}
-  VIEWS.forEach(v=>{if(!reach.has(v))fail(`${v} not reachable in two taps`);});
+  // Trades closed (after the deadline): the Trade Advisor is hidden, Moves opens on Gleanings, and nothing links to it
+  const closed=!reach.has('advisor'), PAGES=closed?VIEWS.filter(v=>v!=='advisor'):VIEWS;
+  if(closed){const mv=tabs.find(t=>['#glean','#advisor','#chart','#gifts','#work'].includes(t));if(mv!=='#glean')fail('trades closed but Moves opens on '+mv);
+   await p.goto('http://localhost:8807/#advisor');await p.waitForTimeout(700);const hh=await p.evaluate(()=>location.hash+' '+(document.querySelector('#view h2')||{}).textContent);if(!hh.endsWith(' Gleanings'))fail('#advisor did not show Gleanings: '+hh);}
+  PAGES.forEach(v=>{if(!reach.has(v))fail(`${v} not reachable in two taps`);});
   // Collect every section link on every page and check its target
   const targets=new Map();
-  for(const v of VIEWS){
+  for(const v of PAGES){
    await p.goto('http://localhost:8807/#'+v);await p.waitForTimeout(v==='land'?2500:900);
+   if(closed){const tr=await p.$$eval('[data-go="advisor"], [data-pcshop], [data-tvadd], [data-gpartner], [data-idea], [data-shop]',a=>a.length);if(tr)fail(`${v}: ${tr} trade-builder links while trades are closed`);}
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))fail(`overflow ${v} ${scheme} ${width}`);
    const small=await p.$$eval('.hub a, .next .go, .jump button, details.fold > summary',a=>a.filter(x=>x.offsetParent&&x.getBoundingClientRect().height<43.5).map(x=>x.textContent.trim().slice(0,30)));
    if(small.length)fail(`${v}: small targets ${small.slice(0,4).join(' / ')}`);
@@ -29,7 +34,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(S,q.url.split('?')[0].repl
    links.forEach(([g,sc])=>{const k=g+'|'+sc;if(!targets.has(k))targets.set(k,v);});
    if(v==='home'&&me){} 
   }
-  for(const [k,from] of targets){const [g,sc]=k.split('|');if(!VIEWS.includes(g)&&g!=='vigil'){fail(`${from}: link to unknown page ${g}`);continue;}
+  for(const [k,from] of targets){const [g,sc]=k.split('|');if(!PAGES.includes(g)&&g!=='vigil'){fail(`${from}: link to unknown page ${g}`);continue;}
    if(!sc)continue;
    await p.goto('http://localhost:8807/#'+g);await p.waitForTimeout(g==='land'?2500:700);
    const ok=await p.evaluate(t=>[...document.querySelectorAll('#view h2, #view h3')].some(h=>h.textContent===t),sc);
