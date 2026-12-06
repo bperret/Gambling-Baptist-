@@ -150,7 +150,7 @@ The commissioner sends the export JSON (or uses the drop zone), the Reddit trade
 - **Theme:** some Baptist flair, nothing inflammatory, no references to the church by name. The league name is "Gambling Baptist."
 - **No Sleeper repeats:** build nothing Sleeper already shows.
 - **No buy or sell signals.** Injuries are flagged. Use nicknames from the `NICK` map.
-- **After the trade deadline (every season, Dec 2, 2026):** `tradesClosed()` hides the Trade Advisor and every link into it, opens Moves on Gleanings, shows trade values as locked at the deadline, and runs Roster Strength's rest of season on Sleeper projections. It turns off when the next season's league is in the export. Power Rankings switch at the deadline too (see Revelation).
+- **After the trade deadline (every season, Dec 2, 2026):** `tradesClosed()` hides the Trade Advisor and every link into it, opens Moves on Gleanings, shows trade values as locked at the deadline, and runs Roster Strength's rest of season on Sleeper projections. It turns off when the next season's league is in the export. Power Rankings switch at the deadline too (see Revelation). Draft Grades for the current season switch from trade value to points per game by position rank (Dec 5).
 - **Brainstorm first:** when he asks for thoughts or a brainstorm, discuss before building. Build when he says build, implement, or run it.
 - **Reply style:** direct and concise, no flattery. Push back when warranted. Never end with a question. Cite sources for product or capability claims, or say "not certain, let me check." No em dashes, plain technical English.
 

@@ -1,5 +1,5 @@
 
-const DYK_SEED = 72;
+const DYK_SEED = 73;
 // 2026 NFL regular season, weeks 1 to 17, away@home (nflverse schedule; Rams as LAR to match Sleeper). Exodus reads opponents from here.
 const NFL26 = {"1":"NE@SEA SF@LAR CHI@CAR TB@CIN NO@DET BUF@HOU BAL@IND CLE@JAX ATL@PIT NYJ@TEN ARI@LAC MIA@LV GB@MIN WAS@PHI DAL@NYG DEN@KC","2":"DET@BUF CAR@ATL NO@BAL MIN@CHI CIN@HOU PIT@NE GB@NYJ CLE@TB PHI@TEN JAX@DEN LV@LAC SEA@ARI WAS@DAL MIA@SF IND@KC NYG@LAR","3":"ATL@GB LAC@BUF CAR@CLE NYJ@DET HOU@IND NE@JAX KC@MIA TEN@NYG CIN@PIT SEA@WAS ARI@SF MIN@TB BAL@DAL LV@NO LAR@DEN PHI@CHI","4":"PIT@CLE IND@WAS TEN@BAL NE@BUF NYJ@CHI JAX@CIN DAL@HOU ARI@NYG LAR@PHI GB@TB MIA@MIN KC@LV LAC@SEA DEN@SF DET@CAR ATL@NO","5":"TB@DAL PHI@JAX CHI@GB CIN@MIA LV@NE MIN@NO CLE@NYJ IND@PIT HOU@TEN NYG@WAS DEN@LAC DET@ARI SF@SEA BAL@ATL BUF@LAR","6":"SEA@DEN HOU@JAX CHI@ATL BAL@CLE TEN@IND NYJ@NE NO@NYG CAR@PHI PIT@TB ARI@LAR LAC@KC BUF@LV DAL@GB WAS@SF","7":"NE@CHI PIT@NO SF@ATL CIN@BAL TB@CAR NYG@HOU IND@MIN MIA@NYJ CLE@TEN DEN@ARI GB@DET LAR@LV KC@SEA DAL@PHI","8":"CAR@GB BAL@BUF TEN@CIN ARI@DAL MIN@DET IND@JAX LV@NYJ CLE@PIT ATL@TB LAC@LAR KC@DEN NE@MIA PHI@WAS CHI@SEA","9":"JAX@BAL CIN@ATL DEN@CAR DAL@IND NYJ@KC DET@MIA CLE@NO NYG@PHI LAR@WAS HOU@LAC GB@NE ARI@SEA LV@SF TB@CHI BUF@MIN","10":"WAS@NYG NE@DET KC@ATL HOU@CLE MIN@GB MIA@IND CAR@NO BUF@NYJ JAX@TEN LAR@ARI SEA@LV SF@DAL PIT@CIN LAC@BAL","11":"IND@HOU MIA@BUF BAL@CAR NO@CHI TEN@DAL TB@DET ARI@KC JAX@NYG NYJ@LAC LV@DEN PIT@PHI MIN@SF CIN@WAS","12":"GB@LAR CHI@DET PHI@DAL KC@BUF DEN@PIT NO@CIN BAL@HOU NYG@IND TEN@JAX NYJ@MIA ATL@MIN NE@LAC WAS@ARI SEA@SF LV@CLE CAR@TB","13":"KC@LAR DET@ATL JAX@CHI CIN@CLE GB@NO SF@NYG LAC@TB WAS@TEN PHI@ARI MIA@DEN CAR@MIN BUF@NE HOU@PIT DAL@SEA","14":"MIN@NE TB@BAL NO@CAR ATL@CLE TEN@DET CHI@MIA DEN@NYJ IND@PHI HOU@WAS LAC@LV KC@CIN NYG@SEA LAR@SF BUF@GB PIT@JAX","15":"SF@LAC SEA@PHI CHI@BUF CIN@CAR MIA@GB JAX@HOU CLE@NYG BAL@PIT NO@TB IND@TEN ATL@WAS NYJ@ARI DAL@LAR DEN@LV DET@MIN NE@KC","16":"HOU@PHI GB@CHI BUF@DEN LAR@SEA TB@ATL CLE@BAL CIN@IND LAC@MIA WAS@MIN ARI@NO NE@NYJ CAR@PIT TEN@LV SF@KC JAX@DAL NYG@DET","17":"BAL@CIN NO@ATL SEA@CAR IND@CLE NYG@DAL WAS@JAX KC@LAC BUF@MIA DEN@NE MIN@NYJ LAR@TB PIT@TEN LV@ARI DET@CHI PHI@SF HOU@GB"};
 // League model built from the export file. Pure functions, no DOM.
@@ -1204,7 +1204,7 @@ function draftPicks(season, cons, players, injuries) {
   }
   out.forEach(p => {
     p.zero = zw[p.player_id] || 0;
-    p.status = cons && injuries && injuries[p.player_id] ? injuries[p.player_id].s : null;
+    p.status = injuries && injuries[p.player_id] ? injuries[p.player_id].s : null;
     p.hurt = p.zero >= 2 || (p.status != null && D_HURT.has(p.status));
     p.fate = dFate(season, p);
   });
@@ -3090,15 +3090,18 @@ function wTeam(W, tm) {
   }
 
   /* ---------- Draft Day ---------- */
-  // Draft Day data, cached per season. Current season uses trade values; past seasons use position ranks.
+  // Draft Day data, cached per season. Current season uses trade values until the trade deadline; after it
+  // (Benton, Dec 5) and in past seasons, grades use position ranks by points per game, since locked values go stale.
   function draftData(s) {
-    const key = s.year + ":" + (st.tv ? st.tv.week.week : 0);
+    const closed = tradesClosed();
+    const key = s.year + ":" + (st.tv ? st.tv.week.week : 0) + ":" + closed;
     if (st.dCache[key]) return st.dCache[key];
-    const live = !!(st.tv && s === st.model.latest && String(st.tv.week.season) === String(s.year));
-    const picks = draftPicks(s, live ? st.tv.cons : null, st.model.players || {}, live ? st.model.injuries : null);
+    const cur = s === st.model.latest && !s.complete;
+    const live = !!(st.tv && s === st.model.latest && String(st.tv.week.season) === String(s.year)) && !closed;
+    const picks = draftPicks(s, live ? st.tv.cons : null, st.model.players || {}, cur ? st.model.injuries : null);
     const cards = draftCards(s, picks);
     const trend = live ? draftTrend(s, st.tv.hist, st.model.players || {}) : null;
-    return (st.dCache[key] = { live, picks, cards, trend });
+    return (st.dCache[key] = { live, cur, picks, cards, trend });
   }
   const gradeTag = g => `<span class="grade g-${g[0].toLowerCase()}">${esc(g)}</span>`;
 
@@ -3107,13 +3110,14 @@ function wTeam(W, tm) {
     const d = s.drafted;
     if (!d.length) return `<p class="empty">No draft found for ${esc(s.year)}.</p>`;
     const D = draftData(s), live = D.live;
-    const how = live ? `each pick's trade value ${tvWhen()} against the value expected at that pick` : `where each player finished at his position against where he was drafted at it, by points per game played`;
+    const how = live ? `each pick's trade value ${tvWhen()} against the value expected at that pick` : D.cur ? `where each player ranks at his position so far against where he was drafted at it, by points per game played` : `where each player finished at his position against where he was drafted at it, by points per game played`;
     let h = sec("Draft Day", `${esc(s.year)} draft, judged by ${how}. Kickers and defenses are left out.`);
     if (live) h += asOfBanner();
+    else if (D.cur && tradesClosed()) h += `<div class="asof locked" role="note"><b>Graded on points since the trade deadline</b><span>Before the Week ${deadlineOf(s)} deadline, these grades used trade values. Those values stopped updating when trades closed, so the grades now use points per game, the same way past seasons are graded.</span></div>`;
     const healthy = D.picks.filter(p => !p.hurt);
     const steals = healthy.filter(p => p.gap > 0).sort((a, b) => b.gap - a.gap).slice(0, 5);
     const busts = healthy.filter(p => p.round <= 3 && p.gap < 0).sort((a, b) => a.gap - b.gap).slice(0, 5);
-    const pline = p => `<div class="row"><div><b>${pn(p.player_id || p.pid, p.name)}</b> <span class="muted">${esc(p.position)}, ${esc(ownerName(p.uid))}, pick ${p.pick_no}</span></div><div class="r ${p.gap > 0 ? "w" : "l"}">${live ? sign(p.gap) : (p.gap > 0 ? "+" : "") + p.gap}<small>${live ? `worth ${f1(p.val)}, pick expects ${f1(p.exp)}` : `drafted ${esc(p.position)}${p.draftPos}, finished ${esc(p.position)}${p.finishPos}`}</small></div></div>`;
+    const pline = p => `<div class="row"><div><b>${pn(p.player_id || p.pid, p.name)}</b> <span class="muted">${esc(p.position)}, ${esc(ownerName(p.uid))}, pick ${p.pick_no}</span></div><div class="r ${p.gap > 0 ? "w" : "l"}">${live ? sign(p.gap) : (p.gap > 0 ? "+" : "") + p.gap}<small>${live ? `worth ${f1(p.val)}, pick expects ${f1(p.exp)}` : `drafted ${esc(p.position)}${p.draftPos}, ${D.cur ? "ranks" : "finished"} ${esc(p.position)}${p.finishPos}`}</small></div></div>`;
     h += `<div class="cols"><div><h3>Steals</h3><p class="fine top">Picks that fed a multitude: ${live ? "the most value over what the pick should bring" : "the biggest climbs above where they were drafted at their position"}.</p><div class="list">${steals.map(pline).join("") || '<p class="empty">None yet.</p>'}</div></div><div><h3>Busts</h3><p class="fine top">First three rounds, healthy, and washed out anyway.</p><div class="list">${busts.map(pline).join("") || '<p class="empty">None. Every early pick held up.</p>'}</div></div></div>`;
     // The Prayer List: early picks lost to injury
     const rank = p => (p.status === "IR" || p.status === "Out" || p.status === "PUP" ? 0 : 1);
@@ -3163,7 +3167,8 @@ function wTeam(W, tm) {
       if (live && c.thornCost >= 5) h += `<p class="fine">Thorns cost this class ${f1(c.thornCost)} points of value.</p>`;
       h += `<div class="list">${c.picks.map(p => { const f = p.fate.kind === "kept" ? "Good soil" : p.fate.kind === "traded" ? `Carried off${p.fate.to ? " to " + esc(ownerName(p.fate.to)) : ""}` : `Rocky ground${p.fate.week ? ", week " + p.fate.week : ""}`; return `<div class="row"><div><b>${esc(p.name)}</b> <span class="muted">${esc(p.position)}, pick ${p.pick_no}. ${f}${p.hurt ? ". Among thorns" : ""}</span></div><div class="r ${p.gap >= 0 ? "w" : "l"}">${p.gap >= 0 ? "+" : ""}${fmt(p.gap)}<small>${live ? `worth ${f1(p.val)}` : `${esc(p.position)}${p.draftPos} to ${esc(p.position)}${p.finishPos}`}</small></div></div>`; }).join("")}</div></div></details>`;
     });
-    h += `<details class="explain"><summary>How the grades work</summary><p>Each pick gets a gap. ${live ? `This season, the gap is the player's trade value ${tvWhen()} minus the value expected at his pick, read from the same 100-point curve as the Trade Chart: pick 1 expects 100, pick 12 about 75, pick 50 about 35.` : "In past seasons, the gap is how many spots he finished above or below where he was drafted at his position, by points per game played."} A class's score is the sum of its gaps.</p><p>Grades are on a curve: an A means well above the league average class, a C below it. So every week somebody gets the top grade and somebody gets the F. Take it up with the Sower.</p><p>Picks count toward the drafter's grade wherever they are now. Good soil means still on his team, carried off means traded, rocky ground means dropped, and among thorns means injured: missed two or more weeks${live ? " or listed by Sleeper as IR, Out, PUP, or Doubtful" : ""}.</p></details>`;
+    h += `<details class="explain"><summary>How the grades work</summary><p>Each pick gets a gap. ${live ? `This season, the gap is the player's trade value ${tvWhen()} minus the value expected at his pick, read from the same 100-point curve as the Trade Chart: pick 1 expects 100, pick 12 about 75, pick 50 about 35.` : (D.cur ? "Since the trade deadline, the gap is how many spots he ranks above or below where he was drafted at his position, by points per game played (at least 4 games counted). Past seasons are graded the same way." : "In past seasons, the gap is how many spots he finished above or below where he was drafted at his position, by points per game played.")} A class's score is the sum of its gaps.</p><p>Grades are on a curve: an A means well above the league average class, a C below it. So every week somebody gets the top grade and somebody gets the F. Take it up with the Sower.</p><p>Picks count toward the drafter's grade wherever they are now. Good soil means still on his team, carried off means traded, rocky ground means dropped, and among thorns means injured: missed two or more weeks${live ? " or listed by Sleeper as IR, Out, PUP, or Doubtful" : ""}.</p></details>`;
+    if (D.cur && String(s.year) === BK_SEASON) h += `<details class="explain"><summary>Why these grades differ from the Book of Numbers</summary><p>They answer different questions. The Book of Numbers' Draft bar asks how many wins the drafted lineup's points were worth: it counts only each week's best lineup, fills an injured player's missed weeks at his healthy scoring (the loss goes to Absences instead), and does not adjust for draft slot.</p><p>Draft Grades judge every pick against its slot. An early pick has to rank near the top of his position just to break even, and a late pick who never starts still counts.${tradesClosed() ? " Points per game only count games played, so injuries matter less here than they did under trade values." : " Before the deadline they also use trade value, which looks ahead and marks injured players down, while the Book only looks back."}</p><p>So a class can grade low while its starters still won games, and the reverse.</p><div class="linkwrap"><button type="button" class="go-btn" data-go="pews" data-sec="Book of Numbers">See the Book of Numbers</button></div></details>`;
     return h;
   }
 

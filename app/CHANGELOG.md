@@ -4,6 +4,7 @@ Shipped changes to the Gambling Baptist app, newest first. Dates are when the ch
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
 ## 2026-12-05
+- **Draft grades on points after the deadline (Benton):** once trades close, the current season's Draft Grades use points per game by position rank (the past-season method) instead of the locked trade values, with a note saying so. Sleeper injury status still marks "among thorns." New "Why these grades differ from the Book of Numbers" explainer on the 2026 draft page, linking to it. Before the deadline nothing changes. Did You Know rotated (`DYK_SEED` 73).
 - Synced the live page from another session's publish: Benton's Dec 5 commissioner's calls (Robinson and A.J. Brown out for the season; Goedert 15, Tuten 14, Loveland 15, Aiyuk 14, Henderson 16, Adams 16; Purdy and Watson back Week 13) and `DYK_SEED` 71. That session did not commit; this one did.
 - **Gleanings:** The FF Newsletter of Dec 3 (games through Week 12, PDF from Benton) replaces the Nov 25 issue: 51 player notes and 6 team notes (CAR, TEN, NYJ, DAL, MIN, NO). Rostered offense only; facts already in the Week 12 feeds were left out; the injury-status line on Saquon Barkley was skipped because it was dated Wednesday. `tools/nl_2026_w13.py`.
 - Did You Know rotated (`DYK_SEED` 72).
