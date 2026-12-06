@@ -3,6 +3,11 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-12-05
+- Synced the live page from another session's publish: Benton's Dec 5 commissioner's calls (Robinson and A.J. Brown out for the season; Goedert 15, Tuten 14, Loveland 15, Aiyuk 14, Henderson 16, Adams 16; Purdy and Watson back Week 13) and `DYK_SEED` 71. That session did not commit; this one did.
+- **Gleanings:** The FF Newsletter of Dec 3 (games through Week 12, PDF from Benton) replaces the Nov 25 issue: 51 player notes and 6 team notes (CAR, TEN, NYJ, DAL, MIN, NO). Rostered offense only; facts already in the Week 12 feeds were left out; the injury-status line on Saquon Barkley was skipped because it was dated Wednesday. `tools/nl_2026_w13.py`.
+- Did You Know rotated (`DYK_SEED` 72).
+
 ## 2026-12-02
 - **Trades closed mode (Benton):** from the first scored week at or past the trade deadline until the next season's league arrives, the app plays down trades. `tradesClosed()`.
   - Trade Advisor hidden: off the Moves page bar, the Home "Trade Ideas" button, "Shop this player" on player cards, "Put him in a trade" on the Trade Chart, and "Build a trade" partners on Roster Strength. Links to `#advisor` show Gleanings. Keep going tiles that pointed to the Advisor point to Trade History.

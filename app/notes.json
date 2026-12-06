@@ -2,335 +2,6 @@
  "season": "2026",
  "items": [
   {
-   "pid": "13337",
-   "wk": 11,
-   "tone": "up",
-   "text": "7.0 yards per touch, best among backs with 50+ touches. Last four games: 67 touches, 491 scrimmage yards, 5 TDs, the first rookie back over 400 yards in four games since Gibbs.",
-   "src": "nl"
-  },
-  {
-   "pid": "12527",
-   "wk": 11,
-   "tone": "up",
-   "text": "51 catches and 507 receiving yards, both the most among backs, plus 4 receiving TDs (tied for the most).",
-   "src": "nl"
-  },
-  {
-   "pid": "9487",
-   "wk": 11,
-   "tone": "",
-   "text": "Week 11: a 37.0% target share (5th in the league) and 152 uncatchable air yards, the most of anyone.",
-   "src": "nl"
-  },
-  {
-   "pid": "6770",
-   "wk": 11,
-   "tone": "up",
-   "text": "74.7% completions, ahead of the single-season record (Drew Brees, 74.4%). Leads the NFL in EPA, passing TDs, and passer rating.",
-   "src": "nl"
-  },
-  {
-   "pid": "13279",
-   "wk": 11,
-   "tone": "up",
-   "text": "1.96 yards per route run, 4th among rookie receivers.",
-   "src": "nl"
-  },
-  {
-   "pid": "8130",
-   "wk": 11,
-   "tone": "up",
-   "text": "Week 11: a 45.2% target share, 2nd in the league.",
-   "src": "nl"
-  },
-  {
-   "pid": "7525",
-   "wk": 11,
-   "tone": "",
-   "text": "Week 11: a 57.1% target share, the league high, with 12 targets on 23 routes. Only 41 yards, and 90 of his air yards were uncatchable.",
-   "src": "nl"
-  },
-  {
-   "pid": "8150",
-   "wk": 11,
-   "tone": "",
-   "text": "RB5 at 22.4 a game through Week 4, RB22 at 12.4 since. Blake Corum outscored him in 4 of the last 6.",
-   "src": "nl"
-  },
-  {
-   "pid": "8150",
-   "wk": 11,
-   "tone": "up",
-   "text": "Still the bigger role: 13.5 expected fantasy points a game to Corum's 10.4. His yards before contact fell from 3.15 to 1.45; yards after contact held steady.",
-   "src": "nl"
-  },
-  {
-   "pid": "10213",
-   "wk": 11,
-   "tone": "",
-   "text": "97 uncatchable air yards in Week 11, 3rd most in the league.",
-   "src": "nl"
-  },
-  {
-   "pid": "4046",
-   "wk": 11,
-   "tone": "up",
-   "text": "Last four games: 1,235 passing yards, 13 TDs, no interceptions.",
-   "src": "nl"
-  },
-  {
-   "pid": "8183",
-   "wk": 11,
-   "tone": "up",
-   "text": "1st in EPA per dropback in expected passing situations (+0.37). His connection with Mike Evans ranks 1st in EPA per attempt, passer rating, success rate, and completion % over expected.",
-   "src": "nl"
-  },
-  {
-   "pid": "6786",
-   "wk": 11,
-   "tone": "up",
-   "text": "Week 11: a 36.4% target share, 6th in the league.",
-   "src": "nl"
-  },
-  {
-   "pid": "8112",
-   "wk": 11,
-   "tone": "down",
-   "text": "80 targets and 1 or fewer receiving TDs, the most targets of anyone with that few scores.",
-   "src": "nl"
-  },
-  {
-   "pid": "1479",
-   "wk": 11,
-   "tone": "down",
-   "text": "69 targets and 1 or fewer receiving TDs, 2nd most in the league.",
-   "src": "nl"
-  },
-  {
-   "pid": "13298",
-   "wk": 11,
-   "tone": "down",
-   "text": "63 targets and 1 or fewer receiving TDs, 3rd most in the league.",
-   "src": "nl"
-  },
-  {
-   "pid": "13294",
-   "wk": 11,
-   "tone": "down",
-   "text": "0.92 yards per route run, last of 43 receivers with 50+ targets. 57 targets and 1 or fewer receiving TDs.",
-   "src": "nl"
-  },
-  {
-   "pid": "2216",
-   "wk": 11,
-   "tone": "up",
-   "text": "0.229 first downs per route run, the best season since 2021 (100+ routes). With Brock Purdy: 1.03 EPA per attempt and a 150.2 passer rating, both 1st.",
-   "src": "nl"
-  },
-  {
-   "pid": "3198",
-   "wk": 11,
-   "tone": "up",
-   "text": "9 catches in 2 games with Jacoby Brissett at quarterback, after 12 in his previous 9.",
-   "src": "nl"
-  },
-  {
-   "pid": "9756",
-   "wk": 11,
-   "tone": "",
-   "text": "Out and facing thumb surgery. Tai Felton is running as Minnesota's No. 2 receiver.",
-   "src": "nl"
-  },
-  {
-   "pid": "13296",
-   "wk": 11,
-   "tone": "up",
-   "text": "2.08 yards per route run, 3rd among rookie receivers.",
-   "src": "nl"
-  },
-  {
-   "pid": "13274",
-   "wk": 11,
-   "tone": "down",
-   "text": "1.08 yards per route run, 40th of 43 receivers with 50+ targets.",
-   "src": "nl"
-  },
-  {
-   "pid": "11560",
-   "wk": 11,
-   "tone": "up",
-   "text": "3rd in EPA per dropback in expected passing situations (+0.33).",
-   "src": "nl"
-  },
-  {
-   "pid": "12501",
-   "wk": 11,
-   "tone": "up",
-   "text": "The league's best man-beater: 3.80 yards per route run vs. man (WR1), 2.27 vs. zone (WR19). The Rams, his Week 12 opponent, play man at the 3rd-highest rate (30%).",
-   "src": "nl"
-  },
-  {
-   "pid": "5995",
-   "wk": 11,
-   "tone": "up",
-   "text": "6.8 yards per touch, 2nd among backs with 50+ touches.",
-   "src": "nl"
-  },
-  {
-   "pid": "9500",
-   "wk": 11,
-   "tone": "up",
-   "text": "56 yards and 5 targets a game in two weeks with Kansas City, on 5.33 yards per route run.",
-   "src": "nl"
-  },
-  {
-   "pid": "1466",
-   "wk": 11,
-   "tone": "up",
-   "text": "On pace for 1,106 receiving yards. Week 11: 7 targets, the Chiefs' high.",
-   "src": "nl"
-  },
-  {
-   "pid": "13301",
-   "wk": 11,
-   "tone": "up",
-   "text": "Breakout game: 11 targets, 9 catches, 121 yards, 16.7 points, with 2 catches for 66 yards on the winning drive.",
-   "src": "nl"
-  },
-  {
-   "pid": "8144",
-   "wk": 11,
-   "tone": "up",
-   "text": "Week 11: 49 routes on 51 dropbacks, the most of any Saint.",
-   "src": "nl"
-  },
-  {
-   "pid": "12514",
-   "wk": 11,
-   "tone": "down",
-   "text": "In 6 games with Baker Mayfield, a 17-game pace of 51 catches, 558 yards, and 3 TDs: 7.3 PPR points a game (WR71). 1.05 yards per route run, 41st of 43.",
-   "src": "nl"
-  },
-  {
-   "pid": "13345",
-   "wk": 11,
-   "tone": "up",
-   "text": "Week 11: 24 carries and 5 targets. J.K. Dobbins and Cody Schrader had 1 carry each.",
-   "src": "nl"
-  },
-  {
-   "pid": "13968",
-   "wk": 11,
-   "tone": "up",
-   "text": "5 field goals in one half in Week 11, the first kicker to do it since 2017.",
-   "src": "nl"
-  },
-  {
-   "pid": "9221",
-   "wk": 11,
-   "tone": "up",
-   "text": "One of four players with 1,500+ scrimmage yards and 15+ scrimmage TDs through 10 games, with Emmitt Smith, Eric Dickerson, and O.J. Simpson.",
-   "src": "nl"
-  },
-  {
-   "pid": "9488",
-   "wk": 11,
-   "tone": "up",
-   "text": "52% of Seattle's receiving yards, the biggest share by one player since 2016. 0.193 first downs per route run, 2nd best since 2021.",
-   "src": "nl"
-  },
-  {
-   "pid": "4984",
-   "wk": 11,
-   "tone": "",
-   "text": "4th in EPA per dropback in expected passing situations (+0.24).",
-   "src": "nl"
-  },
-  {
-   "pid": "7523",
-   "wk": 11,
-   "tone": "up",
-   "text": "5th in EPA per dropback in expected passing situations (+0.22).",
-   "src": "nl"
-  },
-  {
-   "pid": "13276",
-   "wk": 11,
-   "tone": "up",
-   "text": "2.71 yards per route run, best among rookie receivers.",
-   "src": "nl"
-  },
-  {
-   "pid": "11586",
-   "wk": 11,
-   "tone": "",
-   "text": "Leads all backs in EPA per carry for the 2nd straight season. Outscored Kyren Williams in 4 of the last 6 on 10.4 expected fantasy points a game to Kyren's 13.5.",
-   "src": "nl"
-  },
-  {
-   "pid": "13269",
-   "wk": 11,
-   "tone": "up",
-   "text": "28.9 PPR points (QB3) without Brock Bowers in his second career start.",
-   "src": "nl"
-  },
-  {
-   "pid": "8228",
-   "wk": 11,
-   "tone": "up",
-   "text": "6.4 yards per touch, 3rd among backs with 50+ touches.",
-   "src": "nl"
-  },
-  {
-   "pid": "11610",
-   "wk": 11,
-   "tone": "down",
-   "text": "57 targets and 1 or fewer receiving TDs.",
-   "src": "nl"
-  },
-  {
-   "pid": "11834",
-   "wk": 11,
-   "tone": "up",
-   "text": "Week 11: 46 routes on 51 dropbacks, 2nd among Saints.",
-   "src": "nl"
-  },
-  {
-   "pid": "11576",
-   "wk": 11,
-   "tone": "up",
-   "text": "5.0 yards per carry (9th), 48.4% success rate (3rd), 15.6% explosive runs (2nd), and 118 rushing yards over expected.",
-   "src": "nl"
-  },
-  {
-   "pid": "8155",
-   "wk": 11,
-   "tone": "down",
-   "text": "3.4 yards per carry (45th), 39.0% success rate (24th), 7.8% explosive runs (34th), and 31 rushing yards under expected.",
-   "src": "nl"
-  },
-  {
-   "pid": "12518",
-   "wk": 11,
-   "tone": "down",
-   "text": "The only receiver or tight end with 35+ targets under 5 yards per target. Last four games: 22, 1, 44, and 18 yards.",
-   "src": "nl"
-  },
-  {
-   "pid": "11635",
-   "wk": 11,
-   "tone": "up",
-   "text": "Week 11: a 38.1% target share, 4th in the league.",
-   "src": "nl"
-  },
-  {
-   "pid": "8126",
-   "wk": 11,
-   "tone": "down",
-   "text": "1.11 yards per route run, 39th of 43 receivers with 50+ targets.",
-   "src": "nl"
-  },
-  {
    "pid": "11586",
    "wk": 12,
    "tone": "up",
@@ -1148,51 +819,366 @@
    "tone": "up",
    "text": "3 catches, 66 yards, plus 42 rushing. Second only to Emmett Johnson in yards per route run among backs with 50+ carries and 100+ routes.",
    "src": "lr"
+  },
+  {
+   "pid": "9221",
+   "wk": 12,
+   "tone": "up",
+   "text": "On pace for 2,649 scrimmage yards, past the single-season record (Chris Johnson, 2,509). Week 12 was his third 40-point game. 3rd in rushing yards over expected per attempt (+1.37).",
+   "src": "nl"
+  },
+  {
+   "pid": "7594",
+   "wk": 12,
+   "tone": "up",
+   "text": "44 points in Week 12 against a Tampa Bay defense that had allowed opposing backs 9.8 rushing points a game. 6th in rushing yards over expected per attempt (+0.81).",
+   "src": "nl"
+  },
+  {
+   "pid": "11586",
+   "wk": 12,
+   "tone": "up",
+   "text": "Leads all backs with 100+ carries in rushing yards over expected per attempt (+1.42). The first Rams back under Sean McVay with 30+ carries in a game.",
+   "src": "nl"
+  },
+  {
+   "pid": "8151",
+   "wk": 12,
+   "tone": "up",
+   "text": "2nd among backs with 100+ carries in rushing yards over expected per attempt (+1.40).",
+   "src": "nl"
+  },
+  {
+   "pid": "11584",
+   "wk": 12,
+   "tone": "up",
+   "text": "4th among backs with 100+ carries in rushing yards over expected per attempt (+0.97).",
+   "src": "nl"
+  },
+  {
+   "pid": "9509",
+   "wk": 12,
+   "tone": "up",
+   "text": "5th among backs with 100+ carries in rushing yards over expected per attempt (+0.94).",
+   "src": "nl"
+  },
+  {
+   "pid": "5967",
+   "wk": 12,
+   "tone": "up",
+   "text": "RB8 in points a game since Week 8.",
+   "src": "nl"
+  },
+  {
+   "pid": "13279",
+   "wk": 12,
+   "tone": "up",
+   "text": "WR9 in points a game since Week 8. His 145 yards (Week 4) and 141 (Week 12) are the two biggest receiving games by a rookie this season.",
+   "src": "nl"
+  },
+  {
+   "pid": "10219",
+   "wk": 12,
+   "tone": "",
+   "text": "Week 12 without Bhayshul Tuten: 50% of the backfield's opportunities, an 18.2% route share, and 2 of 3 goal-line carries. Ameer Abdullah had 38.5% of the opportunities and the higher route share (27.3%). The first player this season with 3 first-half rushing TDs.",
+   "src": "nl"
+  },
+  {
+   "pid": "9487",
+   "wk": 12,
+   "tone": "down",
+   "text": "Shoulder injury; reportedly could miss multiple weeks.",
+   "src": "nl"
+  },
+  {
+   "pid": "13394",
+   "wk": 12,
+   "tone": "up",
+   "text": "2.26 yards per route run this season, 16th of 90 qualifying receivers.",
+   "src": "nl"
+  },
+  {
+   "pid": "11631",
+   "wk": 12,
+   "tone": "down",
+   "text": "0.82 yards per route run this season, 85th of 90 qualifying receivers. 24 routes on 34 dropbacks in Week 12.",
+   "src": "nl"
+  },
+  {
+   "pid": "9229",
+   "wk": 12,
+   "tone": "up",
+   "text": "In his first start, the Colts scored 30 points (tied for their season high) on 386 yards, their second most.",
+   "src": "nl"
+  },
+  {
+   "pid": "11632",
+   "wk": 12,
+   "tone": "",
+   "text": "330 receiving yards since JJ McCarthy took over in Week 7, 2nd on the Giants behind Malachi Fields (350).",
+   "src": "nl"
+  },
+  {
+   "pid": "8131",
+   "wk": 12,
+   "tone": "",
+   "text": "257 receiving yards since JJ McCarthy took over in Week 7, 3rd on the Giants.",
+   "src": "nl"
+  },
+  {
+   "pid": "13296",
+   "wk": 12,
+   "tone": "down",
+   "text": "3 games with Kyle McCord: 26 targets, 8 catches, 150 yards.",
+   "src": "nl"
+  },
+  {
+   "pid": "12507",
+   "wk": 12,
+   "tone": "up",
+   "text": "In his 3 games with 15+ touches: 99.7 rushing yards a game (RB5), 14.8% explosive runs (RB5), and 18.6 points a game (RB8).",
+   "src": "nl"
+  },
+  {
+   "pid": "12474",
+   "wk": 12,
+   "tone": "down",
+   "text": "Between 7.5 and 12.5 PPR points in each of his last 9 games. Last among backs with 100+ carries in rushing yards over expected per attempt (-0.91), with 134 touches and no 20-yard gain (2nd most).",
+   "src": "nl"
+  },
+  {
+   "pid": "8132",
+   "wk": 12,
+   "tone": "up",
+   "text": "Week 12 after Bam Knight left with a back injury: 91.4% of snaps, a 70% route share, 80% of designed carries, and 85.2% of the backfield's expected fantasy points.",
+   "src": "nl"
+  },
+  {
+   "pid": "7543",
+   "wk": 12,
+   "tone": "",
+   "text": "Share of the backfield's expected fantasy points since his return: 27.7% in Week 10, 40.9% in Week 11, 85.5% in Week 12. 86 touches and no TD, 22 more touches than any other scoreless player.",
+   "src": "nl"
+  },
+  {
+   "pid": "5872",
+   "wk": 12,
+   "tone": "up",
+   "text": "3.17 fantasy points per target, the most in the league.",
+   "src": "nl"
+  },
+  {
+   "pid": "9488",
+   "wk": 12,
+   "tone": "up",
+   "text": "Leads the NFL with 1,345 receiving yards, the most through 11 games in the Super Bowl era, and 11 receiving TDs. 4.41 yards per route run against the blitz, 2nd in the league.",
+   "src": "nl"
+  },
+  {
+   "pid": "6801",
+   "wk": 12,
+   "tone": "up",
+   "text": "2.42 fantasy points per target, tied for 3rd in the league.",
+   "src": "nl"
+  },
+  {
+   "pid": "4217",
+   "wk": 12,
+   "tone": "up",
+   "text": "4.97 yards per route run against the blitz, the most in the league (50+ routes). 0.36 targets per route run, tied for 2nd.",
+   "src": "nl"
+  },
+  {
+   "pid": "7547",
+   "wk": 12,
+   "tone": "up",
+   "text": "0.36 targets per route run, tied for 2nd in the league.",
+   "src": "nl"
+  },
+  {
+   "pid": "7564",
+   "wk": 12,
+   "tone": "",
+   "text": "Last two games: 6 catches, 46 yards, 0.69 yards per route run (102nd), his first two-game stretch under 60 yards. Career without Tee Higgins: 9.5 targets (28.3% share), 6.3 catches, 86 yards, and 0.7 TDs a game.",
+   "src": "nl"
+  },
+  {
+   "pid": "8137",
+   "wk": 12,
+   "tone": "",
+   "text": "On pace for 90 catches, 1,232 yards, and 9 TDs, after 93, 1,429, and 9 in 2025.",
+   "src": "nl"
+  },
+  {
+   "pid": "13276",
+   "wk": 12,
+   "tone": "up",
+   "text": "9th of 121 receivers in yards per route run.",
+   "src": "nl"
+  },
+  {
+   "pid": "8146",
+   "wk": 12,
+   "tone": "",
+   "text": "22nd of 121 receivers in yards per route run.",
+   "src": "nl"
+  },
+  {
+   "pid": "11576",
+   "wk": 12,
+   "tone": "up",
+   "text": "5th of 41 backs in yards after contact per carry.",
+   "src": "nl"
+  },
+  {
+   "pid": "13294",
+   "wk": 12,
+   "tone": "",
+   "text": "Has played more than half the season with Tanner McKee or Joe Milton at quarterback, after missing much of the offseason with a hamstring injury. Jalen Hurts was 30th in yards per attempt (6.1). Milton was QB1 in Week 12 (31.7 points).",
+   "src": "nl"
+  },
+  {
+   "pid": "12512",
+   "wk": 12,
+   "tone": "down",
+   "text": "Tied for 2nd worst among backs with 100+ carries in rushing yards over expected per attempt (-0.83).",
+   "src": "nl"
+  },
+  {
+   "pid": "12527",
+   "wk": 12,
+   "tone": "down",
+   "text": "Tied for 2nd worst among backs with 100+ carries in rushing yards over expected per attempt (-0.83).",
+   "src": "nl"
+  },
+  {
+   "pid": "9224",
+   "wk": 12,
+   "tone": "down",
+   "text": "184 touches without a 20-yard gain, the most in the league, and -0.77 rushing yards over expected per attempt (4th worst). Last four weeks: 54 touches for 224 yards; Samaje Perine has 45 for 243.",
+   "src": "nl"
+  },
+  {
+   "pid": "5892",
+   "wk": 12,
+   "tone": "down",
+   "text": "103 touches without a 20-yard gain, 4th most in the league.",
+   "src": "nl"
+  },
+  {
+   "pid": "13287",
+   "wk": 12,
+   "tone": "down",
+   "text": "87 touches without a 20-yard gain, 5th most in the league.",
+   "src": "nl"
+  },
+  {
+   "pid": "6794",
+   "wk": 12,
+   "tone": "down",
+   "text": "100+ receiving yards in 1 of his last 22 games.",
+   "src": "nl"
+  },
+  {
+   "pid": "12545",
+   "wk": 12,
+   "tone": "down",
+   "text": "2nd most yards lost this season on uncatchable throws to open receivers.",
+   "src": "nl"
+  },
+  {
+   "pid": "1166",
+   "wk": 12,
+   "tone": "down",
+   "text": "3rd most yards lost this season on uncatchable throws to open receivers.",
+   "src": "nl"
+  },
+  {
+   "pid": "421",
+   "wk": 12,
+   "tone": "down",
+   "text": "4th most yards lost this season on uncatchable throws to open receivers.",
+   "src": "nl"
+  },
+  {
+   "pid": "11563",
+   "wk": 12,
+   "tone": "down",
+   "text": "32nd of 32 qualifying quarterbacks in dropback success rate. Last of 220 quarterbacks with 1,500+ career attempts in yards per completion.",
+   "src": "nl"
+  },
+  {
+   "pid": "13345",
+   "wk": 12,
+   "tone": "down",
+   "text": "Since taking over as the lead back in Week 8: 3.51 yards per carry (RB44), 3.6% explosive runs (RB49), and -0.46 rushing yards over expected per attempt. 73.6% of his points have come from TDs and catches; RJ Harvey was the main pass-catching back before his Week 7 injury.",
+   "src": "nl"
+  },
+  {
+   "pid": "12514",
+   "wk": 12,
+   "tone": "down",
+   "text": "With Jalon Daniels: 12.8 points a game and a 31.5% target share. With Baker Mayfield: 8.7 and 19.2%. Mayfield is 31st of 32 in EPA per dropback.",
+   "src": "nl"
+  },
+  {
+   "pid": "4984",
+   "wk": 12,
+   "tone": "down",
+   "text": "7-7 in 14 career December games against playoff teams, 30th of 31 quarterbacks in completion rate in those games. Threw multiple red-zone interceptions in Week 12.",
+   "src": "nl"
+  },
+  {
+   "pid": "7021",
+   "wk": 12,
+   "tone": "down",
+   "text": "67 rushes and none inside the 5-yard line, the most of any back.",
+   "src": "nl"
+  },
+  {
+   "pid": "13286",
+   "wk": 12,
+   "tone": "down",
+   "text": "64 rushes and none inside the 5-yard line, 2nd most of any back.",
+   "src": "nl"
+  },
+  {
+   "pid": "9753",
+   "wk": 12,
+   "tone": "down",
+   "text": "57 rushes and none inside the 5-yard line, 3rd most. 64 touches without a TD.",
+   "src": "nl"
+  },
+  {
+   "pid": "11646",
+   "wk": 12,
+   "tone": "",
+   "text": "62 points in Weeks 1 and 12 combined, and 61.2 in Weeks 2 to 11.",
+   "src": "nl"
+  },
+  {
+   "pid": "9484",
+   "wk": 12,
+   "tone": "down",
+   "text": "2026: 66% catch rate, 6.6 yards per target, and 1.30 yards per route run, down from 73%, 11.1, and 2.66 in 2025. 3 TDs on 3.0 expected, after 13 on 4.6 expected the last two seasons.",
+   "src": "nl"
+  },
+  {
+   "pid": "12533",
+   "wk": 12,
+   "tone": "",
+   "text": "15.7 points in Week 12 on 17 total yards: 1.21 yards per touch, the lowest in any 15-point game in at least 25 years.",
+   "src": "nl"
+  },
+  {
+   "pid": "12526",
+   "wk": 12,
+   "tone": "up",
+   "text": "93 targets, 808 yards, and 4 TDs in 11 games: a 25.1% target share and 12 red-zone targets (10th among receivers). WR13 in total points, with the highest-scoring game by any receiver this season (45.2, Week 4). Caught all 6 targets in Week 12.",
+   "src": "nl"
   }
  ],
  "teams": [
-  {
-   "team": "LAR",
-   "wk": 11,
-   "tone": "",
-   "text": "Defenses put 8+ in the box on 76% of Rams running back runs, the most since 2013, yet the Rams have the lowest stuff rate (9.9%) and 43% of those runs gain 5+ yards. Last six opponents: 22-34-1. Next six: 34-23.",
-   "src": "nl"
-  },
-  {
-   "team": "CIN",
-   "wk": 11,
-   "tone": "up",
-   "text": "Pass rate over expected over the last 5 weeks: +16.9%, 1st by a wide margin (next best +8.4%).",
-   "src": "nl"
-  },
-  {
-   "team": "KC",
-   "wk": 11,
-   "tone": "",
-   "text": "Pass rate over expected over the last 5 weeks: +8.4%, 2nd. Week 11 targets were spread thin: seven players with 4+, nobody above 7.",
-   "src": "nl"
-  },
-  {
-   "team": "NO",
-   "wk": 11,
-   "tone": "",
-   "text": "Pass rate over expected over the last 5 weeks: +5.1%, 3rd.",
-   "src": "nl"
-  },
-  {
-   "team": "GB",
-   "wk": 11,
-   "tone": "",
-   "text": "Pass rate over expected over the last 5 weeks: +4.3%, 5th.",
-   "src": "nl"
-  },
-  {
-   "team": "TEN",
-   "wk": 11,
-   "tone": "up",
-   "text": "Over the last three weeks: 7th in neutral pass rate (was 29th) and 10th in passing yards a game (was 31st). 28.5 points a game over the last month.",
-   "src": "nl"
-  },
   {
    "team": "LAR",
    "wk": 12,
@@ -1241,6 +1227,48 @@
    "tone": "",
    "text": "With Parker Washington out: Jakobi Meyers 88% route share and 27% target share; Brian Thomas Jr. and Josh Cameron 70% each.",
    "src": "lr"
+  },
+  {
+   "team": "CAR",
+   "wk": 12,
+   "tone": "up",
+   "text": "Brad Idzik's offense is 7th in pass rate over expected, 4th when in multi-tight end sets, 3rd in RPO rate, and 5th in play action. Week 12 at Tampa Bay was the 3rd best yards-per-play game by any team this season.",
+   "src": "nl"
+  },
+  {
+   "team": "TEN",
+   "wk": 12,
+   "tone": "up",
+   "text": "Since Week 8: 2nd in success rate, 9th in EPA per play, and 1st in neutral-situation pace. Cam Ward is QB5 in points a game. The defense is 31st in yards per play allowed and has given up 37 to 51 points in each of its last four games.",
+   "src": "nl"
+  },
+  {
+   "team": "NYJ",
+   "wk": 12,
+   "tone": "",
+   "text": "13th in opponent-adjusted offensive EPA per play, 26th on defense.",
+   "src": "nl"
+  },
+  {
+   "team": "DAL",
+   "wk": 12,
+   "tone": "",
+   "text": "Receivers have 152 catches (tied for the most allowed), 2,124 yards (2nd most), and 15 TDs (tied for the most) against the defense.",
+   "src": "nl"
+  },
+  {
+   "team": "MIN",
+   "wk": 12,
+   "tone": "",
+   "text": "The defense has allowed the 3rd fewest PPR points to receivers.",
+   "src": "nl"
+  },
+  {
+   "team": "NO",
+   "wk": 12,
+   "tone": "",
+   "text": "The defense has allowed the 5th fewest PPR points to receivers.",
+   "src": "nl"
   }
  ]
 }

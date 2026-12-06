@@ -156,5 +156,5 @@ The commissioner sends the export JSON (or uses the drop zone), the Reddit trade
 
 ## Open items
 - **Thread for later:** Benton sent a long screenshot of a text thread on Nov 9 and said it is for later. It is saved at `app/inbox/2026-11-09-thread-for-later.jpg`. Ask what he wants done with it before acting.
-- **Gleanings:** live with the Week 11 Late-Round dump (42 notes, loaded Nov 24) and the Nov 25 newsletter (47 player notes, 6 team notes). Rosters come from the latest scored week, as in the app.
+- **Gleanings:** Week 12 notes from Late-Round, Pitcher List, and The Endzone View (Dec 1), plus The FF Newsletter of Dec 3 (`nl`, Dec 5). Rosters come from the latest scored week, as in the app.
 - No 2026 trade has involved three or more teams, so multi-team scoring has only been tested on a made-up trade.
