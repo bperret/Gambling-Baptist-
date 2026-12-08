@@ -53,6 +53,7 @@ The commissioner sends the export JSON (or uses the drop zone), the Reddit trade
    - `wk` is the last game week the line covers.
    - Two more feeds since Dec 1: `pl` = Pitcher List "What We Saw Roundup" (football.pitcherlist.com; the roundup page lists one `?series_post=` page per game, readable with WebFetch) and `ez` = The Endzone View Sunday recap (text Benton pastes). Same rules. Copy `tools/notes_2026_w12.py` for a new week; it replaces `lr`, `pl`, and `ez` together and keeps `nl`.
 6. Run the checks, run `build.py --publish`, publish, and commit.
+7. **Scoring a week before Sleeper does (Dec 7):** when Benton says the scores are final but the export still shows the week as `live` (`last_scored_leg` one behind), copy `live.rows` into `matchups[week]`, set `last_scored_leg`, drop that week from `schedule`, and mark `scoredFromLive`. Stat lines and usage for that week arrive only with the next export, so the Book of Numbers shows no absences that week until then.
 
 ## Model settings (do not change without being asked)
 - **Trade value blend (Benton's rule, updated Nov 4):** FantasyPros ECR and the Reddit Market Adjusted chart (u/PeakedinHighSkool) at equal weight. Reddit replaced RotoBaller, Kyle Menton, and Fantasy Spew in Week 9. Equal shares still apply: a source with no file this week takes no weight, and the rest split it evenly.
