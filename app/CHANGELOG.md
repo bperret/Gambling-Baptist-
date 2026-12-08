@@ -11,7 +11,10 @@ History before Nov 18, 2026 was not logged here; see `git log` on `app-source` a
 - Those two publishes edited the live page directly; synced to `src/` here.
 - Week 13 final export loaded by Benton (drop zone, 10:42 PM). Sleeper still reports Week 12 as the last scored week, so Week 13 sits in `live` until Sleeper scores it; the Recap, standings, and Book of Numbers pick it up from the next export after that.
 - `hurt.json` refreshed through Week 13 (317 player flags that week).
-- Did You Know rotated (`dykBump` 35, 36 from the direct publishes; `DYK_SEED` 74).
+- **Week 13 scored from the final live block (Benton: "the scores are final"):** copied `live.rows` into `matchups["13"]`, set `last_scored_leg` 13, dropped Week 13 from `schedule`, and marked it with `scoredFromLive`. Standings, Recap, sermon, playoff odds, Power Rankings, and the Book of Numbers now run through Week 13. Sleeper's Week 13 usage and stat lines (`projections.act`, `usage`) are not in the export yet, so Week 13 absences in the Book of Numbers count as none, and player curves stop at Week 12, until the next export replaces the file. Stat corrections land then too.
+- `checks/book_recheck.py` reads a week with no stat lines as empty instead of failing.
+- Checks run: tiles, sermon, trends (recheck 82/82), pews plus exodus_recheck, land, revelation, engine_check, book (recheck through Week 13), views, plans plus gates; a real-data Vigil and Recap load at Monday 11:15 PM and Tuesday 9 AM had no errors. `vigil_fixture.py` needs Week 13 stat lines and was skipped; Vigil code is unchanged.
+- Did You Know rotated (`dykBump` 35, 36 from the direct publishes; `DYK_SEED` 74, then 75).
 
 ## 2026-12-05
 - **Draft grades on points after the deadline (Benton):** once trades close, the current season's Draft Grades use points per game by position rank (the past-season method) instead of the locked trade values, with a note saying so. Sleeper injury status still marks "among thorns." New "Why these grades differ from the Book of Numbers" explainer on the 2026 draft page, linking to it. Before the deadline nothing changes. Did You Know rotated (`DYK_SEED` 73).

@@ -35,7 +35,7 @@ def missed(w,p):
 ppg={}
 def PPG(p):
   if p not in ppg:
-    g=[act[str(w)].get(p,0) for w in weeks if played(w,p)];ppg[p]=sum(g)/len(g) if g else 0
+    g=[act.get(str(w),{}).get(p,0) for w in weeks if played(w,p)];ppg[p]=sum(g)/len(g) if g else 0
   return ppg[p]
 def share(w,p): v=u(w,p); return v[iS]/v[iT] if v and v[iG] and v[iT] else None
 us={}
@@ -48,7 +48,7 @@ def le(w,p):
   if x is None or pos(p) in ('DEF','K') or usual(p)<.4 or x>=.6*usual(p): return 0
   return 1-x/usual(p) if ((w,p) in hurt or (w+1,p) in hurt or missed(w+1,p)) else 0
 def healthy(w,p,w0):
-  a=act[str(w)].get(p,0)
+  a=act.get(str(w),{}).get(p,0)
   if w0<w and all(missed(x,p) for x in range(w0,w+1)): return a
   if w0==w and w>weeks[0] and missed(w,p) and missed(w-1,p): return a
   if missed(w,p) and PPG(p)>0: return PPG(p)
