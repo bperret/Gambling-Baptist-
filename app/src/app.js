@@ -1,5 +1,5 @@
 
-const DYK_SEED = 73;
+const DYK_SEED = 74;
 // 2026 NFL regular season, weeks 1 to 17, away@home (nflverse schedule; Rams as LAR to match Sleeper). Exodus reads opponents from here.
 const NFL26 = {"1":"NE@SEA SF@LAR CHI@CAR TB@CIN NO@DET BUF@HOU BAL@IND CLE@JAX ATL@PIT NYJ@TEN ARI@LAC MIA@LV GB@MIN WAS@PHI DAL@NYG DEN@KC","2":"DET@BUF CAR@ATL NO@BAL MIN@CHI CIN@HOU PIT@NE GB@NYJ CLE@TB PHI@TEN JAX@DEN LV@LAC SEA@ARI WAS@DAL MIA@SF IND@KC NYG@LAR","3":"ATL@GB LAC@BUF CAR@CLE NYJ@DET HOU@IND NE@JAX KC@MIA TEN@NYG CIN@PIT SEA@WAS ARI@SF MIN@TB BAL@DAL LV@NO LAR@DEN PHI@CHI","4":"PIT@CLE IND@WAS TEN@BAL NE@BUF NYJ@CHI JAX@CIN DAL@HOU ARI@NYG LAR@PHI GB@TB MIA@MIN KC@LV LAC@SEA DEN@SF DET@CAR ATL@NO","5":"TB@DAL PHI@JAX CHI@GB CIN@MIA LV@NE MIN@NO CLE@NYJ IND@PIT HOU@TEN NYG@WAS DEN@LAC DET@ARI SF@SEA BAL@ATL BUF@LAR","6":"SEA@DEN HOU@JAX CHI@ATL BAL@CLE TEN@IND NYJ@NE NO@NYG CAR@PHI PIT@TB ARI@LAR LAC@KC BUF@LV DAL@GB WAS@SF","7":"NE@CHI PIT@NO SF@ATL CIN@BAL TB@CAR NYG@HOU IND@MIN MIA@NYJ CLE@TEN DEN@ARI GB@DET LAR@LV KC@SEA DAL@PHI","8":"CAR@GB BAL@BUF TEN@CIN ARI@DAL MIN@DET IND@JAX LV@NYJ CLE@PIT ATL@TB LAC@LAR KC@DEN NE@MIA PHI@WAS CHI@SEA","9":"JAX@BAL CIN@ATL DEN@CAR DAL@IND NYJ@KC DET@MIA CLE@NO NYG@PHI LAR@WAS HOU@LAC GB@NE ARI@SEA LV@SF TB@CHI BUF@MIN","10":"WAS@NYG NE@DET KC@ATL HOU@CLE MIN@GB MIA@IND CAR@NO BUF@NYJ JAX@TEN LAR@ARI SEA@LV SF@DAL PIT@CIN LAC@BAL","11":"IND@HOU MIA@BUF BAL@CAR NO@CHI TEN@DAL TB@DET ARI@KC JAX@NYG NYJ@LAC LV@DEN PIT@PHI MIN@SF CIN@WAS","12":"GB@LAR CHI@DET PHI@DAL KC@BUF DEN@PIT NO@CIN BAL@HOU NYG@IND TEN@JAX NYJ@MIA ATL@MIN NE@LAC WAS@ARI SEA@SF LV@CLE CAR@TB","13":"KC@LAR DET@ATL JAX@CHI CIN@CLE GB@NO SF@NYG LAC@TB WAS@TEN PHI@ARI MIA@DEN CAR@MIN BUF@NE HOU@PIT DAL@SEA","14":"MIN@NE TB@BAL NO@CAR ATL@CLE TEN@DET CHI@MIA DEN@NYJ IND@PHI HOU@WAS LAC@LV KC@CIN NYG@SEA LAR@SF BUF@GB PIT@JAX","15":"SF@LAC SEA@PHI CHI@BUF CIN@CAR MIA@GB JAX@HOU CLE@NYG BAL@PIT NO@TB IND@TEN ATL@WAS NYJ@ARI DAL@LAR DEN@LV DET@MIN NE@KC","16":"HOU@PHI GB@CHI BUF@DEN LAR@SEA TB@ATL CLE@BAL CIN@IND LAC@MIA WAS@MIN ARI@NO NE@NYJ CAR@PIT TEN@LV SF@KC JAX@DAL NYG@DET","17":"BAL@CIN NO@ATL SEA@CAR IND@CLE NYG@DAL WAS@JAX KC@LAC BUF@MIA DEN@NE MIN@NYJ LAR@TB PIT@TEN LV@ARI DET@CHI PHI@SF HOU@GB"};
 // League model built from the export file. Pure functions, no DOM.
@@ -4109,21 +4109,34 @@ function wTeam(W, tm) {
   // Everyone else on the prayer list counts as healthy. Reviewed with Benton at every trade value update.
   // Nov 20: Benton set a call for every rostered injured player (hard return week, no random draw before it); Puka moved to out for the season.
   // Dec 5: Benton's review: Robinson, A.J. Brown out for the season; Goedert 15, Tuten 14, Loveland 15, Aiyuk 14, Henderson 16, Adams 16; Purdy and Watson back Week 13.
-  const EX_CALLS = { "2026": { "9493": { back: 99, set: "Nov 20" }, "4881": { back: 99, set: "Nov 17" }, "9226": { back: 99, set: "Nov 17" }, "12529": { back: 16, set: "Dec 5" }, "11564": { back: 99, set: "Nov 18" },
-    "8151": { back: 13, set: "Dec 1" }, "2133": { back: 16, set: "Dec 5" }, "5850": { back: 13, set: "Dec 1" }, "8126": { back: 99, set: "Dec 5" }, "12489": { back: 13, set: "Nov 20" },
-    "10236": { back: 12, set: "Nov 20" }, "13287": { back: 14, set: "Dec 1" }, "12533": { back: 11, set: "Nov 20" }, "13276": { back: 13, set: "Dec 1" }, "5859": { back: 99, set: "Dec 5" },
-    "9756": { back: 14, set: "Nov 20" }, "6803": { back: 14, set: "Dec 5" }, "13424": { back: 13, set: "Nov 20" },
-    "11604": { back: 13, set: "Dec 1" },
-    "8183": { back: 13, set: "Dec 5" },
-    "9487": { back: 15, set: "Nov 28" },
-    "12517": { back: 15, set: "Dec 5" },
-    "8167": { back: 13, set: "Dec 5" },
+  // Dec 7: Benton's review: Adams, Dowdle, Gainwell out for the season; Loveland 16; Tuten, Love, Daniels, Deebo 15; Higgins, Skattebo 14.
+  // Dec 7: scrubbed spent calls for players who returned (Purdy, Watson, Jacobs, Walker, Harvey, Croskey-Merritt, Kincaid, Addison, Boston).
+  const EX_CALLS = { "2026": {
+    "2133": { back: 99, set: "Dec 7" },
+    "4881": { back: 99, set: "Nov 17" },
     "5022": { back: 15, set: "Dec 5" },
-    "12490": { back: 14, set: "Dec 5" },
-    "6801": { back: 13, set: "Dec 1" },
-    "11610": { back: 99, set: "Dec 1" },
+    "5859": { back: 99, set: "Dec 5" },
+    "5872": { back: 15, set: "Dec 7" },
+    "6801": { back: 14, set: "Dec 7" },
+    "6803": { back: 14, set: "Dec 5" },
+    "7021": { back: 99, set: "Dec 7" },
+    "7567": { back: 99, set: "Dec 7" },
+    "8126": { back: 99, set: "Dec 5" },
+    "9226": { back: 99, set: "Nov 17" },
     "9480": { back: 14, set: "Dec 1" },
-    "13346": { back: 14, set: "Dec 1" } } };
+    "9487": { back: 15, set: "Nov 28" },
+    "9493": { back: 99, set: "Nov 20" },
+    "11564": { back: 99, set: "Nov 18" },
+    "11566": { back: 15, set: "Dec 7" },
+    "11604": { back: 13, set: "Dec 1" },
+    "11610": { back: 99, set: "Dec 1" },
+    "12481": { back: 14, set: "Dec 7" },
+    "12490": { back: 15, set: "Dec 7" },
+    "12517": { back: 16, set: "Dec 7" },
+    "12529": { back: 16, set: "Dec 5" },
+    "13276": { back: 13, set: "Dec 1" },
+    "13287": { back: 15, set: "Dec 7" },
+    "13424": { back: 13, set: "Nov 20" } } };
   // Teammate context (Benton, Nov 17): a teammate with 18%+ of his team's targets and carries (or a starting QB with a call) changes a player's number,
   // using the player's 2026 average with or without him, pulled to his season average by 4 games, held to 0.6x to 1.6x.
   const EX_SHARE = 0.18, EX_KC = 4, EX_CTX = [0.6, 1.6];

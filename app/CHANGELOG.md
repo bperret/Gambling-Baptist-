@@ -3,6 +3,16 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-12-07
+- Pre-MNF export loaded by Benton (drop zone, 4:12 PM); Monday Night Vigil open.
+- **Commissioner's calls (Benton's review):** Davante Adams, Rico Dowdle, Kenny Gainwell out for the season; Loveland 16; Tuten, Jeremiyah Love, Jayden Daniels, Deebo Samuel 15; Tee Higgins, Cam Skattebo 14. Bowers, Omar Cooper Jr., Strange, Aiyuk not addressed (calls spent, count as healthy with the tag).
+- Scrubbed spent calls for players who returned in Week 13: Purdy, Watson, Jacobs, Walker, Harvey, Croskey-Merritt, Kincaid, Addison, Boston. `EX_CALLS` now one entry a line, 25 entries.
+- Fix: the first Dec 7 publish (edited live, not built from `src/`) nested the five new calls inside Boston's entry, so the engine missed them for about 3 minutes. Republished flat and verified by evaluating `EX_CALLS` from both page copies.
+- Those two publishes edited the live page directly; synced to `src/` here.
+- Week 13 final export loaded by Benton (drop zone, 10:42 PM). Sleeper still reports Week 12 as the last scored week, so Week 13 sits in `live` until Sleeper scores it; the Recap, standings, and Book of Numbers pick it up from the next export after that.
+- `hurt.json` refreshed through Week 13 (317 player flags that week).
+- Did You Know rotated (`dykBump` 35, 36 from the direct publishes; `DYK_SEED` 74).
+
 ## 2026-12-05
 - **Draft grades on points after the deadline (Benton):** once trades close, the current season's Draft Grades use points per game by position rank (the past-season method) instead of the locked trade values, with a note saying so. Sleeper injury status still marks "among thorns." New "Why these grades differ from the Book of Numbers" explainer on the 2026 draft page, linking to it. Before the deadline nothing changes. Did You Know rotated (`DYK_SEED` 73).
 - Synced the live page from another session's publish: Benton's Dec 5 commissioner's calls (Robinson and A.J. Brown out for the season; Goedert 15, Tuten 14, Loveland 15, Aiyuk 14, Henderson 16, Adams 16; Purdy and Watson back Week 13) and `DYK_SEED` 71. That session did not commit; this one did.
