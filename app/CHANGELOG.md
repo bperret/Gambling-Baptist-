@@ -3,6 +3,12 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-12-10
+- **Gleanings:** Late-Round Week 13 data dump (JJ Zachariason, Dec 7; PDF from Benton) replaces the Week 12 `lr` lines: 83 player notes and 10 team notes (LAR, CIN, TEN, WAS, NO, SF, MIA, PHI, NE, PIT). `tools/lr_2026_w13.py` replaces `lr` only; the Week 12 `pl` and `ez` lines stay until new editions arrive.
+- **Gleanings:** The FF Newsletter of Dec 10 (games through Week 13; PDF from Benton) replaces the Dec 3 issue: 54 player notes and 7 team notes (KC, CIN, HOU, CLE, MIN, PIT, LAC). Facts already in the Late-Round notes were left out. Skipped: Waiver Weapons advice (kept Mendoza's facts), the Browns defense waiver note, the Week 14 matchup table, injury-status commentary, highlight clips, and trivia. `tools/nl_2026_w14.py`.
+- Benton also re-sent the Dec 3 newsletter PDF; it was already loaded on Dec 5, so nothing changed for it.
+- Checks run: glean (all scopes, both themes, 3 widths), views. Did You Know rotated (`DYK_SEED` 76).
+
 ## 2026-12-07
 - Pre-MNF export loaded by Benton (drop zone, 4:12 PM); Monday Night Vigil open.
 - **Commissioner's calls (Benton's review):** Davante Adams, Rico Dowdle, Kenny Gainwell out for the season; Loveland 16; Tuten, Jeremiyah Love, Jayden Daniels, Deebo Samuel 15; Tee Higgins, Cam Skattebo 14. Bowers, Omar Cooper Jr., Strange, Aiyuk not addressed (calls spent, count as healthy with the tag).

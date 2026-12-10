@@ -157,5 +157,5 @@ The commissioner sends the export JSON (or uses the drop zone), the Reddit trade
 
 ## Open items
 - **Thread for later:** Benton sent a long screenshot of a text thread on Nov 9 and said it is for later. It is saved at `app/inbox/2026-11-09-thread-for-later.jpg`. Ask what he wants done with it before acting.
-- **Gleanings:** Week 12 notes from Late-Round, Pitcher List, and The Endzone View (Dec 1), plus The FF Newsletter of Dec 3 (`nl`, Dec 5). Rosters come from the latest scored week, as in the app.
+- **Gleanings:** Late-Round Week 13 (`lr`, Dec 10), The FF Newsletter of Dec 10 (`nl`, Dec 10), and Week 12 Pitcher List and Endzone View (`pl`, `ez`, Dec 1; stale until new editions arrive). Rosters come from the latest scored week, as in the app. To load only one feed, use a script that replaces that one `src` (`tools/lr_2026_w13.py`, `tools/nl_2026_w14.py`); `notes_2026_w12.py` replaces `lr`, `pl`, and `ez` together.
 - No 2026 trade has involved three or more teams, so multi-team scoring has only been tested on a made-up trade.
