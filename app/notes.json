@@ -2,230 +2,6 @@
  "season": "2026",
  "items": [
   {
-   "pid": "8167",
-   "wk": 12,
-   "tone": "",
-   "text": "4 catches, 65 yards, 1 TD before leaving at the end of the first half with a concussion.",
-   "src": "pl"
-  },
-  {
-   "pid": "12534",
-   "wk": 12,
-   "tone": "",
-   "text": "Managing turf toe: 8 carries, 15 yards, 2 TDs.",
-   "src": "pl"
-  },
-  {
-   "pid": "11560",
-   "wk": 12,
-   "tone": "up",
-   "text": "30 of 44, 345 yards, 2 TDs, no interceptions; 15 rushing yards and a 2-point run.",
-   "src": "pl"
-  },
-  {
-   "pid": "7547",
-   "wk": 12,
-   "tone": "up",
-   "text": "7 catches, 146 yards on 10 targets.",
-   "src": "pl"
-  },
-  {
-   "pid": "3294",
-   "wk": 12,
-   "tone": "up",
-   "text": "291 passing yards, 2 TDs, plus a rushing TD.",
-   "src": "pl"
-  },
-  {
-   "pid": "4866",
-   "wk": 12,
-   "tone": "down",
-   "text": "5 carries, 7 yards before leaving early in the first half.",
-   "src": "pl"
-  },
-  {
-   "pid": "13294",
-   "wk": 12,
-   "tone": "up",
-   "text": "Most snaps and routes among Eagles receivers: 5 catches, 51 yards, 1 TD.",
-   "src": "pl"
-  },
-  {
-   "pid": "4046",
-   "wk": 12,
-   "tone": "down",
-   "text": "16 of 29, 174 yards, no TDs; fumbled twice (both recovered).",
-   "src": "pl"
-  },
-  {
-   "pid": "4983",
-   "wk": 12,
-   "tone": "down",
-   "text": "2 catches, 15 yards on 6 targets.",
-   "src": "pl"
-  },
-  {
-   "pid": "8134",
-   "wk": 12,
-   "tone": "",
-   "text": "3 catches, 33 yards on 6 targets.",
-   "src": "pl"
-  },
-  {
-   "pid": "12492",
-   "wk": 12,
-   "tone": "",
-   "text": "4 catches, 42 yards on 7 targets.",
-   "src": "pl"
-  },
-  {
-   "pid": "7021",
-   "wk": 12,
-   "tone": "",
-   "text": "11 carries, 71 yards, and a lost fumble.",
-   "src": "pl"
-  },
-  {
-   "pid": "5846",
-   "wk": 12,
-   "tone": "",
-   "text": "3 catches, 36 yards, 1 TD on 4 targets.",
-   "src": "pl"
-  },
-  {
-   "pid": "5012",
-   "wk": 12,
-   "tone": "",
-   "text": "2 catches, 20 yards on 3 targets.",
-   "src": "pl"
-  },
-  {
-   "pid": "7569",
-   "wk": 12,
-   "tone": "up",
-   "text": "6 catches, 102 yards on 8 targets; four catches on third down, all first downs.",
-   "src": "pl"
-  },
-  {
-   "pid": "4147",
-   "wk": 12,
-   "tone": "up",
-   "text": "14 carries, 64 yards; took all the short-yardage carries and more goal-line work than Chase Brown.",
-   "src": "pl"
-  },
-  {
-   "pid": "8144",
-   "wk": 12,
-   "tone": "up",
-   "text": "7 catches, 129 yards on 11 targets: back-to-back weeks with double-digit targets and 100+ yards.",
-   "src": "pl"
-  },
-  {
-   "pid": "11834",
-   "wk": 12,
-   "tone": "up",
-   "text": "3 catches, 27 yards, 1 TD on 8 targets.",
-   "src": "pl"
-  },
-  {
-   "pid": "11632",
-   "wk": 12,
-   "tone": "",
-   "text": "4 catches, 77 yards on 6 targets, including a 56-yard screen.",
-   "src": "pl"
-  },
-  {
-   "pid": "11565",
-   "wk": 12,
-   "tone": "",
-   "text": "13 of 22, 268 yards, 1 TD, 1 INT.",
-   "src": "pl"
-  },
-  {
-   "pid": "4199",
-   "wk": 12,
-   "tone": "up",
-   "text": "9 carries, 40 yards, 1 TD: a rushing TD in every game with Kirk Cousins. Ran more routes than Mason (10 to 7).",
-   "src": "pl"
-  },
-  {
-   "pid": "6794",
-   "wk": 12,
-   "tone": "",
-   "text": "13 targets, 8 catches, 74 yards; a TD catch was called back for holding. 35 targets in three games with Cousins.",
-   "src": "pl"
-  },
-  {
-   "pid": "7553",
-   "wk": 12,
-   "tone": "down",
-   "text": "3 catches, 19 yards; no TD in four games.",
-   "src": "ez"
-  },
-  {
-   "pid": "9487",
-   "wk": 12,
-   "tone": "",
-   "text": "A late scratch with a shoulder injury from practice.",
-   "src": "ez"
-  },
-  {
-   "pid": "7523",
-   "wk": 12,
-   "tone": "",
-   "text": "25 of 31, 258 yards, plus a rushing TD.",
-   "src": "pl"
-  },
-  {
-   "pid": "3214",
-   "wk": 12,
-   "tone": "down",
-   "text": "5 catches, 38 yards, tied for the team lead with 5 targets; no TD in five games. Rookie Eli Raridon led the team in receiving yards.",
-   "src": "pl"
-  },
-  {
-   "pid": "11635",
-   "wk": 12,
-   "tone": "down",
-   "text": "2 catches, 38 yards on 6 targets with backup DJ Uiagalelei starting for an injured Justin Herbert.",
-   "src": "pl"
-  },
-  {
-   "pid": "8132",
-   "wk": 12,
-   "tone": "up",
-   "text": "21 carries, 83 yards, plus a receiving TD; took 12 of 14 carries after Bam Knight hurt his back.",
-   "src": "pl"
-  },
-  {
-   "pid": "4943",
-   "wk": 12,
-   "tone": "down",
-   "text": "Sacked 9 times: 211 yards, 2 TDs, 2 INTs.",
-   "src": "pl"
-  },
-  {
-   "pid": "9753",
-   "wk": 12,
-   "tone": "",
-   "text": "15 carries, 58 yards, 3 catches; left briefly with a shoulder injury and came back.",
-   "src": "pl"
-  },
-  {
-   "pid": "5872",
-   "wk": 12,
-   "tone": "",
-   "text": "6 catches, 87 yards on 8 targets, plus 22 rushing; left late with a shoulder injury.",
-   "src": "pl"
-  },
-  {
-   "pid": "13269",
-   "wk": 12,
-   "tone": "",
-   "text": "11 of 15, 174 yards, 1 TD; sacked 6 times.",
-   "src": "pl"
-  },
-  {
    "pid": "8151",
    "wk": 13,
    "tone": "",
@@ -1183,16 +959,737 @@
    "tone": "up",
    "text": "Week 13: 63.2% of the backfield's carries, a 23.8% route share, and 33.3% of red-zone snaps.",
    "src": "nl"
+  },
+  {
+   "pid": "4046",
+   "wk": 13,
+   "tone": "",
+   "text": "28 of 43, 315 yards, 2 INTs, both on throws under heavy pressure; 26 rushing yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "8151",
+   "wk": 13,
+   "tone": "",
+   "text": "Back from a groin injury that cost him three weeks: 20 carries, 60 yards, 1 TD; 3 catches, 40 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "13337",
+   "wk": 13,
+   "tone": "",
+   "text": "1 carry for -2 yards; 3 catches, 32 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "9500",
+   "wk": 13,
+   "tone": "up",
+   "text": "8 catches on 10 targets for 86 yards, season highs in catches and yards and the team lead in all three. Stayed in after a big early hit.",
+   "src": "pl"
+  },
+  {
+   "pid": "10229",
+   "wk": 13,
+   "tone": "",
+   "text": "4 catches on 7 targets, 52 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "1466",
+   "wk": 13,
+   "tone": "down",
+   "text": "3 catches on 7 targets for 14 yards, his season low, with a drop. Caught the 2-point conversion.",
+   "src": "pl"
+  },
+  {
+   "pid": "421",
+   "wk": 13,
+   "tone": "down",
+   "text": "14 of 22, 126 yards, 1 TD. Hurt his throwing shoulder on a second-quarter hit and played on. No 250-yard game since Week 6.",
+   "src": "pl"
+  },
+  {
+   "pid": "11586",
+   "wk": 13,
+   "tone": "up",
+   "text": "19 carries, 107 yards (5.6 a carry), his third straight 100-yard rushing game, with a 45-yard run.",
+   "src": "pl"
+  },
+  {
+   "pid": "8150",
+   "wk": 13,
+   "tone": "down",
+   "text": "4 carries, 14 yards; 2 catches, 1 yard.",
+   "src": "pl"
+  },
+  {
+   "pid": "12718",
+   "wk": 13,
+   "tone": "",
+   "text": "3 catches on 4 targets, 33 yards; one target after halftime.",
+   "src": "pl"
+  },
+  {
+   "pid": "3163",
+   "wk": 13,
+   "tone": "",
+   "text": "19 of 29, 258 yards, 1 TD without Penei Sewell; sacked for a safety on the first drive.",
+   "src": "pl"
+  },
+  {
+   "pid": "9221",
+   "wk": 13,
+   "tone": "down",
+   "text": "17 carries, 34 yards, 1 TD; 5 catches, 91 yards. Carted off with an ankle injury in the fourth quarter, then returned to the sideline.",
+   "src": "pl"
+  },
+  {
+   "pid": "7547",
+   "wk": 13,
+   "tone": "",
+   "text": "6 catches on 9 targets, 61 yards, with an early drop.",
+   "src": "pl"
+  },
+  {
+   "pid": "9509",
+   "wk": 13,
+   "tone": "down",
+   "text": "15 carries for 18 yards; 6 catches on 11 targets for 74 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "8112",
+   "wk": 13,
+   "tone": "up",
+   "text": "8 catches on 11 targets, 88 yards, 1 TD, with Andy Dalton at quarterback after Michael Penix's first-drive shoulder injury.",
+   "src": "pl"
+  },
+  {
+   "pid": "7553",
+   "wk": 13,
+   "tone": "down",
+   "text": "3 catches on 6 targets, 44 yards; dropped a wide-open TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "7523",
+   "wk": 13,
+   "tone": "down",
+   "text": "18 of 38, 149 yards, 3 INTs; 46 rushing yards and a TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "10219",
+   "wk": 13,
+   "tone": "down",
+   "text": "7 carries, 17 yards on 18 snaps, a week after his 3 TDs.",
+   "src": "ez"
+  },
+  {
+   "pid": "2359",
+   "wk": 13,
+   "tone": "",
+   "text": "28 of 43 early-down snaps; LeQuint Allen Jr. took many third downs. 7 carries, 17 yards; 2 catches, 18 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "5947",
+   "wk": 13,
+   "tone": "up",
+   "text": "9 catches for 83 yards on his 15 targets, with Parker Washington out again.",
+   "src": "pl"
+  },
+  {
+   "pid": "13394",
+   "wk": 13,
+   "tone": "down",
+   "text": "2 catches on 6 targets, 15 yards, while on the field for nearly every snap.",
+   "src": "pl"
+  },
+  {
+   "pid": "9487",
+   "wk": 13,
+   "tone": "down",
+   "text": "Missed Week 13.",
+   "src": "pl"
+  },
+  {
+   "pid": "9480",
+   "wk": 13,
+   "tone": "",
+   "text": "Missed Week 13; Nate Boerkircher played 45 snaps as the lead tight end.",
+   "src": "pl"
+  },
+  {
+   "pid": "11560",
+   "wk": 13,
+   "tone": "up",
+   "text": "17 of 34, 234 yards, 3 TDs, no turnovers in bad weather.",
+   "src": "pl"
+  },
+  {
+   "pid": "6790",
+   "wk": 13,
+   "tone": "down",
+   "text": "12 carries, 35 yards (3.0 a carry) and 1 target in the weather.",
+   "src": "pl"
+  },
+  {
+   "pid": "12534",
+   "wk": 13,
+   "tone": "up",
+   "text": "12 carries, 55 yards, matching Swift's carry total; 1 catch, 13 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "11620",
+   "wk": 13,
+   "tone": "up",
+   "text": "5 catches on 7 targets, 129 yards, 2 TDs. Since Colston Loveland's injury: 11 catches on 16 targets, 216 yards, 4 TDs.",
+   "src": "pl"
+  },
+  {
+   "pid": "12519",
+   "wk": 13,
+   "tone": "",
+   "text": "5 catches on 6 targets, 35 yards, on 33 snaps.",
+   "src": "pl"
+  },
+  {
+   "pid": "13322",
+   "wk": 13,
+   "tone": "down",
+   "text": "50 snaps but 19 routes; no catch on 2 targets. Stephen Carlson ran 17 routes on 37 snaps and drew 4 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "6770",
+   "wk": 13,
+   "tone": "down",
+   "text": "24 of 46, 306 yards, 1 INT, and no TD pass for the first time this season, under frequent pressure.",
+   "src": "ez"
+  },
+  {
+   "pid": "7564",
+   "wk": 13,
+   "tone": "up",
+   "text": "12 catches on 23 targets, 172 yards; a TD was knocked loose in the end zone.",
+   "src": "pl"
+  },
+  {
+   "pid": "9224",
+   "wk": 13,
+   "tone": "down",
+   "text": "8 touches, his season low: 4 carries, 26 yards; 4 catches, 37 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "4147",
+   "wk": 13,
+   "tone": "up",
+   "text": "7 carries, 17 yards, and a 4-yard TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "4993",
+   "wk": 13,
+   "tone": "down",
+   "text": "1 catch, 14 yards, with routes on 17 of 19 snaps. No TD since Week 8, and over 12 yards once in that span.",
+   "src": "ez"
+  },
+  {
+   "pid": "12512",
+   "wk": 13,
+   "tone": "",
+   "text": "12 carries, 57 yards; 2 catches, 27 yards on 36 snaps, mostly early downs.",
+   "src": "pl"
+  },
+  {
+   "pid": "12469",
+   "wk": 13,
+   "tone": "",
+   "text": "4 carries, 25 yards, and a 17-yard TD on 18 snaps, mostly third downs.",
+   "src": "pl"
+  },
+  {
+   "pid": "13298",
+   "wk": 13,
+   "tone": "up",
+   "text": "3 catches, 84 yards, and a 66-yard TD; a second TD was wiped out by a penalty.",
+   "src": "pl"
+  },
+  {
+   "pid": "13346",
+   "wk": 13,
+   "tone": "down",
+   "text": "1 catch, 19 yards on just under half the snaps, his lowest share of the season. He did not look fully healthy.",
+   "src": "pl"
+  },
+  {
+   "pid": "11566",
+   "wk": 13,
+   "tone": "down",
+   "text": "Hurt his ankle on the second play, returned briefly, then left and was ruled out.",
+   "src": "pl"
+  },
+  {
+   "pid": "12533",
+   "wk": 13,
+   "tone": "",
+   "text": "1 TD on his 14 carries; his long was 8 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "2449",
+   "wk": 13,
+   "tone": "",
+   "text": "3 catches on 5 targets, 30 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "8210",
+   "wk": 13,
+   "tone": "down",
+   "text": "2 catches on 6 targets for 12 yards, with a couple of drops.",
+   "src": "pl"
+  },
+  {
+   "pid": "12522",
+   "wk": 13,
+   "tone": "up",
+   "text": "19 of 25, 285 yards, 2 TDs, plus a rushing TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "5967",
+   "wk": 13,
+   "tone": "down",
+   "text": "Long run of 15; his other 36 carries gained about 90 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "13279",
+   "wk": 13,
+   "tone": "up",
+   "text": "6 catches on 9 targets, 187 yards, with an 83-yard TD on the first play. No target between the first half and the fourth quarter.",
+   "src": "pl"
+  },
+  {
+   "pid": "6804",
+   "wk": 13,
+   "tone": "up",
+   "text": "19 of 31, 344 yards, 3 TDs, 1 INT.",
+   "src": "pl"
+  },
+  {
+   "pid": "5850",
+   "wk": 13,
+   "tone": "",
+   "text": "Back from a broken finger: 18 carries, 69 yards; 3 catches, 8 yards.",
+   "src": "ez"
+  },
+  {
+   "pid": "12501",
+   "wk": 13,
+   "tone": "up",
+   "text": "6 catches on 9 targets, 136 yards, 1 TD; drew more targets than Christian Watson.",
+   "src": "pl"
+  },
+  {
+   "pid": "8167",
+   "wk": 13,
+   "tone": "up",
+   "text": "4 catches on 7 targets, 103 yards, 1 TD, with a drop on a deep crosser.",
+   "src": "pl"
+  },
+  {
+   "pid": "7543",
+   "wk": 13,
+   "tone": "up",
+   "text": "17 carries, 118 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "11834",
+   "wk": 13,
+   "tone": "up",
+   "text": "3 catches, 30 yards, 1 TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "13281",
+   "wk": 13,
+   "tone": "",
+   "text": "2 catches, 38 yards on a high snap count.",
+   "src": "pl"
+  },
+  {
+   "pid": "8144",
+   "wk": 13,
+   "tone": "down",
+   "text": "1 catch on 7 targets for 9 yards; 6 of Spencer Rattler's 7 incompletions were thrown to him.",
+   "src": "pl"
+  },
+  {
+   "pid": "8183",
+   "wk": 13,
+   "tone": "up",
+   "text": "25 of 34, 308 yards, 4 TDs in his return from a one-game absence: 10 TD passes in his last three games played.",
+   "src": "ez"
+  },
+  {
+   "pid": "4034",
+   "wk": 13,
+   "tone": "up",
+   "text": "15 carries, 95 yards; 5 catches, 43 yards, 1 TD, his 11th straight game with a TD. 4 red-zone carries for 2 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "13414",
+   "wk": 13,
+   "tone": "",
+   "text": "6 carries, 25 yards, all in the second half.",
+   "src": "pl"
+  },
+  {
+   "pid": "4217",
+   "wk": 13,
+   "tone": "up",
+   "text": "3 catches, 58 yards, 1 TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "2216",
+   "wk": 13,
+   "tone": "",
+   "text": "4 catches on 6 targets, 54 yards; a 9-yard TD was wiped out by a push-off penalty.",
+   "src": "pl"
+  },
+  {
+   "pid": "11565",
+   "wk": 13,
+   "tone": "",
+   "text": "19 of 34, 238 yards, 2 TDs, 2 INTs: a strong first half, then a struggle after halftime.",
+   "src": "pl"
+  },
+  {
+   "pid": "6130",
+   "wk": 13,
+   "tone": "down",
+   "text": "8 carries, 21 yards; 2 catches, 11 yards, 1 TD. Phil Mafah matched his 21 rushing yards on 6 carries and took red-zone work.",
+   "src": "pl"
+  },
+  {
+   "pid": "8131",
+   "wk": 13,
+   "tone": "up",
+   "text": "7 catches on 11 targets, 57 yards, 1 TD, after two quiet weeks.",
+   "src": "ez"
+  },
+  {
+   "pid": "11632",
+   "wk": 13,
+   "tone": "down",
+   "text": "2 catches on 6 targets, 27 yards; a TD catch was reversed on review.",
+   "src": "pl"
+  },
+  {
+   "pid": "13285",
+   "wk": 13,
+   "tone": "down",
+   "text": "2 catches on 7 targets, 24 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "12507",
+   "wk": 13,
+   "tone": "down",
+   "text": "16 carries, 49 yards, no targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "11635",
+   "wk": 13,
+   "tone": "up",
+   "text": "6 catches on 9 targets, 112 yards, about a third of Justin Herbert's targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "4892",
+   "wk": 13,
+   "tone": "",
+   "text": "19 of 27, 234 yards, 1 TD, 1 INT.",
+   "src": "pl"
+  },
+  {
+   "pid": "11584",
+   "wk": 13,
+   "tone": "up",
+   "text": "30 carries for 85 yards, under 3 a carry; 3 catches, 33 yards, and a 16-yard TD catch.",
+   "src": "pl"
+  },
+  {
+   "pid": "7567",
+   "wk": 13,
+   "tone": "down",
+   "text": "On injured reserve, expected to miss at least four more weeks.",
+   "src": "pl"
+  },
+  {
+   "pid": "12514",
+   "wk": 13,
+   "tone": "",
+   "text": "5 catches, 57 yards on a team-high 7 targets.",
+   "src": "pl"
+  },
+  {
+   "pid": "12495",
+   "wk": 13,
+   "tone": "down",
+   "text": "Hurt his ankle on the second drive, came back briefly, and sat the second half: 7 carries, 32 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "13296",
+   "wk": 13,
+   "tone": "",
+   "text": "4 catches on 6 targets, 70 yards; dropped a slightly overthrown deep ball in the fourth quarter.",
+   "src": "pl"
+  },
+  {
+   "pid": "11563",
+   "wk": 13,
+   "tone": "up",
+   "text": "23 of 27 for 258 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "13345",
+   "wk": 13,
+   "tone": "up",
+   "text": "18 carries, 90 yards, 1 TD; 1 catch, 3 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "12489",
+   "wk": 13,
+   "tone": "up",
+   "text": "Back from four weeks on injured reserve: 4 carries, 17 yards; 5 catches, 49 yards, and a 27-yard TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "7526",
+   "wk": 13,
+   "tone": "",
+   "text": "5 catches on 5 targets for 44 yards, all by midway through the second quarter, mostly curls and screens.",
+   "src": "pl"
+  },
+  {
+   "pid": "11557",
+   "wk": 13,
+   "tone": "down",
+   "text": "15 of 28, 155 yards, 2 TDs, 2 INTs, both on the final three drives, a week after a 300-yard game.",
+   "src": "ez"
+  },
+  {
+   "pid": "4866",
+   "wk": 13,
+   "tone": "up",
+   "text": "13 carries, 100 yards, 2 TDs, his first 100-yard rushing game of the season. His touches are still being managed.",
+   "src": "pl"
+  },
+  {
+   "pid": "11577",
+   "wk": 13,
+   "tone": "",
+   "text": "6 carries, 31 yards, mostly late.",
+   "src": "pl"
+  },
+  {
+   "pid": "7525",
+   "wk": 13,
+   "tone": "",
+   "text": "4 catches on 8 targets, 60 yards, 1 TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "13294",
+   "wk": 13,
+   "tone": "down",
+   "text": "3 catches on 4 targets, 21 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "8130",
+   "wk": 13,
+   "tone": "",
+   "text": "3 catches, 64 yards, 1 TD, and a lost fumble.",
+   "src": "pl"
+  },
+  {
+   "pid": "9228",
+   "wk": 13,
+   "tone": "",
+   "text": "22 of 38, 255 yards, 2 TDs under heavy pressure.",
+   "src": "pl"
+  },
+  {
+   "pid": "7594",
+   "wk": 13,
+   "tone": "",
+   "text": "11 carries, 51 yards; 4 catches, 41 yards on 49 snaps. Jonathon Brooks played 9 snaps in his first game off injured reserve.",
+   "src": "pl"
+  },
+  {
+   "pid": "12526",
+   "wk": 13,
+   "tone": "up",
+   "text": "5 catches on 10 targets, 94 yards, 1 TD, plus the 2-point conversion.",
+   "src": "pl"
+  },
+  {
+   "pid": "11646",
+   "wk": 13,
+   "tone": "down",
+   "text": "1 catch on 5 targets, 10 yards; overthrown in the end zone.",
+   "src": "pl"
+  },
+  {
+   "pid": "1166",
+   "wk": 13,
+   "tone": "up",
+   "text": "28 of 42, 382 yards, 2 TDs, 1 INT.",
+   "src": "pl"
+  },
+  {
+   "pid": "4199",
+   "wk": 13,
+   "tone": "up",
+   "text": "11 carries, 56 yards; 2 catches, 32 yards, and a TD on 32 snaps and 18 routes.",
+   "src": "pl"
+  },
+  {
+   "pid": "8408",
+   "wk": 13,
+   "tone": "",
+   "text": "14 carries, 55 yards, and the goal-line TD on 35 snaps and 19 routes.",
+   "src": "pl"
+  },
+  {
+   "pid": "6794",
+   "wk": 13,
+   "tone": "up",
+   "text": "13 catches on 19 targets, 219 yards, 1 TD; pushed out at the 1 on a deep catch.",
+   "src": "pl"
+  },
+  {
+   "pid": "5844",
+   "wk": 13,
+   "tone": "up",
+   "text": "4 catches on 4 targets, 68 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "9756",
+   "wk": 13,
+   "tone": "down",
+   "text": "4 catches, 21 yards; played fewer snaps than Tai Felton and Cody White.",
+   "src": "pl"
+  },
+  {
+   "pid": "4984",
+   "wk": 13,
+   "tone": "",
+   "text": "18 of 31, 217 yards, 2 TDs, 1 INT; 8 carries, 70 yards. Stopped on two goal-line sneaks late.",
+   "src": "pl"
+  },
+  {
+   "pid": "8138",
+   "wk": 13,
+   "tone": "",
+   "text": "15 carries, 53 yards, 1 TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "4983",
+   "wk": 13,
+   "tone": "down",
+   "text": "4 catches, 35 yards, with 1 catch for 8 yards at halftime.",
+   "src": "pl"
+  },
+  {
+   "pid": "8134",
+   "wk": 13,
+   "tone": "up",
+   "text": "5 catches on 7 targets, 90 yards, including a 61-yard TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "10236",
+   "wk": 13,
+   "tone": "up",
+   "text": "4 catches on 7 targets, 41 yards, 1 TD, his first double-digit PPR game since Week 9. Lined up split out for most routes.",
+   "src": "pl"
+  },
+  {
+   "pid": "7611",
+   "wk": 13,
+   "tone": "up",
+   "text": "17 carries, 92 yards; 4 catches, 24 yards. Stopped at the 1 on a TD chance.",
+   "src": "pl"
+  },
+  {
+   "pid": "3214",
+   "wk": 13,
+   "tone": "up",
+   "text": "2 catches, 33 yards, and a 25-yard TD.",
+   "src": "pl"
+  },
+  {
+   "pid": "5892",
+   "wk": 13,
+   "tone": "down",
+   "text": "7 carries, 10 yards (1.4 a carry); 4 catches, 29 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "12474",
+   "wk": 13,
+   "tone": "",
+   "text": "10 carries, 45 yards; 2 catches, 14 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "7569",
+   "wk": 13,
+   "tone": "down",
+   "text": "3 catches on 7 targets, 15 yards, after four straight double-digit games. A red-zone drop led to an INT.",
+   "src": "ez"
+  },
+  {
+   "pid": "5001",
+   "wk": 13,
+   "tone": "down",
+   "text": "1 catch on 2 targets, 5 yards.",
+   "src": "pl"
+  },
+  {
+   "pid": "8228",
+   "wk": 13,
+   "tone": "up",
+   "text": "18 carries, 63 yards; 3 catches, 24 yards, with 10 touches on the final two drives.",
+   "src": "pl"
+  },
+  {
+   "pid": "5846",
+   "wk": 13,
+   "tone": "",
+   "text": "4 catches on 7 targets, 59 yards.",
+   "src": "pl"
   }
  ],
  "teams": [
-  {
-   "team": "CLE",
-   "wk": 12,
-   "tone": "down",
-   "text": "Deshaun Watson left late with a likely season-ending injury; Shedeur Sanders took over.",
-   "src": "pl"
-  },
   {
    "team": "LAR",
    "wk": 13,
@@ -1311,6 +1808,83 @@
    "tone": "down",
    "text": "Blitzed on 24% of dropbacks, the least in the NFL, but sacked on 11.1%, the most.",
    "src": "nl"
+  },
+  {
+   "team": "DET",
+   "wk": 13,
+   "tone": "down",
+   "text": "Penei Sewell has an MCL sprain. Isaac TeSlaa caught the only receiving TD.",
+   "src": "pl"
+  },
+  {
+   "team": "ATL",
+   "wk": 13,
+   "tone": "down",
+   "text": "Michael Penix left on the opening drive with a shoulder injury. Andy Dalton: 23 of 40, 253 yards, 1 TD, 2 INTs.",
+   "src": "pl"
+  },
+  {
+   "team": "CHI",
+   "wk": 13,
+   "tone": "",
+   "text": "Kalif Raymond left in the first quarter with an injury; Zavion Thomas caught a TD on 29 snaps.",
+   "src": "pl"
+  },
+  {
+   "team": "CLE",
+   "wk": 13,
+   "tone": "up",
+   "text": "Shedeur Sanders in his first start: 14 of 21, 209 yards, 2 TDs, and 75 rushing yards.",
+   "src": "pl"
+  },
+  {
+   "team": "NO",
+   "wk": 13,
+   "tone": "",
+   "text": "Tyler Shough may miss the rest of the season, which keeps Spencer Rattler as the starter. Alvin Kamara appears to be out of the rotation.",
+   "src": "pl"
+  },
+  {
+   "team": "SF",
+   "wk": 13,
+   "tone": "",
+   "text": "Deebo Samuel missed the game with a shoulder injury.",
+   "src": "pl"
+  },
+  {
+   "team": "NYG",
+   "wk": 13,
+   "tone": "",
+   "text": "Cam Skattebo missed the game with a calf injury.",
+   "src": "pl"
+  },
+  {
+   "team": "LAC",
+   "wk": 13,
+   "tone": "down",
+   "text": "Justin Herbert: 17 of 28, 189 yards, no TDs, 2 INTs.",
+   "src": "pl"
+  },
+  {
+   "team": "ARI",
+   "wk": 13,
+   "tone": "up",
+   "text": "Kedon Slovis in his first start: 17 of 23, 309 yards, 3 TDs, 1 INT. Harrison Wallace III caught all 10 of his targets for 114 yards.",
+   "src": "pl"
+  },
+  {
+   "team": "NE",
+   "wk": 13,
+   "tone": "up",
+   "text": "Tommy DeVito: 19 of 25, 265 yards, 2 TDs, 31 rushing yards. Eli Raridon caught a TD and has 130 total yards over the last two games.",
+   "src": "ez"
+  },
+  {
+   "team": "HOU",
+   "wk": 13,
+   "tone": "",
+   "text": "Xavier Hutchinson led the Texans with 83 receiving yards.",
+   "src": "pl"
   }
  ]
 }
