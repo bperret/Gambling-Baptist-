@@ -1,5 +1,5 @@
 
-const DYK_SEED = 78;
+const DYK_SEED = 79;
 // 2026 NFL regular season, weeks 1 to 17, away@home (nflverse schedule; Rams as LAR to match Sleeper). Exodus reads opponents from here.
 const NFL26 = {"1":"NE@SEA SF@LAR CHI@CAR TB@CIN NO@DET BUF@HOU BAL@IND CLE@JAX ATL@PIT NYJ@TEN ARI@LAC MIA@LV GB@MIN WAS@PHI DAL@NYG DEN@KC","2":"DET@BUF CAR@ATL NO@BAL MIN@CHI CIN@HOU PIT@NE GB@NYJ CLE@TB PHI@TEN JAX@DEN LV@LAC SEA@ARI WAS@DAL MIA@SF IND@KC NYG@LAR","3":"ATL@GB LAC@BUF CAR@CLE NYJ@DET HOU@IND NE@JAX KC@MIA TEN@NYG CIN@PIT SEA@WAS ARI@SF MIN@TB BAL@DAL LV@NO LAR@DEN PHI@CHI","4":"PIT@CLE IND@WAS TEN@BAL NE@BUF NYJ@CHI JAX@CIN DAL@HOU ARI@NYG LAR@PHI GB@TB MIA@MIN KC@LV LAC@SEA DEN@SF DET@CAR ATL@NO","5":"TB@DAL PHI@JAX CHI@GB CIN@MIA LV@NE MIN@NO CLE@NYJ IND@PIT HOU@TEN NYG@WAS DEN@LAC DET@ARI SF@SEA BAL@ATL BUF@LAR","6":"SEA@DEN HOU@JAX CHI@ATL BAL@CLE TEN@IND NYJ@NE NO@NYG CAR@PHI PIT@TB ARI@LAR LAC@KC BUF@LV DAL@GB WAS@SF","7":"NE@CHI PIT@NO SF@ATL CIN@BAL TB@CAR NYG@HOU IND@MIN MIA@NYJ CLE@TEN DEN@ARI GB@DET LAR@LV KC@SEA DAL@PHI","8":"CAR@GB BAL@BUF TEN@CIN ARI@DAL MIN@DET IND@JAX LV@NYJ CLE@PIT ATL@TB LAC@LAR KC@DEN NE@MIA PHI@WAS CHI@SEA","9":"JAX@BAL CIN@ATL DEN@CAR DAL@IND NYJ@KC DET@MIA CLE@NO NYG@PHI LAR@WAS HOU@LAC GB@NE ARI@SEA LV@SF TB@CHI BUF@MIN","10":"WAS@NYG NE@DET KC@ATL HOU@CLE MIN@GB MIA@IND CAR@NO BUF@NYJ JAX@TEN LAR@ARI SEA@LV SF@DAL PIT@CIN LAC@BAL","11":"IND@HOU MIA@BUF BAL@CAR NO@CHI TEN@DAL TB@DET ARI@KC JAX@NYG NYJ@LAC LV@DEN PIT@PHI MIN@SF CIN@WAS","12":"GB@LAR CHI@DET PHI@DAL KC@BUF DEN@PIT NO@CIN BAL@HOU NYG@IND TEN@JAX NYJ@MIA ATL@MIN NE@LAC WAS@ARI SEA@SF LV@CLE CAR@TB","13":"KC@LAR DET@ATL JAX@CHI CIN@CLE GB@NO SF@NYG LAC@TB WAS@TEN PHI@ARI MIA@DEN CAR@MIN BUF@NE HOU@PIT DAL@SEA","14":"MIN@NE TB@BAL NO@CAR ATL@CLE TEN@DET CHI@MIA DEN@NYJ IND@PHI HOU@WAS LAC@LV KC@CIN NYG@SEA LAR@SF BUF@GB PIT@JAX","15":"SF@LAC SEA@PHI CHI@BUF CIN@CAR MIA@GB JAX@HOU CLE@NYG BAL@PIT NO@TB IND@TEN ATL@WAS NYJ@ARI DAL@LAR DEN@LV DET@MIN NE@KC","16":"HOU@PHI GB@CHI BUF@DEN LAR@SEA TB@ATL CLE@BAL CIN@IND LAC@MIA WAS@MIN ARI@NO NE@NYJ CAR@PIT TEN@LV SF@KC JAX@DAL NYG@DET","17":"BAL@CIN NO@ATL SEA@CAR IND@CLE NYG@DAL WAS@JAX KC@LAC BUF@MIA DEN@NE MIN@NYJ LAR@TB PIT@TEN LV@ARI DET@CHI PHI@SF HOU@GB"};
 // League model built from the export file. Pure functions, no DOM.
@@ -274,7 +274,7 @@ function buildLeague(raw) {
       year, name: s.league.name, status: s.league.status, pws, tradeDeadline: (s.league.settings && +s.league.settings.trade_deadline) || null, playoffTeams: (s.league.settings && s.league.settings.playoff_teams) || 6, weeks, regWeeks,
       playoffWeeks: weeks.filter(w => w >= pws), complete: s.league.status === "complete",
       teamName, uids: Object.values(rosterOwner), teamWeeks, games, standings,
-      champion, runnerUp, lid, finalTable, wire, schedule: s.schedule || {}, rosterOwner, byes, currentRosters, recentAdds: recent, ppgLeague, slotElig, slotOrder, posOf, playoffUids, drafted, moves, pinfo, txs: Object.values(s.transactions || {}).flat().filter(tx => !reversed.has(tx)).sort((p, q) => (p.created || 0) - (q.created || 0)),
+      champion, runnerUp, lid, toilet, finalTable, wire, schedule: s.schedule || {}, rosterOwner, byes, currentRosters, recentAdds: recent, ppgLeague, slotElig, slotOrder, posOf, playoffUids, drafted, moves, pinfo, txs: Object.values(s.transactions || {}).flat().filter(tx => !reversed.has(tx)).sort((p, q) => (p.created || 0) - (q.created || 0)),
     });
   }
 
@@ -763,7 +763,7 @@ function playoffPicture(season, sims, forced, focus, opts) {
         if (res) res[gi] = sa > sb;
         pf[g.a] += sa; pf[g.b] += sb; if (sa > sb) w[g.a]++; else w[g.b]++; if (g.w === nextW) { wonNext[g.a] = sa > sb; wonNext[g.b] = sb >= sa; } });
       const order = uids.slice().sort((a, b) => w[b] - w[a] || pf[b] - pf[a]);
-      if (orders) orders.push(order.slice(0, P));
+      if (orders) orders.push(order);  // the whole order: the first P are the playoff seeds, the rest seed the toilet bowl
       if (res) { const made = order.indexOf(focus) < P; res.forEach((aw, gi) => { const c = ftal[gi]; if (aw) { c.an++; if (made) c.ap++; } else { c.bn++; if (made) c.bp++; } }); }
       order.forEach((u, k) => { if (k < P) cnt[u].po++; if (k < byes) cnt[u].bye++; if (k === 0) cnt[u].top++; if (k === N - 1) cnt[u].last++; cnt[u].wins += w[u];
         if (u in wonNext) { const b = cond[u][wonNext[u] ? "w" : "l"]; b.n++; if (k < P) b.po++; if (k === N - 1) b.last++; } });
@@ -4395,36 +4395,71 @@ function wTeam(W, tm) {
     });
 
     // Title odds: playoff fields from the Playoff Picture's simulations, then the bracket, scored from each lineup's curves
-    let sim = null;
+    let sim = null, bracket = null, br0 = null;
     const P6 = s.playoffTeams === 6;
     if (P6) {
-      const pp = ppOf(s);  // EX_N simulations, with each one's playoff field and injuries
-      const orders = pp.orders && pp.orders.length ? pp.orders : [s.standings.slice(0, 6).map(r => r.uid)];
-      let seed = 20261117;
-      const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-      const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-      const L = {}; rows.forEach(r => { L[r.uid] = r.lu; });
-      const cnt = {}; s.uids.forEach(u => { cnt[u] = { po: 0, bye: 0, fin: 0, title: 0 }; });
       // One correlated draw per playoff week for every rostered player in the league, so a shootout lifts both sides of that NFL game.
       // Lineups come from the roster engine with that simulation's injuries (the same ones its regular season used); fill-ins draw alone.
       const wIdx = pw.map(() => new Map()), wSamp = pw.map((w, k) => { const list = []; engine.allCurves.forEach(c => { const x = c.byW[w]; if (!x || !x.mu || x.out || x.bye || wIdx[k].has(c.pid)) return; wIdx[k].set(c.pid, list.length); list.push({ pos: c.pos, team: c.team, opp: x.opp }); }); return corrSampler(list); });
-      let zt, injNow = null;
-      const score = (u, k) => { let t = 0; const z = zt[k] || (zt[k] = wSamp[k](gauss)), ix = wIdx[k]; engine.lineup(u, pw[k], injNow).forEach(e => { const c = e.c, m = e.m; if (!m) return; if (c.dud && rnd() < c.dud) { t += rnd() * 0.25 * m; return; } const q = c.fill ? gauss() : z[ix.get(c.pid)]; t += c.skew ? m * Math.exp(c.ls * q - c.ls * c.ls / 2) : Math.max(c.pos === "DEF" ? -10 : 0, m + c.cv * m * q); }); return t; };
-      const play = (a, b, k) => { const x = score(a, k), y = score(b, k); return x > y ? a : y > x ? b : (rnd() < 0.5 ? a : b); };
-      for (let i = 0; i < EX_N; i++) {
-        const o = orders[i % orders.length]; zt = [null, null, null]; injNow = (pp.injuries && pp.injuries[i % orders.length]) || null;
-        o.forEach((u, j) => { cnt[u].po++; if (j < 2) cnt[u].bye++; });
-        const w36 = play(o[2], o[5], 0), w45 = play(o[3], o[4], 0);
-        const fa = play(o[0], w45, 1), fb = play(o[1], w36, 1);
-        cnt[fa].fin++; cnt[fb].fin++; cnt[play(fa, fb, 2)].title++;
-      }
-      sim = {}; s.uids.forEach(u => { const c = cnt[u]; sim[u] = { po: c.po / EX_N, bye: c.bye / EX_N, fin: c.fin / EX_N, title: c.title / EX_N, status: pp.status[u] }; });
+      // Toilet bowl (Dec 11): Sleeper's toilet mode, as every finished season ran it. The lower score moves on; the lower score in the final takes the lid.
+      const toiletOn = s.uids.length === 12 && M.seasons.some(x => x.toilet);
+      // Both brackets from a list of seedings (each a full standings order) and their injury seasons.
+      // Playoffs: 4v5 and 3v6 in Week 15; 1 vs the 4/5 winner and 2 vs the 3/6 winner in Week 16; the final in Week 17.
+      // Toilet bowl: 8v9 and 7v10 in Week 15; 12 and 11 wait for them in Week 16; the Week 17 game sets the lid.
+      // The toilet bowl draws its own duds and fill-ins from a second generator, so the playoff results match a run without it.
+      bracket = (orders, injuries, n) => {
+        let seed = 20261117, seed2 = 9161;
+        const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+        const rnd2 = () => { seed2 = (seed2 * 1664525 + 1013904223) % 4294967296; return seed2 / 4294967296; };
+        const gaussOf = R => () => { let u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+        const gauss = gaussOf(rnd), gauss2 = gaussOf(rnd2);
+        const cnt = {}; s.uids.forEach(u => { cnt[u] = { po: 0, bye: 0, semi: 0, fin: 0, title: 0, tb: 0, tbw: 0, lidg: 0, lid: 0 }; });
+        const games = {}; ["w1", "w2", "w3", "w4", "w6", "l1", "l2", "l3", "l4", "l6"].forEach(k => { games[k] = {}; });
+        const tally = (g, a, b, win) => { const k = a + "|" + b, t = games[g][k] || (games[g][k] = { a, b, n: 0, aw: 0 }); t.n++; if (win === a) t.aw++; };
+        let zt, injNow = null;
+        const score = (u, k, R, G) => { let t = 0; const z = zt[k] || (zt[k] = wSamp[k](gauss)), ix = wIdx[k]; engine.lineup(u, pw[k], injNow).forEach(e => { const c = e.c, m = e.m; if (!m) return; if (c.dud && R() < c.dud) { t += R() * 0.25 * m; return; } const q = c.fill ? G() : z[ix.get(c.pid)]; t += c.skew ? m * Math.exp(c.ls * q - c.ls * c.ls / 2) : Math.max(c.pos === "DEF" ? -10 : 0, m + c.cv * m * q); }); return t; };
+        const play = (g, a, b, k) => { const x = score(a, k, rnd, gauss), y = score(b, k, rnd, gauss); const w = x > y ? a : y > x ? b : (rnd() < 0.5 ? a : b); tally(g, a, b, w); return w; };
+        const sink = (g, a, b, k) => { const x = score(a, k, rnd2, gauss2), y = score(b, k, rnd2, gauss2); const w = x < y ? a : y < x ? b : (rnd2() < 0.5 ? a : b); tally(g, a, b, w); return w; };
+        for (let i = 0; i < n; i++) {
+          const o = orders[i % orders.length]; zt = [null, null, null]; injNow = (injuries && injuries[i % orders.length]) || null;
+          o.slice(0, 6).forEach((u, j) => { cnt[u].po++; if (j < 2) cnt[u].bye++; else cnt[u].tbw++; });
+          const w36 = play("w2", o[2], o[5], 0), w45 = play("w1", o[3], o[4], 0);
+          cnt[o[0]].semi++; cnt[o[1]].semi++; cnt[w45].semi++; cnt[w36].semi++;
+          const fa = play("w3", o[0], w45, 1), fb = play("w4", o[1], w36, 1);
+          cnt[fa].fin++; cnt[fb].fin++; cnt[play("w6", fa, fb, 2)].title++;
+          if (toiletOn && o.length >= 12) {
+            o.slice(6, 12).forEach(u => { cnt[u].tb++; });
+            const a89 = sink("l1", o[7], o[8], 0), a710 = sink("l2", o[6], o[9], 0);
+            const b1 = sink("l3", o[11], a89, 1), b2 = sink("l4", o[10], a710, 1);
+            cnt[b1].lidg++; cnt[b2].lidg++; cnt[sink("l6", b1, b2, 2)].lid++;
+          }
+        }
+        const out = {}; s.uids.forEach(u => { const c = cnt[u]; out[u] = {}; Object.keys(c).forEach(k => { out[u][k] = c[k] / n; }); delete out[u].tbw; });
+        // Projected seeds: the most likely team for each seed, taken greedily so no team holds two seeds
+        const sc = {}; for (let i = 0; i < n; i++) orders[i % orders.length].forEach((u, j) => { const k = u + "|" + j; sc[k] = (sc[k] || 0) + 1; });
+        const seeds = [], usedU = new Set();
+        Object.entries(sc).sort((a, b) => b[1] - a[1]).forEach(([k, c]) => { const [u, j] = k.split("|"); if (usedU.has(u) || seeds[+j]) return; usedU.add(u); seeds[+j] = { u, p: c / n }; });
+        // One pairing's chance: from the runs where it happened, else 3,000 fresh draws of that week
+        let seed3 = 4242; const rnd3 = () => { seed3 = (seed3 * 1664525 + 1013904223) % 4294967296; return seed3 / 4294967296; }, gauss3 = gaussOf(rnd3);
+        const pair = (g, a, b, k, low) => {
+          const t = games[g][a + "|" + b]; if (t && t.n >= 300) return t.aw / t.n;
+          let w = 0; const m = 3000; injNow = null;
+          for (let i = 0; i < m; i++) { zt = [null, null, null]; zt[k] = wSamp[k](gauss3); const x = score(a, k, rnd3, gauss3), y = score(b, k, rnd3, gauss3); if (low ? x < y : x > y) w++; else if (x === y) w += 0.5; }
+          return w / m;
+        };
+        return { n, odds: out, games, seeds, pair, toilet: toiletOn && orders.some(o => o.length >= 12) };
+      };
+      const pp = ppOf(s);  // EX_N simulations, with each one's playoff field and injuries
+      const orders = pp.orders && pp.orders.length ? pp.orders : [s.standings.map(r => r.uid)];
+      const B = bracket(orders, pp.injuries, EX_N);
+      br0 = B;
+      sim = {}; s.uids.forEach(u => { const c = B.odds[u]; sim[u] = { po: c.po, bye: c.bye, fin: c.fin, title: c.title, lid: c.lid, status: pp.status[u] }; });
     }
     rows.forEach(r => { r.sim = sim ? sim[r.uid] : null; });
     // Week ranks for color: top 3 green, bottom 3 red
     pw.forEach((w, k) => { const o = rows.slice().sort((a, b) => b.tot[k] - a.tot[k]); o.forEach((r, i) => { (r.rk = r.rk || [])[k] = i + 1; }); });
     rows.slice().sort((a, b) => b.str - a.str).forEach((r, i) => { r.strRank = i + 1; });
-    return (st.exCache = { tag: M.exported, s, pw, rows, sim, factor, posAvg, curveOf, nameOf, hasFut: pw.some(w => fut[w] && Object.keys(fut[w]).length), lastW });
+    return (st.exCache = { tag: M.exported, s, pw, rows, sim, bracket, br0, factor, posAvg, curveOf, nameOf, hasFut: pw.some(w => fut[w] && Object.keys(fut[w]).length), lastW });
   }
 
   function exodusBlock() {
@@ -4778,7 +4813,7 @@ function wTeam(W, tm) {
   }
 
   /* ---------- The Promised Land: pick any games, the rest are simulated the same way as the playoff odds ---------- */
-  const LAND_SIMS = 10000;
+  const LAND_SIMS = 10000, LAND_BR_N = 5000;  // brackets with picks run 5,000 times, so a tap stays quick on a phone
   const landKey = s => "gb-land:" + s.year + ":" + (s.regWeeks[s.regWeeks.length - 1] || 0);
   function landState(s) {
     if (!st.land || st.land.key !== landKey(s)) {
@@ -4793,7 +4828,7 @@ function wTeam(W, tm) {
   const leanA = (pp, g) => { if (pp.lean && pp.lean[pp.gKey(g)] != null) return pp.lean[pp.gKey(g)]; const A = pp.model[g.a], B = pp.model[g.b]; return normCdf((A.mean - B.mean) / Math.sqrt(A.sd * A.sd + B.sd * B.sd)); };
   function landRun(s, L) {
     const team = L.team || s.uids[0], k = team + "|" + JSON.stringify(Object.entries(L.picks).sort());
-    if (!L.cache[k]) { const ks = Object.keys(L.cache); if (ks.length > 30) delete L.cache[ks[0]]; L.cache[k] = playoffPicture(s, LAND_SIMS, L.picks, team, { roster: rosterFor(s) }); }
+    if (!L.cache[k]) { const ks = Object.keys(L.cache); if (ks.length > 30) delete L.cache[ks[0]]; L.cache[k] = playoffPicture(s, LAND_SIMS, L.picks, team, { roster: rosterFor(s), orders: true }); }
     return L.cache[k];
   }
   function landPreset(s, L, kind) {
@@ -4809,9 +4844,59 @@ function wTeam(W, tm) {
     landSave(L);
   }
   const dPts = (now, was) => { const d = (now - was) * 100; if (Math.abs(d) < 0.5) return `<span class="muted">–</span>`; return `<span class="${d > 0 ? "w" : "l"}">${d > 0 ? "▲" : "▼"}${Math.round(Math.abs(d))}</span>`; };
+  // Projected brackets (Benton, Dec 11): the playoff bracket and the toilet bowl, from the same seasons as the odds above.
+  // Each game shows its most likely pairing and how often each side wins it; the tables give every team's chances.
+  function landBracket(s, br, me, n) {
+    // A projected bracket: the most likely seeds, then the favorite moves on in every game. Percentages are each pairing's own chances.
+    const S = br.seeds.map(x => x && x.u), seedOf = {}; br.seeds.forEach((x, j) => { if (x) seedOf[x.u] = j + 1; });
+    const unsure = br.seeds.some(x => x && x.p < 0.995);
+    const card = (label, a, b, p, wk, r1) => {
+      const side = (u, q) => `<div class="br-t${q > 0.5 ? " fav" : ""}${u === me ? " me" : ""}"><b><span class="br-s">${seedOf[u] || ""}</span>${esc(ownerName(u))}</b><span class="num">${Math.round(q * 100)}%</span></div>`;
+      const sd = r1 ? [a, b].filter(u => br.seeds[seedOf[u] - 1].p < 0.995).map(u => `${esc(ownerName(u))} ${esc(pct(br.seeds[seedOf[u] - 1].p))}`) : [];
+      return `<div class="br-g"><div class="br-h">${esc(label)}</div>${side(a, p)}${side(b, 1 - p)}${sd.length ? `<div class="br-n">Chance of this seed: ${sd.join(", ")}</div>` : ""}</div>`;
+    };
+    const col = (w, cards) => `<div class="br-col"><div class="br-wk">Week ${w}</div>${cards.join("")}</div>`;
+    const run = (g, a, b, k, low, label, r1) => { const p = br.pair(g, a, b, k, low); return { c: card(label, a, b, p, k, r1), w: p >= 0.5 ? a : b }; };
+    const top = key => s.uids.slice().sort((a, b) => br.odds[b][key] - br.odds[a][key]);
+    let h = sec("Projected Brackets", `Who plays whom from Week 15 on, given your picks: the most likely seeds, with the favorite moving on in every game. Each percentage is that pairing's own chance. The tables count every outcome, from ${n.toLocaleString()} runs.`);
+    // Playoffs
+    const g1 = run("w1", S[3], S[4], 0, false, "4 vs 5", true), g2 = run("w2", S[2], S[5], 0, false, "3 vs 6", true);
+    const g3 = run("w3", S[0], g1.w, 1, false, "1 vs 4/5 winner"), g4 = run("w4", S[1], g2.w, 1, false, "2 vs 3/6 winner");
+    const g6 = run("w6", g3.w, g4.w, 2, false, "Championship");
+    const champ = top("title")[0];
+    h += `<section class="br"><div class="br-top"><b>Playoffs</b><span>Seeds 1 and 2 sit out Week 15${unsure ? ". Week 14 can still change the seeds." : "."}</span></div><div class="br-grid">${col(15, [g1.c, g2.c])}${col(16, [g3.c, g4.c])}${col(17, [g6.c])}</div>`;
+    h += `<div class="br-end gold"><span class="lbl">Best title odds</span><b>${esc(ownerName(champ))}</b><span>${esc(pct(br.odds[champ].title))} to win it all</span></div>`;
+    h += `<table class="data br-tbl"><thead><tr><th>Team</th><th>Bye</th><th>Wk 16</th><th>Final</th><th>Title</th></tr></thead><tbody>`;
+    top("title").filter(u => br.odds[u].po >= 0.005).forEach(u => { const x = br.odds[u]; h += `<tr class="${u === me ? "me" : ""}"><td class="team"><b>${esc(ownerName(u))}</b></td><td>${esc(pct(x.bye))}</td><td>${esc(pct(x.semi))}</td><td>${esc(pct(x.fin))}</td><td><b>${esc(pct(x.title))}</b></td></tr>`; });
+    h += `</tbody></table></section>`;
+    // Toilet bowl: the "favorite" is the team more likely to score lower and sink
+    if (br.toilet && S.length >= 12) {
+      const l1 = run("l1", S[7], S[8], 0, true, "8 vs 9", true), l2 = run("l2", S[6], S[9], 0, true, "7 vs 10", true);
+      const l3 = run("l3", S[11], l1.w, 1, true, "12 vs 8/9 lower score"), l4 = run("l4", S[10], l2.w, 1, true, "11 vs 7/10 lower score");
+      const l6 = run("l6", l3.w, l4.w, 2, true, "Lid game");
+      const lid = top("lid")[0];
+      h += `<section class="br lidb"><div class="br-top"><b>Toilet Bowl</b><span>The lower score moves on, and the lower score in Week 17 takes the lid. Seeds 11 and 12 sit out Week 15. Percentages are each team's chance to score lower.</span></div><div class="br-grid">${col(15, [l1.c, l2.c])}${col(16, [l3.c, l4.c])}${col(17, [l6.c])}</div>`;
+      h += `<div class="br-end lid"><span class="lbl">Highest lid odds</span><b>${esc(ownerName(lid))}</b><span>${esc(pct(br.odds[lid].lid))} to take home the lid</span></div>`;
+      h += `<table class="data br-tbl"><thead><tr><th>Team</th><th>In it</th><th>Lid game</th><th>Lid</th></tr></thead><tbody>`;
+      top("lid").filter(u => br.odds[u].tb >= 0.005).forEach(u => { const x = br.odds[u]; h += `<tr class="${u === me ? "me" : ""}"><td class="team"><b>${esc(ownerName(u))}</b></td><td>${esc(pct(x.tb))}</td><td>${esc(pct(x.lidg))}</td><td><b>${esc(pct(x.lid))}</b></td></tr>`; });
+      h += `</tbody></table></section>`;
+    }
+    return h;
+  }
+  // The brackets for one run of the regular season: today's run is computed once with Playoff Strength; picks run their own
+  function landBr(s, pp, picked) {
+    const X = exodusData(); if (!X || !X.bracket) return null;
+    if (!picked) return X.br0;
+    if (!pp.br) pp.br = X.bracket(pp.orders && pp.orders.length ? pp.orders : [s.standings.map(r => r.uid)], pp.injuries, LAND_BR_N);
+    return pp.br;
+  }
   function land() {
     const s = st.model.latest, base = ppOf(s);
-    if (!base.odds || !base.regLeft.length) return sec("Playoff Simulator", "The regular season is over. Come back next fall.");
+    if (!base.odds || !base.regLeft.length) {
+      // Between the last regular week and the first playoff week the seeds are set: show the brackets alone
+      const br = !base.regLeft.length ? landBr(s, base, false) : null;
+      return br ? landBracket(s, br, st.me, EX_N).replace("given your picks", "with the seeds now set") : sec("Playoff Simulator", "The regular season is over. Come back next fall.");
+    }
     const L = landState(s);
     if (!L.team || !s.uids.includes(L.team)) L.team = st.me && s.uids.includes(st.me) ? st.me : s.standings[0].uid;
     const pp = landRun(s, L), me = L.team, nm = ownerName(me);
@@ -4819,13 +4904,18 @@ function wTeam(W, tm) {
     const nPick = Object.keys(L.picks).filter(k => base.sched.some(g => base.gKey(g) === k)).length, nAll = base.sched.length;
     const tag = u => pp.status[u] === "clinched" ? `<span class="tag t-up">In</span>` : pp.status[u] === "eliminated" ? `<span class="tag t-down">Out</span>` : "";
     const rec0 = u => { const r = s.standings.find(x => x.uid === u); return r ? rec(r) : ""; };
+    // Lid odds: the toilet bowl itself when the brackets run, else last place in the regular season
+    const br = landBr(s, pp, nPick > 0), br0 = landBr(s, base, false);
+    const lidOf = (P, B, u) => (B && B.toilet ? B.odds[u].lid : P.odds[u].last);
     let h = sec("Playoff Simulator", `Pick any games. We play out the rest ${LAND_SIMS.toLocaleString()} times. "Be strong and courageous." Joshua 1:9.`);
     h += `<details class="vg-info"><summary><span class="vg-i" aria-hidden="true">i</span>How the simulator works</summary><div class="vg-info-b">
 <p><b>Your picks are locked.</b> Tap a team to make him win that game. Tap again to unlock it. Every game you leave open is simulated.</p>
 <p><b>Open games.</b> Each team's weekly score comes from its roster that week, with byes, random injuries, and fill-ins from waivers. That is the same model as the Playoff Picture. The percentage on each button is that model's lean for the single game.</p>
 <p><b>Tiebreaker.</b> Ties in the standings go to points for, the league's tiebreaker. A locked game still gets realistic scores, so points for keeps moving.</p>
 <p><b>In and Out.</b> These are exact, not simulated. With your picks, In means no combination of the open games can knock him out, and Out means he cannot get in.</p>
-<p><b>The arrows</b> show the change from today's odds, in percentage points. Lid odds are last place in the regular season, which puts a team on the road to the toilet bowl.</p>
+<p><b>The arrows</b> show the change from today's odds, in percentage points.</p>
+<p><b>Lid odds</b> play out the toilet bowl: seeds 7 to 12, where the lower score moves on each week and the lower score in the Week 17 game takes the lid. Every team sets its best lineup, as in the playoffs.</p>
+<p><b>Projected brackets</b> at the bottom play out both brackets from the same runs, with the same scoring as Playoff Strength.</p>
 <p><b>Quick paths</b> fill games for you. Win out and Lose out set every game for the team you chose. Favorites and Upsets fill only the games you have not picked. Randomize replaces every pick with a random result, where each game's favorite wins as often as its odds say. Press it again for a new draw. Your picks stay on this phone until the next week is scored.</p>
 </div></details>`;
     // Screenshot card: the chosen team, then the whole league
@@ -4833,13 +4923,13 @@ function wTeam(W, tm) {
     h += `<section class="pl-shot"><div class="pl-brand"><span class="share-brand">Gambling Baptist · Playoff Simulator</span><span class="share-wk">${nPick ? `${nPick} of ${nAll} games picked` : "No picks yet: today's odds"}</span></div>`;
     h += `<label class="pl-team"><span class="sr">Team</span><select id="landTeam" aria-label="Team">${s.standings.map(r => `<option value="${esc(r.uid)}"${r.uid === me ? " selected" : ""}>${esc(ownerName(r.uid))} · ${esc(rec(r))}</option>`).join("")}</select></label>`;
     h += `<div class="pl-hero"><div><span class="pl-big num">${esc(pct(o.po, pp.status[me]))}</span><span class="pl-lab">to make the playoffs ${tag(me)}</span><span class="pl-d">Today ${esc(pct(b0.po, base.status[me]))} ${dPts(o.po, b0.po)}</span></div>`;
-    h += `<div class="pl-mini"><div><b class="num">${esc(pct(o.bye))}</b><span>Bye</span><small>${dPts(o.bye, b0.bye)}</small></div><div><b class="num">${f1(o.projW)}</b><span>Proj. wins</span><small>${(o.projW - b0.projW) >= 0.05 ? `<span class="w">+${f1(o.projW - b0.projW)}</span>` : (o.projW - b0.projW) <= -0.05 ? `<span class="l">−${f1(b0.projW - o.projW)}</span>` : `<span class="muted">–</span>`}</small></div><div><b class="num">${esc(pct(o.last))}</b><span>Lid odds</span><small>${dPts(o.last, b0.last)}</small></div></div></div>`;
+    h += `<div class="pl-mini"><div><b class="num">${esc(pct(o.bye))}</b><span>Bye</span><small>${dPts(o.bye, b0.bye)}</small></div><div><b class="num">${f1(o.projW)}</b><span>Proj. wins</span><small>${(o.projW - b0.projW) >= 0.05 ? `<span class="w">+${f1(o.projW - b0.projW)}</span>` : (o.projW - b0.projW) <= -0.05 ? `<span class="l">−${f1(b0.projW - o.projW)}</span>` : `<span class="muted">–</span>`}</small></div><div><b class="num">${esc(pct(lidOf(pp, br, me)))}</b><span>Lid odds</span><small>${dPts(lidOf(pp, br, me), lidOf(base, br0, me))}</small></div></div></div>`;
     const rows = s.uids.slice().sort((a, b) => pp.odds[b].po - pp.odds[a].po || pp.odds[b].projW - pp.odds[a].projW);
     h += `<table class="data pl-tbl"><thead><tr><th>Team</th><th>Proj W</th><th>Playoffs</th><th>Bye</th><th>Lid</th></tr></thead><tbody>`;
     rows.forEach((u, i) => {
       if (i === s.playoffTeams) h += `<tr class="altar"><td colspan="5"><span>Playoff line</span></td></tr>`;
       const x = pp.odds[u];
-      h += `<tr class="${u === me ? "me" : ""}"><td class="team"><b>${esc(ownerName(u))}</b>${tag(u)}<small>${esc(rec0(u))}</small></td><td>${f1(x.projW)}</td><td><b>${esc(pct(x.po, pp.status[u]))}</b><small>${dPts(x.po, base.odds[u].po)}</small></td><td>${esc(pct(x.bye))}</td><td>${esc(pct(x.last))}</td></tr>`;
+      h += `<tr class="${u === me ? "me" : ""}"><td class="team"><b>${esc(ownerName(u))}</b>${tag(u)}<small>${esc(rec0(u))}</small></td><td>${f1(x.projW)}</td><td><b>${esc(pct(x.po, pp.status[u]))}</b><small>${dPts(x.po, base.odds[u].po)}</small></td><td>${esc(pct(x.bye))}</td><td>${esc(pct(lidOf(pp, br, u)))}</td></tr>`;
     });
     h += `</tbody></table></section>`;
     // Quick paths
@@ -4853,6 +4943,7 @@ function wTeam(W, tm) {
       h += `<div class="pl-game">${btn(g.a, pa)}<span class="pl-vs" aria-hidden="true">vs</span>${btn(g.b, 1 - pa)}</div>`;
     });
     h += `</div>`;
+    if (br) h += landBracket(s, br, me, nPick ? LAND_BR_N : EX_N);
     // Games that matter most for the chosen team, among the open ones
     const fg = (pp.focusGames || []).filter(x => !L.picks[x.key] && x.aPo != null && x.bPo != null).map(x => ({ ...x, sw: Math.abs(x.aPo - x.bPo) })).filter(x => x.sw >= 0.01).sort((p, q) => q.sw - p.sw).slice(0, 5);
     h += sec(`Games that matter to ${nm}`, fg.length ? "The open games that move his playoff odds most. Lock the result he needs and watch the odds move." : "No open game moves his odds by a point or more.");
