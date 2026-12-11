@@ -3,6 +3,14 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-12-11
+- **Regular-season odds calibration (Benton):** `playoffPicture` now pulls each week's roster forecasts toward that week's league average by `RE_PULL` = 0.65 before drawing scores. Injury effects drawn in a simulation stay whole. This feeds the Playoff Picture, What's at Stake, the Playoff Simulator leans, and the bye odds that Playoff Strength's bracket starts from. Playoff Strength's bracket scoring is unchanged.
+  - Why: a backtest reran the real engine from Weeks 5, 7, 9 and 11 of 2026 (later scores, trades, projections and trade values removed; calls removed; players who missed the cut week counted as Out) and scored it on Weeks 6 to 13. Real gaps were 0.58 to 0.70 of the forecast gaps, and the odds needed a pull of about 0.45 toward 50% (pooled). Playoff Strength already acts like a 0.65 pull through its 1.4 spread, duds and injuries; a bracket with gaps cut to 0.58 to 0.63 gave title odds within 1.5 points of it.
+  - After: 1 to 2 weeks ahead, the stretch factor moved from 0.77 to 1.01 (1.00 = right) and the Brier score stayed 0.231 (coin flip 0.250). This fit and test use the same 2026 weeks, so recheck next season.
+  - Effect today: Week 14 Benton over bamahof 80% to 71%, Tristan over JukingGentile 86% to 76%. Benton's bye 91% to 87%; title 32.4% to 31.8%.
+  - Playoff Picture explainer says so. Backtest scripts saved in `checks/backtest/`.
+- Checks run: land, pews plus exodus_recheck, engine_check, nav, views, backtest. Did You Know rotated (`DYK_SEED` 78).
+
 ## 2026-12-10
 - **Gleanings (second publish):** Week 13 Pitcher List roundup (13 game pages, read by Claude) and The Endzone View Week 13 recap (text from Benton) replace the Week 12 `pl` and `ez` lines: 104 player notes and 11 team notes. Facts already in the Week 13 Late-Round or Dec 10 newsletter lines were left out; writer opinions and add/drop or start/sit calls were skipped. Every Gleanings line is now Week 13. `tools/notes_2026_w13.py` (replaces `pl` and `ez` only). Did You Know rotated (`DYK_SEED` 77). Checks: glean, views.
 - **Gleanings:** Late-Round Week 13 data dump (JJ Zachariason, Dec 7; PDF from Benton) replaces the Week 12 `lr` lines: 83 player notes and 10 team notes (LAR, CIN, TEN, WAS, NO, SF, MIA, PHI, NE, PIT). `tools/lr_2026_w13.py` replaces `lr` only; the Week 12 `pl` and `ez` lines stay until new editions arrive.
