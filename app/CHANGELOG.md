@@ -3,6 +3,10 @@
 Shipped changes to the Gambling Baptist app, newest first. Dates are when the change went live. Details live in `HANDOFF.md`; this file says what changed and why.
 History before Nov 18, 2026 was not logged here; see `git log` on `app-source` and the dated rules in `HANDOFF.md`.
 
+## 2026-12-11 (bracket fix)
+- **Fix:** the Playoff Simulator showed "This page did not load" after some picks (Benton hit it). The greedy projected seeds could leave a seed empty when every team likely to hold it had already taken another seed, for example after "wins out". The bracket then scored a missing team. Now an empty seed takes the unused team most often there. Live for about 35 minutes (10:52 to 11:27 AM).
+- New in the stress test: every quick path for every team, then every single pick, with edit rights on. Checks run: bracket, land. Did You Know rotated (`DYK_SEED` 80).
+
 ## 2026-12-11 (brackets)
 - **Projected Brackets on the Playoff Simulator (Benton):** a playoff bracket and a toilet bowl bracket under "Pick the games", recomputed with every pick. Each shows the most likely seeds (`seeds`, taken greedily so no team holds two), then the favorite moving on in every game; each percentage is that pairing's own chance (`pair`: from the runs where it happened, 300 or more, else 3,000 fresh draws). Tables under each give every team's chances across all runs: Bye, Wk 16, Final, Title; and In it, Lid game, Lid. A Chance of this seed line shows under Week 15 games while Week 14 can still move the seeds.
 - **Toilet bowl simulated** in Sleeper's toilet mode (`toilet` now on each season; on when any finished season ran it): 8v9 and 7v10 in Week 15, 12 and 11 wait in Week 16, the lower score moves on, and the lower score in Week 17 takes the lid. Best lineups, same scoring as Playoff Strength.
